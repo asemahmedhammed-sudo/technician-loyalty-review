@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0;background:#f8fafc}</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 1180px; box-sizing: border-box; padding: 36px 20px 28px; background: #f8fafc; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 16px;">
+  <div style="display: flex; flex-direction: column; gap: 4px;">
+    <h1 style="margin: 0; font-size: 22px; line-height: 32px; font-weight: 700;">{{t.title}}</h1>
+    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #475569;">{{t.sub}}</p>
+  </div>
+
+  <section style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+    <div dir="ltr" style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 16px; color: #64748b;"><span>0</span><span>350</span><span>600</span><span>900 ms</span></div>
+    <sc-for list="{{tracks}}" as="r" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #334155;">{{r.label}}</span>
+        <div dir="ltr" style="position: relative; height: 12px; border-radius: 6px; background: #f1f5f9;">
+          <span style="position: absolute; top: 0; bottom: 0; left: {{r.from}}%; width: {{r.w}}%; border-radius: 6px; background: {{r.c}};"></span>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+    <section style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;">
+      <span style="display: flex; align-items: center; gap: 8px;">
+        <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 16px; font-weight: 600; color: #004c9d; background: #eef5ff; border-radius: 6px; padding: 2px 6px;">{{s.time}}</span>
+        <span style="font-size: 15px; line-height: 22px; font-weight: 700;">{{s.title}}</span>
+      </span>
+      <span style="font-size: 13px; line-height: 20px; color: #475569;">{{s.body}}</span>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const en = this.props.lang === 'en';
+    const t = en ? { title: 'Launch motion timing', sub: 'Total under 1 s. If loading finishes early, jump straight to the exit transition.' }
+                 : { title: 'توقيت حركة الإقلاع', sub: 'المجموع أقل من ثانية. إذا انتهى التحميل مبكرًا ننتقل مباشرة إلى حركة الخروج.' };
+    const tracks = [
+      { label: en ? 'Λ stroke draw · native (Android)' : 'رسم Λ · النظام (Android)', from: 0, w: 38.9, c: '#004c9d' },
+      { label: en ? 'Radial light fade-in · Flutter' : 'ظهور الإضاءة الشعاعية · Flutter', from: 66.7, w: 33.3, c: '#7fa5ce' },
+      { label: en ? 'Yellow dot drop + bounce · native (Android)' : 'سقوط النقطة وارتدادها · النظام (Android)', from: 38.9, w: 27.8, c: '#ffde00' },
+      { label: en ? 'Wordmark fade + 10px slide up · Flutter' : 'ظهور الاسم مع صعود 10px · Flutter', from: 66.7, w: 33.3, c: '#0f172a' }
+    ];
+    const steps = en ? [
+      { time: 'native', title: 'Native splash (no jump)', body: 'Android 12+: the SplashScreen API animated icon (AnimatedVectorDrawable) plays the Λ draw and the dot drop (0–600 ms) on solid #004C9D. iOS: the launch screen is static and shows the finished symbol. Flutter’s first frame matches the native last frame pixel for pixel.' },
+      { time: '0–350', title: 'Draw the Λ (native, Android)', body: 'Both legs grow from the base up to the apex as a stroke. Easing: standard (0.4, 0, 0.2, 1).' },
+      { time: '350–600', title: 'Dot drops in (native, Android)', body: 'From 140 units above to its place over the apex, with one soft bounce (overshoot about 14 units).' },
+      { time: '600–900', title: 'Wordmark (Flutter)', body: '«تاب باي» in Arabic, «TAB PAY» in English, fades in 10px below its final position and slides up, with the soft radial light. On iOS this runs at 0–300 ms.' },
+      { time: 'loading', title: 'Still loading', body: 'No spinner. The dot pulses: scale 1.0 → 1.15, opacity 100% → 70%, 1.2 s loop. After about 10 s show the error state with «Try again».' },
+      { time: '450 ms', title: 'Exit', body: 'To Home: the logo fades out and scales down slightly while the blue fades into Home (Home has no logo). To Login: the symbol glides up into the logo tile on Login (shared-element feel). Dark mode: identical, the splash stays brand blue. Reduced motion: no animation, cross-fade only.' }
+    ] : [
+      { time: 'native', title: 'شاشة النظام (بلا قفزة)', body: 'Android 12+: أيقونة النظام المتحركة (SplashScreen API مع AnimatedVectorDrawable) ترسم Λ وتُسقط النقطة (0–600ms) على خلفية #004C9D صلبة. iOS: شاشة الإقلاع ثابتة وتعرض الرمز مكتملًا. أول إطار في Flutter يطابق آخر إطار للنظام تمامًا.' },
+      { time: '0–350', title: 'رسم Λ (النظام، Android)', body: 'الساقان ترتفعان من القاعدة إلى القمة كخط مرسوم. التسارع: قياسي (0.4, 0, 0.2, 1).' },
+      { time: '350–600', title: 'سقوط النقطة (النظام، Android)', body: 'من 140 وحدة أعلى إلى مكانها فوق القمة، مع ارتداد خفيف واحد (تجاوز نحو 14 وحدة).' },
+      { time: '600–900', title: 'ظهور الاسم (Flutter)', body: '«تاب باي» بالعربية و«TAB PAY» بالإنجليزية، يظهر من أسفل مكانه بـ 10px ويصعد مع الإضاءة الشعاعية. في iOS يحدث في 0–300ms.' },
+      { time: 'loading', title: 'تحميل أطول', body: 'بلا مؤشر دوران. النقطة تنبض: الحجم 1.0 ← 1.15، الشفافية 100% ← 70%، دورة 1.2 ثانية. بعد نحو 10 ثوانٍ تظهر حالة الخطأ مع «إعادة المحاولة».' },
+      { time: '450 ms', title: 'الخروج', body: 'إلى الرئيسية: يتلاشى الشعار ويصغر قليلًا بينما يتلاشى الأزرق إلى الرئيسية (لا يوجد شعار في الرئيسية). إلى الدخول: ينزلق الرمز للأعلى إلى مربع الشعار في شاشة الدخول (إحساس العنصر المشترك). الوضع الداكن مطابق، فالشاشة تبقى زرقاء. عند تقليل الحركة: بلا حركة، تلاشٍ فقط.' }
+    ];
+    return { t, lang: en ? 'en' : 'ar', dir: en ? 'ltr' : 'rtl', tracks, steps };
+  }
+}
+</script>
+</body>
+</html>

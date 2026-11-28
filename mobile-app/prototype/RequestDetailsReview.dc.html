@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#f8fafc}
+a{color:#004c9d}a:hover{color:#003a78}
+button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:active,a:active{transform:scale(0.98)}
+button:focus-visible,a:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}
+.mk-scroll::-webkit-scrollbar{display:none}
+@keyframes mkPulse{0%{box-shadow:0 0 0 0 rgba(180,83,9,0.45)}70%{box-shadow:0 0 0 10px rgba(180,83,9,0)}100%{box-shadow:0 0 0 0 rgba(180,83,9,0)}}
+@keyframes mkFade{0%{opacity:0}100%{opacity:1}}
+@keyframes mkShimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@keyframes mkSpin{to{transform:rotate(360deg)}}
+.mk-sk{background:linear-gradient(90deg,#eef2f6 0%,#e2e8f0 50%,#eef2f6 100%);background-size:200% 100%;animation:mkShimmer 1.3s linear infinite}
+.mk-spin{animation:mkSpin 900ms linear infinite}
+.mk-pulse{animation:mkPulse 1.6s ease-out infinite}
+.mk-fade{animation:mkFade 200ms ease-out both}
+@media (prefers-reduced-motion: reduce){.mk-pulse,.mk-fade,.mk-sk,.mk-spin{animation:none !important}}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f8fafc; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column;">
+
+  <header style="flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 52px 12px 10px; display: flex; flex-direction: column; gap: 4px; z-index: 2;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+      <a href="MyRequests.dc.html" aria-label="{{t.back}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 9999px; border: 1px solid #e2e8f0; background: #ffffff; color: #0f172a; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chevBack}};"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+      <h1 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700; text-align: center; flex-grow: 1;">{{t.title}}</h1>
+      <span aria-hidden="true" style="width: 44px; flex-shrink: 0;"></span>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 2px;">
+      <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 20px; font-weight: 600; color: #475569;">{{c.id}}</span>
+      <button onClick="{{copyId}}" aria-label="{{t.copyAria}}" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: #004c9d; display: flex; align-items: center; justify-content: center; padding: 0;">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main ref="{{mainRef}}" class="mk-scroll" aria-busy="{{busyAria}}" style="flex-grow: 1; overflow-y: auto; scrollbar-width: none; padding: 16px 16px {{mainPadBottom}}; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box;">
+
+    <sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+      <div role="status" aria-label="{{t.loadingAria}}" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 16px;">
+        <div aria-hidden="true" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+          <span class="mk-sk" style="width: 140px; height: 36px; border-radius: 9999px;"></span>
+          <span class="mk-sk" style="width: 80%; height: 14px; border-radius: 4px;"></span>
+        </div>
+        <div aria-hidden="true" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+          <span class="mk-sk" style="width: 110px; height: 16px; border-radius: 4px;"></span>
+          <sc-for list="{{skRows}}" as="r" hint-placeholder-count="5">
+            <div style="display: flex; justify-content: space-between; gap: 12px;"><span class="mk-sk" style="width: 30%; height: 12px; border-radius: 4px;"></span><span class="mk-sk" style="width: 44%; height: 12px; border-radius: 4px;"></span></div>
+          </sc-for>
+        </div>
+        <span aria-hidden="true" class="mk-sk" style="height: 110px; border-radius: 16px;"></span>
+        <div aria-hidden="true" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 14px;">
+          <span class="mk-sk" style="width: 120px; height: 16px; border-radius: 4px;"></span>
+          <sc-for list="{{skSteps}}" as="r" hint-placeholder-count="4">
+            <div style="display: flex; gap: 12px; align-items: center;"><span class="mk-sk" style="width: 24px; height: 24px; border-radius: 9999px; flex-shrink: 0;"></span><span class="mk-sk" style="width: 60%; height: 12px; border-radius: 4px;"></span></div>
+          </sc-for>
+        </div>
+        <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+          <span class="mk-sk" style="height: 104px; border-radius: 12px;"></span>
+          <span class="mk-sk" style="height: 104px; border-radius: 12px;"></span>
+        </div>
+        <span aria-hidden="true" class="mk-sk" style="height: 112px; border-radius: 12px;"></span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="flex-shrink: 0; margin-top: 96px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 12px;">
+        <span aria-hidden="true" style="width: 96px; height: 96px; border-radius: 9999px; background: #fef2f2; border: 1px solid #fedede; display: flex; align-items: center; justify-content: center;">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"></path><path d="M5.8 8.5A6 6 0 0 0 6.5 20H17c.6 0 1.2-.1 1.7-.3M21.5 16.5A4.5 4.5 0 0 0 17.5 10a6 6 0 0 0-8.3-4.7"></path></svg>
+        </span>
+        <h2 style="margin: 8px 0 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.errTitle}}</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; color: #475569;">{{t.errBody}}</p>
+        <button onClick="{{retry}}" style="margin-top: 8px; min-width: 200px; height: 52px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 15px; line-height: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 20px;">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+          <span>{{t.retry}}</span>
+        </button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isReady}}" hint-placeholder-val="{{ true }}">
+
+    <section aria-label="{{t.statusAria}}" style="flex-shrink: 0; background: {{s.bg}}; border: 1px solid {{s.border}}; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+      <span style="display: flex; align-items: center; gap: 8px; background: #ffffff; color: {{s.ink}}; border: 1.5px solid {{s.border}}; border-radius: 9999px; padding: 6px 14px; font-size: 16px; line-height: 24px; font-weight: 700;">
+        <sc-if value="{{isReview}}" hint-placeholder-val="{{ true }}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        </sc-if>
+        <sc-if value="{{isApproved}}" hint-placeholder-val="{{ false }}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        </sc-if>
+        <sc-if value="{{isRejected}}" hint-placeholder-val="{{ false }}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"></path></svg>
+        </sc-if>
+        <span>{{s.label}}</span>
+      </span>
+      <p style="margin: 0; font-size: 14px; line-height: 22px; color: {{s.descInk}};">{{s.desc}}</p>
+    </section>
+
+    <sc-if value="{{isRejected}}" hint-placeholder-val="{{ false }}">
+      <section aria-labelledby="mk-reason" style="flex-shrink: 0; background: #fef2f2; border: 1.5px solid #b91c1c; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+        <h2 id="mk-reason" style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 24px; font-weight: 700; color: #b91c1c;">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+          <span>{{t.reasonTitle}}</span>
+        </h2>
+        <p style="margin: 0; font-size: 15px; line-height: 24px; font-weight: 600; color: #0f172a;">{{c.reason}}</p>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+          <span style="font-size: 12px; line-height: 16px; color: #475569;">{{rejectedLine}}</span>
+          <span style="display: flex; align-items: center; gap: 4px; background: #ffffff; color: #b91c1c; border: 1px solid #fedede; border-radius: 9999px; padding: 2px 10px; font-size: 12px; line-height: 16px; font-weight: 600;">
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7.5 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.5z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+            <span>{{t.relatesTo}}</span>
+          </span>
+        </div>
+      </section>
+    </sc-if>
+
+    <section aria-labelledby="mk-info" style="flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 4px 14px;">
+      <h2 id="mk-info" style="margin: 0; padding: 10px 0 4px; font-size: 15px; line-height: 24px; font-weight: 700;">{{t.infoTitle}}</h2>
+      <dl style="margin: 0; display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f1f5f9;">
+          <dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.claimId}}</dt>
+          <dd dir="ltr" style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 20px; font-weight: 600;">{{c.id}}</dd>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f1f5f9;">
+          <dt style="flex-shrink: 0; font-size: 13px; line-height: 20px; color: #475569;">{{t.product}}</dt>
+          <dd style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; text-align: end;">{{c.name}}</dd>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f1f5f9;">
+          <dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.brand}}</dt>
+          <dd dir="ltr" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: #004c9d;">{{c.brand}}</dd>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f1f5f9;">
+          <dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.itemNo}}</dt>
+          <dd dir="ltr" style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 20px; font-weight: 600;">{{c.item}}</dd>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0;">
+          <dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.submitted}}</dt>
+          <dd style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600;">{{c.submittedAt}}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <sc-if value="{{isReview}}" hint-placeholder-val="{{ true }}">
+      <section aria-labelledby="mk-rw" style="flex-shrink: 0; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+        <h2 id="mk-rw" style="margin: 0; font-size: 15px; line-height: 24px; font-weight: 700;">{{t.rewardTitle}}</h2>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <span style="display: flex; align-items: baseline; gap: 6px; color: #475569;">
+            <span style="font-size: 14px; line-height: 20px;">{{t.expected}}</span>
+            <span style="font-size: 22px; line-height: 30px; font-weight: 600;">{{c.expected}}</span>
+          </span>
+          <span style="display: flex; align-items: center; gap: 4px; background: #fffbeb; color: #78350f; border: 1px solid #fde68a; border-radius: 9999px; padding: 2px 10px; font-size: 12px; line-height: 16px; font-weight: 600;">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <span>{{t.awaiting}}</span>
+          </span>
+        </div>
+        <p style="margin: 0; display: flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 20px; color: #475569;">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+          <span>{{t.reviewNote}}</span>
+        </p>
+      </section>
+    </sc-if>
+    <sc-if value="{{isApproved}}" hint-placeholder-val="{{ false }}">
+      <section aria-labelledby="mk-rw2" style="flex-shrink: 0; background: #ecfdf5; border: 1.5px solid #15803d; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+        <h2 id="mk-rw2" style="margin: 0; font-size: 15px; line-height: 24px; font-weight: 700; color: #065f46;">{{t.rewardTitle}}</h2>
+        <span style="display: flex; align-items: baseline; gap: 8px; color: #15803d;">
+          <span dir="ltr" style="font-size: 36px; line-height: 44px; font-weight: 700;">+{{c.credited}}</span>
+          <span style="font-size: 18px; line-height: 28px; font-weight: 700;">{{t.pointUnit}}</span>
+        </span>
+        <span style="font-size: 13px; line-height: 20px; color: #065f46;">{{approvedLine}}</span>
+        <p style="margin: 0; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 22px; font-weight: 600; color: #065f46;">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          <span>{{t.addedOk}}</span>
+        </p>
+        <sc-if value="{{hasDiff}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: flex-start; gap: 8px; background: #ffffff; border: 1px solid #d1fae5; border-radius: 10px; padding: 10px 12px;">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 13px; line-height: 20px; font-weight: 600; color: #0f172a;">{{diffTitle}}</span>
+              <span style="font-size: 12px; line-height: 18px; color: #475569;">{{t.diffReason}}</span>
+            </div>
+          </div>
+        </sc-if>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isRejected}}" hint-placeholder-val="{{ false }}">
+      <section aria-labelledby="mk-rw3" style="flex-shrink: 0; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px;">
+        <h2 id="mk-rw3" style="margin: 0; font-size: 15px; line-height: 24px; font-weight: 700;">{{t.rewardTitle}}</h2>
+        <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 22px; font-weight: 600; color: #475569;">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>
+          <span>{{t.notAdded}}</span>
+        </p>
+      </section>
+    </sc-if>
+
+    <section aria-labelledby="mk-tl" style="flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px;">
+      <h2 id="mk-tl" style="margin: 0 0 12px; font-size: 15px; line-height: 24px; font-weight: 700;">{{t.timeline}}</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+        <sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
+          <li aria-current="{{st.current}}" style="display: flex; gap: 12px; min-height: 56px;">
+            <div aria-hidden="true" style="width: 24px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+              <sc-if value="{{st.done}}" hint-placeholder-val="{{ true }}">
+                <span style="width: 24px; height: 24px; border-radius: 9999px; background: #15803d; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                </span>
+              </sc-if>
+              <sc-if value="{{st.isCurrent}}" hint-placeholder-val="{{ false }}">
+                <span class="mk-pulse" style="width: 24px; height: 24px; border-radius: 9999px; background: #fffbeb; border: 2.5px solid #b45309; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <span style="width: 8px; height: 8px; border-radius: 9999px; background: #b45309;"></span>
+                </span>
+              </sc-if>
+              <sc-if value="{{st.isRejected}}" hint-placeholder-val="{{ false }}">
+                <span style="width: 24px; height: 24px; border-radius: 9999px; background: #b91c1c; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"></path></svg>
+                </span>
+              </sc-if>
+              <sc-if value="{{st.pending}}" hint-placeholder-val="{{ false }}">
+                <span style="width: 24px; height: 24px; border-radius: 9999px; background: #ffffff; border: 2px solid #cbd5e1; box-sizing: border-box; flex-shrink: 0;"></span>
+              </sc-if>
+              <sc-if value="{{st.hasLine}}" hint-placeholder-val="{{ true }}">
+                <span style="flex-grow: 1; width: 0; border-inline-start: 2px {{st.lineStyle}} {{st.lineColor}}; margin: 4px 0;"></span>
+              </sc-if>
+            </div>
+            <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding-bottom: 14px;">
+              <span style="font-size: 14px; line-height: 22px; font-weight: {{st.weight}}; color: {{st.ink}};">{{st.label}}</span>
+              <span style="font-size: 12px; line-height: 16px; color: {{st.subInk}};">{{st.sub}}</span>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <section aria-labelledby="mk-ev" style="flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+      <h2 id="mk-ev" style="margin: 0; font-size: 15px; line-height: 24px; font-weight: 700;">{{t.evidence}}</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+        <button onClick="{{partClick}}" aria-label="{{partAria}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; gap: 6px; text-align: start; color: #0f172a;">
+          <span aria-hidden="true" style="position: relative; width: 100%; height: 104px; border-radius: 12px; overflow: hidden; outline: {{partOutline}}; outline-offset: 2px; background: {{partBg}};">
+            <sc-if value="{{partOk}}" hint-placeholder-val="{{ true }}">
+            <span style="position: absolute; top: 14px; inset-inline-start: 28px; width: 76px; height: 76px; border-radius: 9999px; background: radial-gradient(circle, #1e293b 0 20%, #cbd5e1 21% 58%, #475569 59% 64%, #94a3b8 65%); box-shadow: 0 4px 10px rgba(0,0,0,0.4);"></span>
+            <span style="position: absolute; top: 24px; inset-inline-start: 82px; width: 22px; height: 44px; border-radius: 8px; background: #e72125; transform: rotate(-12deg);"></span>
+            <span style="position: absolute; bottom: 6px; inset-inline-end: 6px; width: 28px; height: 28px; border-radius: 9999px; background: rgba(15,23,42,0.6); display: flex; align-items: center; justify-content: center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+            </span>
+            </sc-if>
+            <sc-if value="{{partFailed}}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 0 8px;">
+                <span style="width: 32px; height: 32px; border-radius: 9999px; background: #ffffff; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center;">
+                  <sc-if value="{{imgRetrying}}" hint-placeholder-val="{{ false }}">
+                    <span class="mk-spin" style="width: 16px; height: 16px; border-radius: 9999px; border: 2px solid #dcebff; border-top-color: #004c9d; box-sizing: border-box;"></span>
+                  </sc-if>
+                  <sc-if value="{{imgIdle}}" hint-placeholder-val="{{ true }}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004c9d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+                  </sc-if>
+                </span>
+                <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #475569;">{{t.imgFailed}}</span>
+              </span>
+            </sc-if>
+            <sc-if value="{{isRejected}}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; top: 6px; inset-inline-start: 6px; background: #b91c1c; color: #ffffff; border-radius: 9999px; padding: 1px 8px; font-size: 11px; line-height: 16px; font-weight: 700;">{{t.reasonTag}}</span>
+            </sc-if>
+          </span>
+          <span style="font-size: 13px; line-height: 20px; font-weight: 600; color: {{partLabelInk}};">{{t.partPhoto}}</span>
+        </button>
+        <button onClick="{{viewReg}}" aria-label="{{t.viewReg}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; gap: 6px; text-align: start; color: #0f172a;">
+          <span aria-hidden="true" style="position: relative; width: 100%; height: 104px; border-radius: 12px; overflow: hidden; background: #e2e8f0; border: 1px solid #cbd5e1; box-sizing: border-box;">
+            <span style="position: absolute; inset: 0; filter: blur(4px);">
+              <span style="position: absolute; top: 0; left: 0; right: 0; height: 20px; background: #15803d; opacity: 0.55;"></span>
+              <span style="position: absolute; top: 30px; left: 12px; width: 30px; height: 40px; border-radius: 4px; background: #94a3b8;"></span>
+              <span style="position: absolute; top: 34px; left: 52px; width: 90px; height: 7px; border-radius: 4px; background: #64748b;"></span>
+              <span style="position: absolute; top: 50px; left: 52px; width: 70px; height: 7px; border-radius: 4px; background: #94a3b8;"></span>
+              <span style="position: absolute; top: 78px; left: 12px; width: 130px; height: 7px; border-radius: 4px; background: #94a3b8;"></span>
+            </span>
+            <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+              <span style="display: flex; align-items: center; gap: 4px; background: rgba(15,23,42,0.8); color: #ffffff; border-radius: 9999px; padding: 3px 10px; font-size: 12px; line-height: 16px; font-weight: 600;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+                <span>{{t.protected}}</span>
+              </span>
+            </span>
+          </span>
+          <span style="font-size: 13px; line-height: 20px; font-weight: 600;">{{t.regPhoto}}</span>
+        </button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 13px; line-height: 20px; font-weight: 600;">{{t.location}}</span>
+        <div role="img" aria-label="{{t.mapAria}}" style="position: relative; height: 112px; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; background-color: #eef2f5; background-image: linear-gradient(90deg, transparent 0 30%, #ffffff 30% 34%, transparent 34% 72%, #ffffff 72% 75%, transparent 75%), linear-gradient(0deg, transparent 0 38%, #ffffff 38% 44%, transparent 44% 80%, #ffffff 80% 83%, transparent 83%), linear-gradient(28deg, transparent 0 60%, #fde68a 60% 63%, transparent 63%);">
+          <span aria-hidden="true" style="position: absolute; top: 12px; left: 40px; width: 58px; height: 28px; border-radius: 4px; background: #dfe6ec;"></span>
+          <span aria-hidden="true" style="position: absolute; bottom: 10px; right: 30px; width: 70px; height: 24px; border-radius: 4px; background: #dfe6ec;"></span>
+          <span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: 28px; height: 28px; transform: translate(-50%, -50%); border-radius: 9999px; background: rgba(0,76,157,0.16); border: 1.5px solid #004c9d;"></span>
+          <svg aria-hidden="true" width="28" height="36" viewBox="0 0 24 30" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -92%); filter: drop-shadow(0 3px 4px rgba(0,0,0,0.3));"><path d="M12 29s-10-9-10-17a10 10 0 0 1 20 0c0 8-10 17-10 17z" fill="#e72125"></path><circle cx="12" cy="12" r="4" fill="#ffffff"></circle></svg>
+          <span style="position: absolute; bottom: 6px; inset-inline-start: 8px; font-size: 10px; line-height: 14px; font-weight: 600; color: #475569; background: rgba(255,255,255,0.85); border-radius: 4px; padding: 0 4px;">{{t.mapSim}}</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+          <span style="font-size: 14px; line-height: 20px; font-weight: 600;">{{t.address}}</span>
+          <span style="display: flex; align-items: center; gap: 4px; background: #ecfdf5; color: #065f46; border: 1px solid #bbf7d0; border-radius: 9999px; padding: 2px 10px; font-size: 12px; line-height: 16px; font-weight: 600;">{{t.accuracy}}</span>
+        </div>
+      </div>
+    </section>
+
+    <section ref="{{codeRef}}" aria-labelledby="mk-code" style="flex-shrink: 0; outline: {{codeRing}}; outline-offset: 3px; background: {{code.bg}}; border: 1px solid {{code.border}}; border-radius: 12px; padding: 12px; display: flex; align-items: flex-start; gap: 12px;">
+      <span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; background: #ffffff; border: 1px solid {{code.border}}; color: {{code.ink}}; display: flex; align-items: center; justify-content: center;">
+        <sc-if value="{{code.lock}}" hint-placeholder-val="{{ true }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+        </sc-if>
+        <sc-if value="{{code.unlock}}" hint-placeholder-val="{{ false }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 7.7-1.5"></path></svg>
+        </sc-if>
+        <sc-if value="{{code.clock}}" hint-placeholder-val="{{ false }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        </sc-if>
+        <sc-if value="{{code.check}}" hint-placeholder-val="{{ false }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        </sc-if>
+      </span>
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #475569;">{{t.codeCardTitle}}</span>
+        <h2 id="mk-code" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: {{code.titleInk}};">{{code.title}}</h2>
+        <sc-if value="{{code.hasNote}}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 12px; line-height: 18px; color: #475569;">{{code.note}}</span>
+        </sc-if>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: #475569; margin-top: 2px;">
+          <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #0f172a;">MKR-••••-7Q2F</span>
+          <span aria-hidden="true">·</span>
+          <span>{{t.codeHidden}}</span>
+        </span>
+      </div>
+    </section>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{showActions}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; bottom: 0; inset-inline: 0; background: #ffffff; border-top: 1px solid #e2e8f0; padding: 10px 16px 30px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 -8px 24px rgba(15,23,42,0.06); z-index: 3;">
+      <button onClick="{{contactSupport}}" style="height: 52px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>
+        <span>{{t.support}}</span>
+      </button>
+      <a href="ScanFlow.dc.html" style="height: 48px; border-radius: 12px; border: 1px solid #e2e8f0; background: #ffffff; color: #004c9d; font-size: 15px; line-height: 22px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box;">{{t.scanNew}}</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasPreview}}" hint-placeholder-val="{{ false }}">
+    <div class="mk-fade" role="dialog" aria-modal="true" aria-labelledby="mk-pv" style="position: absolute; inset: 0; z-index: 10; background: #000000; color: #ffffff;">
+      <div style="position: absolute; top: 0; inset-inline: 0; padding: 52px 12px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 2;">
+        <button onClick="{{closePreview}}" aria-label="{{t.close}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0;">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+        <h2 id="mk-pv" style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; text-align: center; flex-grow: 1;">{{previewTitle}}</h2>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0;"></span>
+      </div>
+      <div role="img" aria-label="{{previewTitle}}" style="position: absolute; top: 116px; inset-inline: 0; height: 520px; overflow: hidden;">
+        <sc-if value="{{previewPart}}" hint-placeholder-val="{{ true }}">
+          <div style="position: absolute; inset: 0; background: radial-gradient(110% 80% at 50% 45%, #6b7280 0%, #374151 55%, #111827 100%);">
+            <div style="position: absolute; top: 120px; left: 70px; width: 250px; height: 250px; border-radius: 9999px; background: radial-gradient(circle, #111827 0 18%, #d1d5db 19% 56%, #6b7280 57% 62%, #9ca3af 63% 92%, #374151 93%); box-shadow: 0 30px 60px rgba(0,0,0,0.55);"></div>
+            <div style="position: absolute; top: 150px; left: 240px; width: 58px; height: 118px; border-radius: 22px; background: #e72125; transform: rotate(-14deg);"></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{previewReg}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 0; background: linear-gradient(160deg, #5b4636 0%, #3d2f25 60%, #241b15 100%);">
+            <div style="position: absolute; top: 130px; left: 20px; width: 350px; height: 220px; border-radius: 12px; background: #eef2f5; transform: rotate(-2deg); overflow: hidden;">
+              <span style="position: absolute; top: 0; left: 0; right: 0; height: 34px; background: #15803d; opacity: 0.55;"></span>
+              <span style="position: absolute; top: 54px; left: 20px; width: 68px; height: 86px; border-radius: 6px; background: #cbd5e1;"></span>
+              <span style="position: absolute; top: 58px; left: 108px; width: 200px; height: 11px; border-radius: 5px; background: #94a3b8;"></span>
+              <span style="position: absolute; top: 84px; left: 108px; width: 160px; height: 11px; border-radius: 5px; background: #94a3b8;"></span>
+              <span style="position: absolute; top: 164px; left: 20px; width: 290px; height: 11px; border-radius: 5px; background: #cbd5e1;"></span>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+      <div style="position: absolute; bottom: 0; inset-inline: 0; padding: 16px 16px 34px; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; color: #dcebff;">
+          <sc-if value="{{previewReg}}" hint-placeholder-val="{{ false }}">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          </sc-if>
+          <span>{{previewNote}}</span>
+        </span>
+        <button onClick="{{closePreview}}" style="align-self: stretch; height: 52px; border: 0; border-radius: 12px; background: #ffffff; color: #0f172a; font-size: 15px; line-height: 22px; font-weight: 700;">{{t.close}}</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; inset-inline: 16px; bottom: 32px; background: #0f172a; color: #ffffff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 8px 24px rgba(15,23,42,0.25); z-index: 12;">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffde00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <span style="font-size: 13px; line-height: 20px;">{{toast}}</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["review","approved","approvedDiff","rejected","loading","error","imgFailed"],"default":"review","section":"Prototype state"},"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"codeStatus":{"editor":"enum","options":["auto","reserved","released","held","pending","used"],"default":"auto","section":"Mock server response"},"focus":{"editor":"enum","options":["none","code"],"default":"none","section":"Prototype state"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    const p = this.props || args[0] || {};
+    const st = p.stage ?? 'review';
+    this.state = { preview: null, toast: null, view: st === 'loading' ? 'loading' : st === 'error' ? 'error' : 'ready', imgFail: st === 'imgFailed', imgRetrying: false };
+  }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._r); clearTimeout(this._i); }
+  componentDidMount() {
+    if ((this.props.focus ?? 'none') !== 'code') return;
+    setTimeout(() => {
+      const m = this._main, el = this._code;
+      if (!m || !el) return;
+      m.scrollTop = el.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop - 16;
+    }, 80);
+  }
+  show(msg) { clearTimeout(this._t); this.setState({ toast: msg }); this._t = setTimeout(() => this.setState({ toast: null }), 2200); }
+
+  claim(stage, lang) {
+    const en = lang === 'en';
+    if (stage === 'review') return {
+      id: 'CLM-24-08843', name: en ? 'Front brake pads — ceramic' : 'فحمات فرامل أمامية — سيراميك', brand: 'MK KASHIYAMA', item: 'ITM-10025',
+      submitted: [2026, 10, 26, 10, 58], received: [2026, 10, 26, 10, 59], expected: 4.4
+    };
+    if (stage === 'rejected') return {
+      id: 'CLM-24-08837', name: en ? 'Front brake disc (example)' : 'قرص فرامل أمامي (مثال)', brand: 'MK KASHIYAMA', item: 'ITM-10052',
+      submitted: [2026, 9, 29, 16, 20], received: [2026, 9, 29, 16, 21], reviewStart: [2026, 9, 30, 10, 5], rejected: [2026, 10, 1, 12, 30],
+      expected: 3.3, reason: en ? 'The installation photo isn’t clear.' : 'صورة التركيب غير واضحة.', reasonOn: 'part'
+    };
+    return {
+      id: 'CLM-24-08840', name: en ? 'Rear brake shoes (example)' : 'أقمشة فرامل خلفية (مثال)', brand: 'MK KASHIYAMA', item: 'ITM-10031',
+      submitted: [2026, 10, 18, 9, 14], received: [2026, 10, 18, 9, 15], reviewStart: [2026, 10, 19, 11, 2],
+      decided: [2026, 10, 20, 13, 40], credited: stage === 'approvedDiff' ? 4.0 : 4.4, creditedAt: [2026, 10, 20, 13, 41], expected: 4.4
+    };
+  }
+
+  strings(lang) {
+    const arM = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const enM = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const fmt = (d, withTime) => {
+      if (!d) return '';
+      const h12 = ((d[3] + 11) % 12) + 1, mm = String(d[4]).padStart(2, '0');
+      if (lang === 'en') return d[2] + ' ' + enM[d[1]] + ' ' + d[0] + (withTime ? ' · ' + h12 + ':' + mm + (d[3] < 12 ? ' AM' : ' PM') : '');
+      return d[2] + ' ' + arM[d[1]] + ' ' + d[0] + (withTime ? ' · ' + h12 + ':' + mm + (d[3] < 12 ? ' ص' : ' م') : '');
+    };
+    if (lang === 'en') return { fmt,
+      title: 'Request details', back: 'Back to My requests', copyAria: 'Copy claim ID', copied: 'Claim ID copied', close: 'Close', statusAria: 'Request status',
+      review: 'Under review', reviewDesc: 'Your request is now being reviewed by the admin team.',
+      approved: 'Approved', approvedDesc: 'Your request was approved and the points were added to your balance.',
+      infoTitle: 'Request info', claimId: 'Claim ID', product: 'Product', brand: 'Brand', itemNo: 'Item number', submitted: 'Submitted',
+      rewardTitle: 'Reward', expected: 'Expected points:', awaiting: 'Awaiting approval',
+      reviewNote: 'Points won’t be added to your balance until the request is approved.',
+      pointUnit: 'points', approvedOn: (d) => 'Approved ' + d, addedOk: 'Points were added to your balance successfully.',
+      diffTitle: (p) => 'Expected points were ' + p, diffReason: 'The tier bonus was calculated using your tier on the approval date (demo reason).',
+      timeline: 'Request progress',
+      s1: 'Installation request submitted', s2: 'Request received by the system', s3: 'Under review', s4: 'Decision', s4done: 'Request approved', s5: 'Points added', s5done: 'Points added',
+      now: 'In progress now', waiting: 'Waiting',
+      evidence: 'Submitted evidence', partPhoto: 'Installation photo', regPhoto: 'Vehicle registration', protected: 'Protected',
+      viewPart: 'View installation photo', viewReg: 'View vehicle registration (protected)',
+      location: 'Workshop location', mapAria: 'Map preview with the workshop pin (simulated)', mapSim: 'Map preview · simulated',
+      address: 'Al Sulay district, Riyadh (demo)', accuracy: 'High accuracy · ±10 m',
+      codeReserved: 'The code is reserved for this request', codeUsed: 'The code was used for this request', codeHidden: 'Full code hidden for protection',
+      noteReg: 'Protected photo · shown only for this request', notePart: 'Installation photo',
+      rejected: 'Rejected', rejectedDesc: 'The installation request couldn’t be approved.',
+      reasonTitle: 'Rejection reason', rejectedOn: (d) => 'Rejected ' + d, relatesTo: 'Related: installation photo', reasonTag: 'Reason',
+      notAdded: 'Points were not added', s4rej: 'Request rejected',
+      support: 'Contact support', scanNew: 'Scan a new product', supportToast: 'Simulated: support contact options would open.',
+      codeCardTitle: 'Reward code status',
+      codeReservedT: 'The code is reserved for this request', codeReleasedT: 'The code was released', codeReleasedN: 'The code can be used in a new request',
+      codeHeldT: 'The code is still reserved', codeHeldN: 'The code can’t be used in another request right now',
+      codePendingT: 'Awaiting a decision on the code reservation',
+      loadingAria: 'Loading request details', errTitle: 'Couldn’t load request details', errBody: 'Something went wrong. Please try again.', retry: 'Retry',
+      imgFailed: 'Couldn’t display the image', imgRetryAria: 'Retry loading the installation photo'
+    };
+    return { fmt,
+      title: 'تفاصيل الطلب', back: 'العودة إلى طلباتي', copyAria: 'نسخ رقم الطلب', copied: 'تم نسخ رقم الطلب', close: 'إغلاق', statusAria: 'حالة الطلب',
+      review: 'قيد المراجعة', reviewDesc: 'طلبك الآن تحت مراجعة الإدارة.',
+      approved: 'معتمد', approvedDesc: 'تم اعتماد طلبك وإضافة النقاط إلى رصيدك.',
+      infoTitle: 'معلومات الطلب', claimId: 'رقم الطلب', product: 'الصنف', brand: 'العلامة التجارية', itemNo: 'رقم الصنف', submitted: 'تاريخ الإرسال',
+      rewardTitle: 'المكافأة', expected: 'النقاط المتوقعة:', awaiting: 'بانتظار الاعتماد',
+      reviewNote: 'لن تتم إضافة النقاط إلى رصيدك إلا بعد اعتماد الطلب.',
+      pointUnit: 'نقطة', approvedOn: (d) => 'اعتُمد في ' + d, addedOk: 'تمت إضافة النقاط إلى رصيدك بنجاح.',
+      diffTitle: (p) => 'النقاط المتوقعة كانت ' + p, diffReason: 'احتُسبت مكافأة المستوى حسب مستواك في تاريخ الاعتماد (سبب تجريبي).',
+      timeline: 'مراحل الطلب',
+      s1: 'تم إرسال طلب التركيب', s2: 'تم استلام الطلب من النظام', s3: 'قيد المراجعة', s4: 'القرار', s4done: 'تم اعتماد الطلب', s5: 'إضافة النقاط', s5done: 'تمت إضافة النقاط',
+      now: 'جارٍ الآن', waiting: 'بانتظار',
+      evidence: 'الأدلة المرسلة', partPhoto: 'صورة التركيب', regPhoto: 'استمارة المركبة', protected: 'محمية',
+      viewPart: 'عرض صورة التركيب', viewReg: 'عرض استمارة المركبة (محمية)',
+      location: 'موقع الورشة', mapAria: 'معاينة خريطة بموقع الورشة (محاكاة)', mapSim: 'معاينة خريطة · محاكاة',
+      address: 'حي السلي، الرياض (تجريبي)', accuracy: 'دقة عالية · ±10م',
+      codeReserved: 'تم حجز الكود لهذا الطلب', codeUsed: 'تم استخدام الكود لهذا الطلب', codeHidden: 'الرمز الكامل مخفي للحماية',
+      noteReg: 'صورة محمية · تُعرض لهذا الطلب فقط', notePart: 'صورة التركيب',
+      rejected: 'مرفوض', rejectedDesc: 'تعذر اعتماد طلب التركيب.',
+      reasonTitle: 'سبب الرفض', rejectedOn: (d) => 'تاريخ الرفض: ' + d, relatesTo: 'مرتبط بـ: صورة التركيب', reasonTag: 'سبب الرفض',
+      notAdded: 'لم تتم إضافة النقاط', s4rej: 'تم رفض الطلب',
+      support: 'تواصل مع الدعم', scanNew: 'مسح منتج جديد', supportToast: 'محاكاة: تُفتح وسائل التواصل مع الدعم.',
+      codeCardTitle: 'حالة كود المكافأة',
+      codeReservedT: 'تم حجز الكود لهذا الطلب', codeReleasedT: 'تم تحرير الكود', codeReleasedN: 'يمكن استخدام الكود في طلب جديد',
+      codeHeldT: 'الكود ما زال محجوزًا', codeHeldN: 'لا يمكن استخدام الكود في طلب آخر حاليًا',
+      codePendingT: 'بانتظار قرار بشأن حجز الكود',
+      loadingAria: 'جارٍ تحميل تفاصيل الطلب', errTitle: 'تعذر تحميل تفاصيل الطلب', errBody: 'حدثت مشكلة أثناء جلب التفاصيل. يرجى المحاولة مرة أخرى.', retry: 'إعادة المحاولة',
+      imgFailed: 'تعذر عرض الصورة', imgRetryAria: 'إعادة تحميل صورة التركيب'
+    };
+  }
+
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ar';
+    const rtl = lang === 'ar';
+    const t = this.strings(lang);
+    const rawStage = this.props.stage ?? 'review';
+    const stage = ['loading', 'error', 'imgFailed'].includes(rawStage) ? 'review' : rawStage;
+    const isReview = stage === 'review', isRejected = stage === 'rejected', isApproved = !isReview && !isRejected;
+    const st0 = this.state;
+    const c = this.claim(stage, lang);
+    const f2 = (n) => n.toFixed(2);
+
+    const mk = (label, at, state, last) => ({
+      label, sub: (state === 'done' || state === 'rejected') ? t.fmt(at, true) : state === 'current' ? t.now : t.waiting,
+      done: state === 'done', isCurrent: state === 'current', pending: state === 'pending', isRejected: state === 'rejected',
+      current: (state === 'current' || state === 'rejected') ? 'step' : 'false',
+      hasLine: !last, lineStyle: state === 'done' ? 'solid' : 'dashed', lineColor: state === 'done' ? '#15803d' : '#cbd5e1',
+      weight: state === 'pending' ? 500 : state === 'rejected' ? 700 : 600, ink: state === 'pending' ? '#64748b' : state === 'rejected' ? '#b91c1c' : '#0f172a',
+      subInk: state === 'current' ? '#b45309' : '#64748b'
+    });
+    const steps = isRejected
+      ? [mk(t.s1, c.submitted, 'done'), mk(t.s2, c.received, 'done'), mk(t.s3, c.reviewStart, 'done'), mk(t.s4rej, c.rejected, 'rejected', true)]
+      : isReview
+      ? [mk(t.s1, c.submitted, 'done'), mk(t.s2, c.received, 'done'), mk(t.s3, null, 'current'), mk(t.s4, null, 'pending'), mk(t.s5, null, 'pending', true)]
+      : [mk(t.s1, c.submitted, 'done'), mk(t.s2, c.received, 'done'), mk(t.s3, c.reviewStart, 'done'), mk(t.s4done, c.decided, 'done'), mk(t.s5done, c.creditedAt, 'done', true)];
+
+    const s = isRejected
+      ? { label: t.rejected, desc: t.rejectedDesc, bg: '#fef2f2', border: '#fedede', ink: '#b91c1c', descInk: '#7f1d1d' }
+      : isReview
+      ? { label: t.review, desc: t.reviewDesc, bg: '#fffbeb', border: '#fde68a', ink: '#78350f', descInk: '#78350f' }
+      : { label: t.approved, desc: t.approvedDesc, bg: '#ecfdf5', border: '#bbf7d0', ink: '#065f46', descInk: '#065f46' };
+
+    const pv = this.state.preview;
+    return {
+      t, lang, dir: rtl ? 'rtl' : 'ltr',
+      chevBack: rtl ? 'none' : 'scaleX(-1)',
+      c: { ...c, submittedAt: t.fmt(c.submitted, true), expected: f2(c.expected), credited: c.credited != null ? f2(c.credited) : '' },
+      isReview, isApproved, isRejected, s, steps,
+      mainRef: (el) => { this._main = el; }, codeRef: (el) => { this._code = el; },
+      codeRing: (this.props.focus ?? 'none') === 'code' ? '2px solid #004c9d' : 'none',
+      isLoading: st0.view === 'loading', isError: st0.view === 'error', isReady: st0.view === 'ready',
+      busyAria: st0.view === 'loading' ? 'true' : 'false',
+      skRows: [1, 2, 3, 4, 5], skSteps: [1, 2, 3, 4],
+      rejectedLine: c.rejected ? t.rejectedOn(t.fmt(c.rejected, false)) : '',
+      showActions: isRejected && st0.view === 'ready', mainPadBottom: isRejected ? '150px' : '40px',
+      partOk: !st0.imgFail, partFailed: st0.imgFail, imgRetrying: st0.imgRetrying, imgIdle: !st0.imgRetrying,
+      partBg: st0.imgFail ? '#f1f5f9' : 'radial-gradient(120% 90% at 30% 20%, #64748b 0%, #334155 60%, #1e293b 100%)',
+      partOutline: isRejected && c.reasonOn === 'part' ? '2px solid #b91c1c' : st0.imgFail ? '1px dashed #cbd5e1' : 'none',
+      partLabelInk: isRejected && c.reasonOn === 'part' ? '#b91c1c' : '#0f172a',
+      partAria: st0.imgFail ? t.imgRetryAria : t.viewPart,
+      partClick: () => {
+        if (!st0.imgFail) { this.setState({ preview: 'part' }); return; }
+        if (st0.imgRetrying) return;
+        this.setState({ imgRetrying: true });
+        clearTimeout(this._i);
+        this._i = setTimeout(() => this.setState({ imgRetrying: false, imgFail: false }), 1200);
+      },
+      retry: () => { this.setState({ view: 'loading' }); clearTimeout(this._r); this._r = setTimeout(() => this.setState({ view: 'ready' }), 1200); },
+      contactSupport: () => this.show(t.supportToast),
+      approvedLine: c.decided ? t.approvedOn(t.fmt(c.decided, false)) : '',
+      hasDiff: isApproved && c.credited !== c.expected, diffTitle: t.diffTitle(f2(c.expected)),
+      code: (() => {
+        const cs = this.props.codeStatus ?? 'auto';
+        const pick = cs && cs !== 'auto' ? cs : (isReview ? 'reserved' : isApproved ? 'used' : 'held');
+        const base = { lock: false, unlock: false, clock: false, check: false, hasNote: false, note: '' };
+        const v = {
+          reserved: { ...base, lock: true, title: t.codeReservedT, bg: '#eef5ff', border: '#dcebff', ink: '#004c9d', titleInk: '#002b5a' },
+          used: { ...base, check: true, title: t.codeUsed, bg: '#eef5ff', border: '#dcebff', ink: '#004c9d', titleInk: '#002b5a' },
+          released: { ...base, unlock: true, title: t.codeReleasedT, note: t.codeReleasedN, hasNote: true, bg: '#ecfdf5', border: '#bbf7d0', ink: '#15803d', titleInk: '#065f46' },
+          held: { ...base, lock: true, title: t.codeHeldT, note: t.codeHeldN, hasNote: true, bg: '#fffbeb', border: '#fde68a', ink: '#b45309', titleInk: '#78350f' },
+          pending: { ...base, clock: true, title: t.codePendingT, bg: '#f1f5f9', border: '#e2e8f0', ink: '#475569', titleInk: '#0f172a' }
+        };
+        return v[pick] || v.reserved;
+      })(),
+      hasPreview: !!pv, previewPart: pv === 'part', previewReg: pv === 'reg',
+      previewTitle: pv === 'reg' ? t.regPhoto : t.partPhoto, previewNote: pv === 'reg' ? t.noteReg : t.notePart,
+      viewReg: () => this.setState({ preview: 'reg' }),
+      closePreview: () => this.setState({ preview: null }),
+      copyId: () => { try { navigator.clipboard && navigator.clipboard.writeText(c.id); } catch (e) {} this.show(t.copied); },
+      hasToast: !!this.state.toast, toast: this.state.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

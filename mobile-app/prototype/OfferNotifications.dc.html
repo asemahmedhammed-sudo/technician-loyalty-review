@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#f8fafc}
+a{color:#004c9d}a:hover{color:#003a78}
+a:focus-visible,button:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 16px 24px; background: #f8fafc; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 18px;">
+  <div style="display: flex; flex-direction: column; gap: 4px;">
+    <h1 style="margin: 0; font-size: 22px; line-height: 32px; font-weight: 700;">{{t.title}}</h1>
+    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #475569;">{{t.sub}}</p>
+  </div>
+
+  <section aria-labelledby="mk-push" style="display: flex; flex-direction: column; gap: 10px;">
+    <h2 id="mk-push" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: #475569;">{{t.push}}</h2>
+    <div style="border-radius: 24px; padding: 14px; background: linear-gradient(160deg, #1e293b 0%, #334155 100%); display: flex; flex-direction: column; gap: 10px;">
+      <sc-for list="{{pushes}}" as="p" hint-placeholder-count="2">
+        <a href="{{p.href}}" style="display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.88); border-radius: 18px; padding: 12px; color: #0f172a; text-decoration: none; box-shadow: 0 6px 16px rgba(0,0,0,0.2);">
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 512 512" style="flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px; display: block; overflow: hidden;"><rect width="512" height="512" rx="0" fill="#004C9D"/><path d="M148,396 L256,192 L364,396" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="106" r="40" fill="#FFDE00"/></svg>
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+            <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 11px; line-height: 16px; color: #475569;">
+              <span style="font-weight: 600;">{{appName}}</span><span>{{p.time}}</span>
+            </span>
+            <span style="font-size: 14px; line-height: 20px; font-weight: 700;">{{p.title}}</span>
+            <span style="font-size: 13px; line-height: 18px; color: #334155;">{{p.body}}</span>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+    <span style="font-size: 12px; line-height: 18px; color: #64748b;">{{t.pushNote}}</span>
+  </section>
+
+  <section aria-labelledby="mk-inapp" style="display: flex; flex-direction: column; gap: 10px;">
+    <h2 id="mk-inapp" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: #475569;">{{t.inApp}}</h2>
+    <div role="status" style="display: flex; align-items: center; gap: 12px; background: #ffffff; border: 1px solid #dcebff; border-radius: 16px; padding: 12px; box-shadow: 0 10px 24px rgba(0,76,157,0.14);">
+      <span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #ffde00; color: #0f172a; display: flex; align-items: center; justify-content: center;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
+      </span>
+      <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+        <span style="font-size: 14px; line-height: 20px; font-weight: 700;">{{t.inAppTitle}}</span>
+        <span style="font-size: 12px; line-height: 18px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.offerName}}</span>
+      </span>
+      <a href="OffersPreview.dc.html" style="flex-shrink: 0; min-height: 40px; display: flex; align-items: center; border-radius: 10px; background: #004c9d; color: #ffffff; font-size: 13px; line-height: 20px; font-weight: 700; padding: 0 14px; text-decoration: none;">{{t.view}}</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="mk-seen" style="display: flex; flex-direction: column; gap: 10px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px;">
+    <h2 id="mk-seen" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700;">{{t.seenTitle}}</h2>
+    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #475569;">{{t.seenBody}}</p>
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px;">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; background: #f8fafc; border-radius: 12px; padding: 10px;">
+        <span style="position: relative; display: flex; color: #004c9d;">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
+          <span style="position: absolute; top: -6px; inset-inline-end: -10px; min-width: 18px; height: 18px; border-radius: 9999px; background: #e72125; border: 2px solid #ffffff; color: #ffffff; font-size: 11px; line-height: 14px; font-weight: 700; text-align: center; box-sizing: border-box;">1</span>
+        </span>
+        <span style="display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 700; color: #e72125;"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 9999px; background: #e72125;"></span>{{t.newTag}}</span>
+        <span style="font-size: 11px; line-height: 16px; color: #64748b;">{{t.before}}</span>
+      </div>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chev}};"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; background: #f8fafc; border-radius: 12px; padding: 10px;">
+        <span style="display: flex; color: #004c9d;"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg></span>
+        <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #475569;">{{t.seen}}</span>
+        <span style="font-size: 11px; line-height: 16px; color: #64748b;">{{t.after}}</span>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ar';
+    const en = lang === 'en';
+    const t = en ? {
+      title: 'Offer notifications', sub: 'Push notifications and in-app banners for offers (demo content).',
+      push: 'Push notifications', pushNote: 'Tapping a notification opens the offer preview directly.',
+      inApp: 'In-app banner', inAppTitle: 'New offer', offerName: 'Winter offer on brake shoes (example)', view: 'View',
+      seenTitle: 'When an offer counts as seen', seenBody: 'Opening the preview marks the offer as seen: the “New” dot disappears and the Offers tab badge updates.',
+      newTag: 'New', seen: 'Seen', before: 'Before opening', after: 'After opening'
+    } : {
+      title: 'إشعارات العروض', sub: 'إشعارات الدفع والتنبيهات داخل التطبيق للعروض (محتوى تجريبي).',
+      push: 'إشعارات الجهاز', pushNote: 'الضغط على الإشعار يفتح معاينة العرض مباشرة.',
+      inApp: 'تنبيه داخل التطبيق', inAppTitle: 'عرض جديد', offerName: 'عرض الشتاء على أقمشة الفرامل (مثال)', view: 'عرض',
+      seenTitle: 'متى يُعتبر العرض مقروءًا', seenBody: 'عند فتح المعاينة يُعتبر العرض مقروءًا: تختفي نقطة «جديد» ويتحدّث رقم تبويب العروض.',
+      newTag: 'جديد', seen: 'مقروء', before: 'قبل الفتح', after: 'بعد الفتح'
+    };
+    const pushes = en ? [
+      { title: 'New offer: Winter offer on brake shoes (example)', body: 'A seasonal offer for Silver technicians and above.', time: 'now', href: 'OffersPreview.dc.html' },
+      { title: '2 days left on Partner workshop discount (example)', body: 'Open the offer before it ends.', time: '9:00 AM', href: 'OffersPreviewSoon.dc.html' }
+    ] : [
+      { title: 'عرض جديد: عرض الشتاء على أقمشة الفرامل (مثال)', body: 'عرض موسمي لفنيي المستوى الفضي وما فوق.', time: 'الآن', href: 'OffersPreview.dc.html' },
+      { title: 'باقي يومين على انتهاء خصم الورش الشريكة (مثال)', body: 'افتح العرض قبل انتهائه.', time: '9:00 ص', href: 'OffersPreviewSoon.dc.html' }
+    ];
+    return { t, lang, appName: en ? 'TAB PAY' : 'تاب باي', dir: en ? 'ltr' : 'rtl', chev: en ? 'scaleX(-1)' : 'none', pushes };
+  }
+}
+</script>
+</body>
+</html>

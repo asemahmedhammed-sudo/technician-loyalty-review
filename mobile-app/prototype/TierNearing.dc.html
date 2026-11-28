@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#f8fafc}
+a{color:#004c9d}a:hover{color:#003a78}
+button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:active,a:active{transform:scale(0.98)}
+button:focus-visible,a:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}
+.mk-scroll::-webkit-scrollbar{display:none}
+@keyframes mkSheetUp{0%{transform:translateY(40px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes mkFade{0%{opacity:0}100%{opacity:1}}
+@keyframes mkPop{0%{transform:scale(0.5);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes mkRing{0%{transform:scale(0.7);opacity:0.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes mkShine{0%{transform:translateX(-120%) rotate(20deg)}100%{transform:translateX(220%) rotate(20deg)}}
+@keyframes mkFloat{0%{transform:translateY(14px);opacity:0}30%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+@keyframes mkRise{0%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.mk-sheet{animation:mkSheetUp 240ms ease-out both}
+.mk-fade{animation:mkFade 180ms ease-out both}
+.mk-pop{animation:mkPop 700ms cubic-bezier(.2,.8,.2,1) both}
+.mk-ring{animation:mkRing 1800ms ease-out infinite}
+.mk-shine{animation:mkShine 2400ms ease-in-out 800ms infinite}
+.mk-float{animation:mkFloat 2600ms ease-out infinite}
+.mk-rise{animation:mkRise 500ms ease-out both}
+@media (prefers-reduced-motion: reduce){.mk-sheet,.mk-fade,.mk-pop,.mk-ring,.mk-shine,.mk-float,.mk-rise{animation:none !important}}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f8fafc; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column;">
+
+  <sc-if value="{{isLevels}}" hint-placeholder-val="{{ true }}">
+    <header style="flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 52px 12px 12px; display: flex; align-items: center; gap: 8px;">
+      <a href="WalletHub.dc.html" aria-label="{{t.back}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 9999px; border: 1px solid #e2e8f0; background: #ffffff; color: #0f172a; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chevBack}};"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+      <h1 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700; flex-grow: 1;">{{t.title}}</h1>
+      <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 600; color: #475569; background: #f1f5f9; border-radius: 6px; padding: 2px 6px;">{{t.demo}}</span>
+    </header>
+
+    <main class="mk-scroll" style="flex-grow: 1; overflow-y: auto; scrollbar-width: none; padding: 16px 16px 112px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box;">
+
+      <sc-if value="{{isNearing}}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; background: #fefce8; border: 1.5px solid #fde047; border-radius: 14px; padding: 12px 14px;">
+          <span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 9999px; background: #ffde00; color: #0f172a; display: flex; align-items: center; justify-content: center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"></path></svg>
+          </span>
+          <span style="font-size: 15px; line-height: 22px; font-weight: 700; color: #713f12;">{{nearText}}</span>
+        </div>
+      </sc-if>
+
+      <section aria-labelledby="mk-cur" style="flex-shrink: 0; position: relative; overflow: hidden; background: {{cur.heroBg}}; border: 1.5px solid {{cur.border}}; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px;">
+        <span aria-hidden="true" style="position: absolute; top: -50px; inset-inline-end: -50px; width: 170px; height: 170px; border-radius: 9999px; border: 20px solid {{cur.glow}};"></span>
+        <div style="position: relative; display: flex; align-items: center; gap: 14px;">
+          <span aria-hidden="true" style="flex-shrink: 0; position: relative; width: 76px; height: 76px; border-radius: 9999px; background: {{cur.medal}}; border: 4px solid #ffffff; box-shadow: 0 6px 18px {{cur.shadow}}; color: #ffffff; display: flex; align-items: center; justify-content: center;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"></path></svg>
+          </span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <h2 id="mk-cur" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; color: {{cur.ink}};">{{cur.title}}</h2>
+            <span style="font-size: 14px; line-height: 20px; color: #334155;">{{cur.lifetime}}</span>
+            <span style="align-self: flex-start; margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 700; color: #ffffff; background: {{cur.ink}}; border-radius: 9999px; padding: 2px 10px;">{{cur.bonus}}</span>
+          </div>
+        </div>
+        <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}">
+          <div style="position: relative; display: flex; flex-direction: column; gap: 6px;">
+            <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pctNum}}" aria-label="{{remainText}}" style="height: 12px; border-radius: 6px; background: #ffffff; border: 1px solid {{cur.border}}; overflow: hidden; box-sizing: border-box;">
+              <div style="height: 100%; width: {{pct}}; background: {{cur.bar}}; border-radius: 6px;"></div>
+            </div>
+            <div dir="ltr" style="display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; font-weight: 600; color: #475569; flex-direction: {{rangeDir}};">
+              <span>{{fromLabel}}</span><span>{{toLabel}}</span>
+            </div>
+            <span style="font-size: 15px; line-height: 22px; font-weight: 700; color: #0f172a;">{{remainText}}</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{isTop}}" hint-placeholder-val="{{ false }}">
+          <div style="position: relative; display: flex; align-items: center; gap: 10px; background: #ffffff; border: 1px solid #fde047; border-radius: 12px; padding: 12px;">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a16207" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M2 8l4 10h12l4-10-6 4-4-7-4 7z"></path></svg>
+            <span style="font-size: 15px; line-height: 22px; font-weight: 700; color: #713f12;">{{t.goldMsg}}</span>
+          </div>
+        </sc-if>
+      </section>
+
+      <sc-if value="{{hasPending}}" hint-placeholder-val="{{ false }}">
+        <a href="MyRequests.dc.html" style="flex-shrink: 0; display: flex; align-items: flex-start; gap: 10px; background: #f1f5f9; border: 1px dashed #94a3b8; border-radius: 12px; padding: 10px 12px; color: #334155; text-decoration: none;">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          <span style="font-size: 13px; line-height: 20px;">{{pendingText}}</span>
+        </a>
+      </sc-if>
+
+      <section aria-labelledby="mk-bonus" style="flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+        <h2 id="mk-bonus" style="margin: 0; font-size: 15px; line-height: 24px; font-weight: 700;">{{t.bonusTitle}}</h2>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; line-height: 22px;">
+          <span style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px 10px;">{{ex.product}}</span>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chev}};"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+          <span style="background: {{cur.heroBg}}; border: 1.5px solid {{cur.border}}; color: {{cur.ink}}; border-radius: 10px; padding: 6px 10px; font-weight: 700;">{{ex.now}}</span>
+        </div>
+        <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; color: #475569;">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+            <span>{{ex.next}}</span>
+          </span>
+        </sc-if>
+        <span style="font-size: 11px; line-height: 16px; color: #64748b;">{{t.exampleNote}}</span>
+      </section>
+
+      <section aria-labelledby="mk-ladder" style="flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px;">
+        <h2 id="mk-ladder" style="margin: 0 0 12px; font-size: 15px; line-height: 24px; font-weight: 700;">{{t.ladder}}</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+          <sc-for list="{{ladder}}" as="l" hint-placeholder-count="4">
+            <li style="display: flex; gap: 10px;">
+              <div aria-hidden="true" style="width: 20px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+                <span style="flex-grow: 1; width: 0; border-inline-start: 2px {{l.lineTopStyle}} {{l.lineTop}}; min-height: 8px;"></span>
+                <span style="width: 12px; height: 12px; border-radius: 9999px; background: {{l.dot}}; border: 2px solid {{l.dotRing}}; box-sizing: border-box; flex-shrink: 0;"></span>
+                <span style="flex-grow: 1; width: 0; border-inline-start: 2px {{l.lineBotStyle}} {{l.lineBot}}; min-height: 8px;"></span>
+              </div>
+              <button onClick="{{l.open}}" aria-label="{{l.aria}}" style="flex-grow: 1; margin: 4px 0; border: {{l.frame}}; border-radius: 14px; background: {{l.rowBg}}; color: #0f172a; display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: start; opacity: {{l.op}};">
+                <span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 9999px; background: {{l.medal}}; color: #ffffff; display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff; box-shadow: 0 0 0 1px {{l.border}};">
+                  <sc-if value="{{l.reached}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                  <sc-if value="{{l.notReached}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"></path></svg></sc-if>
+                </span>
+                <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                  <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span style="font-size: 15px; line-height: 22px; font-weight: 700; color: {{l.nameInk}};">{{l.name}}</span>
+                    <sc-if value="{{l.hasTag}}" hint-placeholder-val="{{ false }}">
+                      <span style="font-size: 11px; line-height: 16px; font-weight: 700; color: {{l.tagInk}}; background: {{l.tagBg}}; border: 1px solid {{l.tagBorder}}; border-radius: 9999px; padding: 0 8px;">{{l.tag}}</span>
+                    </sc-if>
+                  </span>
+                  <span dir="ltr" style="font-size: 12px; line-height: 16px; color: #475569; text-align: {{startAlign}};">{{l.range}}</span>
+                </span>
+                <span style="flex-shrink: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: {{l.nameInk}};">+{{l.bonus}}%</span>
+              </button>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+
+      <p style="flex-shrink: 0; margin: 0; display: flex; align-items: flex-start; gap: 8px; background: #eef5ff; border: 1px solid #dcebff; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 20px; color: #002b5a;">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004c9d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <span>{{t.infoLine}}</span>
+      </p>
+    </main>
+
+    <sc-if value="{{hasSheet}}" hint-placeholder-val="{{ false }}">
+      <div class="mk-fade" style="position: absolute; inset: 0; background: rgba(15,23,42,0.5); z-index: 8;">
+        <section role="dialog" aria-modal="true" aria-labelledby="mk-sheet" class="mk-sheet" style="position: absolute; bottom: 0; inset-inline: 0; background: #ffffff; border-radius: 24px 24px 0 0; padding: 10px 16px 34px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box;">
+          <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #e2e8f0;"></span>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span aria-hidden="true" style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 9999px; background: {{sh.medal}}; color: #ffffff; border: 3px solid #ffffff; box-shadow: 0 0 0 1px {{sh.border}}; display: flex; align-items: center; justify-content: center;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"></path></svg>
+            </span>
+            <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px;">
+              <h2 id="mk-sheet" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; color: {{sh.ink}};">{{sh.name}}</h2>
+              <span style="align-self: flex-start; font-size: 12px; line-height: 16px; font-weight: 700; color: {{sh.tagInk}}; background: {{sh.tagBg}}; border: 1px solid {{sh.tagBorder}}; border-radius: 9999px; padding: 1px 10px;">{{sh.status}}</span>
+            </div>
+            <button onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 44px; height: 44px; flex-shrink: 0; border: 0; border-radius: 9999px; background: #f1f5f9; color: #0f172a; display: flex; align-items: center; justify-content: center; padding: 0;">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+            </button>
+          </div>
+          <dl style="margin: 0; border: 1px solid #e2e8f0; border-radius: 14px; padding: 2px 12px; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.range}}</dt><dd dir="ltr" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700;">{{sh.range}}</dd></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.bonusLabel}}</dt><dd style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: {{sh.ink}};">{{sh.bonus}}</dd></div>
+          </dl>
+          <sc-if value="{{sh.hasNeed}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px; background: #fefce8; border: 1px solid #fde047; border-radius: 12px; padding: 12px;">
+              <span style="font-size: 15px; line-height: 22px; font-weight: 700; color: #713f12;">{{sh.need}}</span>
+              <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pctNum}}" aria-label="{{sh.need}}" style="height: 8px; border-radius: 4px; background: #ffffff; overflow: hidden;">
+                <div style="height: 100%; width: {{pct}}; background: #ca8a04; border-radius: 4px;"></div>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{sh.hasNote}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; font-size: 13px; line-height: 20px; color: #475569;">{{sh.note}}</p>
+          </sc-if>
+          <p style="margin: 0; font-size: 12px; line-height: 18px; color: #64748b;">{{t.onlyBenefit}}</p>
+        </section>
+      </div>
+    </sc-if>
+
+    <nav aria-label="{{t.navLabel}}" style="position: absolute; bottom: 0; inset-inline: 0; height: 88px; background: #ffffff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding: 6px 4px 0; box-sizing: border-box; z-index: 4;">
+      <a href="Main.dc.html" style="height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #64748b; text-decoration: none;">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M10 20v-6h4v6"></path></svg>
+        <span style="font-size: 12px; line-height: 16px; font-weight: 500;">{{t.navHome}}</span>
+      </a>
+      <a href="MyRequests.dc.html" style="height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #64748b; text-decoration: none;">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M9 12h6M9 16h4"></path></svg>
+        <span style="font-size: 12px; line-height: 16px; font-weight: 500;">{{t.navClaims}}</span>
+      </a>
+      <div style="display: flex; justify-content: center;">
+        <a href="ScanFlow.dc.html" aria-label="{{t.navScan}}" style="width: 64px; height: 64px; margin-top: -26px; border-radius: 9999px; border: 4px solid #ffffff; background: #004c9d; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,76,157,0.28); box-sizing: border-box;">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 8v8M10.5 8v8M14 8v8M17 8v8"></path></svg>
+        </a>
+      </div>
+      <a href="WalletHub.dc.html" aria-current="page" style="height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #004c9d; text-decoration: none; position: relative;">
+        <span aria-hidden="true" style="position: absolute; top: -6px; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: #004c9d;"></span>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h15V7"></path><circle cx="16" cy="14" r="1.5"></circle></svg>
+        <span style="font-size: 12px; line-height: 16px; font-weight: 700;">{{t.navWallet}}</span>
+      </a>
+      <a href="Offers.dc.html" style="text-decoration: none; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #64748b;">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
+        <span style="font-size: 12px; line-height: 16px; font-weight: 500;">{{t.navOffers}}</span>
+      </a>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{isUpgrade}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: radial-gradient(120% 60% at 50% 22%, #ffffff 0%, #eef2f6 55%, #e2e8f0 100%); display: flex; flex-direction: column; padding: 64px 16px 34px; box-sizing: border-box; gap: 16px;">
+      <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none;">
+        <span class="mk-float" style="position: absolute; top: 120px; left: 60px; width: 8px; height: 8px; border-radius: 2px; background: #ffde00; animation-delay: 200ms;"></span>
+        <span class="mk-float" style="position: absolute; top: 90px; right: 70px; width: 6px; height: 6px; border-radius: 9999px; background: #004c9d; animation-delay: 700ms;"></span>
+        <span class="mk-float" style="position: absolute; top: 210px; right: 46px; width: 8px; height: 8px; border-radius: 2px; background: #94a3b8; animation-delay: 1100ms;"></span>
+        <span class="mk-float" style="position: absolute; top: 230px; left: 40px; width: 6px; height: 6px; border-radius: 9999px; background: #e72125; animation-delay: 1500ms;"></span>
+      </div>
+      <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;">
+        <div aria-hidden="true" style="position: relative; width: 168px; height: 168px; display: flex; align-items: center; justify-content: center;">
+          <span class="mk-ring" style="position: absolute; inset: 24px; border-radius: 9999px; border: 2px solid #94a3b8;"></span>
+          <span class="mk-ring" style="position: absolute; inset: 24px; border-radius: 9999px; border: 2px solid #cbd5e1; animation-delay: 900ms;"></span>
+          <span class="mk-pop" style="position: relative; width: 120px; height: 120px; border-radius: 9999px; background: linear-gradient(145deg, #e2e8f0 0%, #94a3b8 55%, #64748b 100%); border: 5px solid #ffffff; box-shadow: 0 14px 32px rgba(51,65,85,0.35); color: #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+            <span class="mk-shine" style="position: absolute; top: -20px; bottom: -20px; width: 30px; background: rgba(255,255,255,0.45);"></span>
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"></path></svg>
+          </span>
+        </div>
+        <h1 class="mk-rise" style="margin: 0; font-size: 26px; line-height: 36px; font-weight: 700; animation-delay: 350ms;">{{up.title}}</h1>
+        <span class="mk-rise" style="font-size: 15px; line-height: 22px; font-weight: 700; color: #334155; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 9999px; padding: 4px 14px; animation-delay: 450ms;">{{up.bonus}}</span>
+      </div>
+      <div class="mk-rise" style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; animation-delay: 550ms;">
+        <div style="background: #fff7ed; border: 1px solid #fee4c5; border-radius: 14px; padding: 10px; text-align: center; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 11px; line-height: 16px; color: #9a3412;">{{t.prev}}</span>
+          <span style="font-size: 16px; line-height: 24px; font-weight: 700; color: #9a3412;">{{up.prevName}}</span>
+          <span style="font-size: 12px; line-height: 16px; color: #9a3412;">+{{up.prevBonus}}%</span>
+        </div>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chev}};"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+        <div style="background: #ffffff; border: 2px solid #64748b; border-radius: 14px; padding: 10px; text-align: center; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 11px; line-height: 16px; color: #334155;">{{t.newTier}}</span>
+          <span style="font-size: 16px; line-height: 24px; font-weight: 700; color: #334155;">{{up.newName}}</span>
+          <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #334155;">+{{up.newBonus}}%</span>
+        </div>
+      </div>
+      <dl class="mk-rise" style="position: relative; margin: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2px 14px; display: flex; flex-direction: column; animation-delay: 650ms;">
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.lifetimeLabel}}</dt><dd style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700;">{{up.lifetime}}</dd></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.upDate}}</dt><dd style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600;">{{up.date}}</dd></div>
+      </dl>
+      <div style="position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 10px;">
+        <button onClick="{{viewMine}}" style="height: 56px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700;">{{t.viewMine}}</button>
+        <a href="WalletHub.dc.html" style="height: 48px; border-radius: 12px; border: 1px solid #cbd5e1; background: #ffffff; color: #004c9d; font-size: 15px; line-height: 22px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box;">{{t.backWallet}}</a>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["levels","sheet","nearing","pending","gold","upgrade"],"default":"nearing","section":"Prototype state"},"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    const p = this.props || args[0] || {};
+    this.state = this.initial(p.stage ?? 'nearing');
+  }
+  initial(stage) {
+    const s = { screen: 'levels', scenario: 'bronze', sheet: null };
+    if (stage === 'sheet') s.sheet = 'silver';
+    if (stage === 'nearing') s.scenario = 'nearing';
+    if (stage === 'pending') s.scenario = 'pending';
+    if (stage === 'gold') s.scenario = 'gold';
+    if (stage === 'upgrade') { s.screen = 'upgrade'; s.scenario = 'silver'; }
+    return s;
+  }
+  componentDidUpdate(prev) { if (prev.stage !== this.props.stage) this.setState(this.initial(this.props.stage ?? 'nearing')); }
+
+  data(scenario) {
+    const tiers = [
+      { id: 'basic', min: 0, max: 999, bonus: 0 }, { id: 'bronze', min: 1000, max: 1999, bonus: 10 },
+      { id: 'silver', min: 2000, max: 3999, bonus: 20 }, { id: 'gold', min: 4000, max: null, bonus: 30 }
+    ];
+    const sc = {
+      bronze: { lifetime: 1240, tierId: 'bronze' },
+      nearing: { lifetime: 1910, tierId: 'bronze' },
+      pending: { lifetime: 1240, tierId: 'bronze', pendingPts: 12 },
+      gold: { lifetime: 4260, tierId: 'gold' },
+      silver: { lifetime: 2010, tierId: 'silver', prevTierId: 'bronze', upgradedAt: [2026, 10, 27] }
+    }[scenario];
+    return { tiers, examplePts: 10, ...sc };
+  }
+
+  strings(lang) {
+    const arM = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const enM = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    if (lang === 'en') return {
+      day: (d) => d[2] + ' ' + enM[d[1]] + ' ' + d[0],
+      title: 'Levels & upgrades', back: 'Back to wallet', demo: 'Demo data', close: 'Close',
+      name: { basic: 'Basic', bronze: 'Bronze', silver: 'Silver', gold: 'Gold' },
+      current: (n) => 'Your current level: ' + n, lifetime: (n) => 'Total earned points: ' + n, bonus: (b) => '+' + b + '% on every product’s points',
+      remain: (r, n) => r + ' points to reach ' + n, near: (n, r) => 'You’re close to ' + n + '! Only ' + r + ' points to go',
+      goldMsg: 'Congratulations! You’re at the highest level in the program',
+      pending: (p) => 'You have installation requests under review worth +' + p + ' points. They count after approval.',
+      bonusTitle: 'How your level bonus works', exProduct: (p) => 'A ' + p + '-point product', exNow: (p, b) => p + ' points for you (+' + b + '%)',
+      exNext: (n, p) => 'On ' + n + ': ' + p + ' points', exampleNote: 'Example only. The system calculates the final points for each product.',
+      ladder: 'Program levels', tag: { current: 'Current level', reached: 'Reached', next: 'Next level', future: 'Upcoming level' },
+      infoLine: 'Your earned points don’t go down when you withdraw, and your level never drops.',
+      range: 'Points range', bonusLabel: 'Level bonus', need: (r) => 'You need ' + r + ' more points',
+      noteReached: 'You’ve already reached this level.', noteCurrent: 'This is your level now.', noteFuture: (n) => 'Unlocks after ' + n + '.',
+      onlyBenefit: 'The level bonus is the only benefit of each level.',
+      upTitle: (n) => 'Congratulations! You’ve been upgraded to ' + n, upBonus: (b) => '+' + b + '% on every product’s points',
+      prev: 'Previous level', newTier: 'New level', lifetimeLabel: 'Total earned points', upDate: 'Upgrade date', viewMine: 'View my level', backWallet: 'Back to wallet',
+      openTier: (n, s) => n + ', ' + s + '. Open details',
+      navLabel: 'Main navigation', navHome: 'Home', navClaims: 'My requests', navScan: 'Scan product barcode', navWallet: 'Wallet', navOffers: 'Offers'
+    };
+    return {
+      day: (d) => d[2] + ' ' + arM[d[1]] + ' ' + d[0],
+      title: 'المستويات والترقية', back: 'العودة إلى المحفظة', demo: 'بيانات تجريبية', close: 'إغلاق',
+      name: { basic: 'أساسي', bronze: 'برونزي', silver: 'فضي', gold: 'ذهبي' },
+      current: (n) => 'مستواك الحالي: ' + n, lifetime: (n) => 'إجمالي النقاط المكتسبة: ' + n, bonus: (b) => '+' + b + '% على نقاط كل منتج',
+      remain: (r, n) => 'باقي ' + r + ' نقطة للوصول إلى ' + n, near: (n, r) => 'أنت قريب من ' + n + '! باقي ' + r + ' نقطة فقط',
+      goldMsg: 'مبروك! أنت في أعلى مستوى في البرنامج',
+      pending: (p) => 'لديك طلبات تركيب قيد المراجعة بـ +' + p + ' نقطة. ستُحتسب بعد اعتمادها.',
+      bonusTitle: 'كيف تعمل مكافأة المستوى', exProduct: (p) => 'منتج بـ ' + p + ' نقاط', exNow: (p, b) => p + ' نقطة لك (+' + b + '%)',
+      exNext: (n, p) => 'في ' + n + ': ' + p + ' نقطة', exampleNote: 'مثال توضيحي. النظام يحسب النقاط النهائية لكل منتج.',
+      ladder: 'مستويات البرنامج', tag: { current: 'المستوى الحالي', reached: 'تم الوصول إليه', next: 'المستوى التالي', future: 'مستوى قادم' },
+      infoLine: 'نقاطك المكتسبة لا تنقص عند السحب، ومستواك لا ينزل.',
+      range: 'نطاق النقاط', bonusLabel: 'مكافأة المستوى', need: (r) => 'تحتاج ' + r + ' نقطة إضافية',
+      noteReached: 'وصلت إلى هذا المستوى من قبل.', noteCurrent: 'هذا مستواك الآن.', noteFuture: (n) => 'يُفتح بعد الوصول إلى ' + n + '.',
+      onlyBenefit: 'مكافأة المستوى هي الميزة الوحيدة لكل مستوى.',
+      upTitle: (n) => 'مبروك! تمت ترقيتك إلى ' + n, upBonus: (b) => '+' + b + '% على نقاط كل منتج',
+      prev: 'المستوى السابق', newTier: 'المستوى الجديد', lifetimeLabel: 'إجمالي النقاط المكتسبة', upDate: 'تاريخ الترقية', viewMine: 'عرض مستواي', backWallet: 'العودة للمحفظة',
+      openTier: (n, s) => n + '، ' + s + '. فتح التفاصيل',
+      navLabel: 'التنقل الرئيسي', navHome: 'الرئيسية', navClaims: 'طلباتي', navScan: 'مسح باركود المنتج', navWallet: 'المحفظة', navOffers: 'العروض'
+    };
+  }
+
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ar';
+    const rtl = lang === 'ar';
+    const t = this.strings(lang);
+    const st = this.state;
+    const d = this.data(st.scenario);
+    const n0 = (n) => Math.round(n).toLocaleString('en-US');
+    const C = {
+      basic: { heroBg: '#f8fafc', border: '#cbd5e1', glow: 'rgba(100,116,139,0.08)', medal: 'linear-gradient(145deg,#94a3b8,#475569)', shadow: 'rgba(71,85,105,0.3)', ink: '#334155', bar: '#64748b' },
+      bronze: { heroBg: '#fff7ed', border: '#fdba74', glow: 'rgba(194,65,12,0.08)', medal: 'linear-gradient(145deg,#fb923c,#9a3412)', shadow: 'rgba(154,52,18,0.35)', ink: '#9a3412', bar: '#c2410c' },
+      silver: { heroBg: '#f1f5f9', border: '#94a3b8', glow: 'rgba(71,85,105,0.08)', medal: 'linear-gradient(145deg,#cbd5e1,#64748b)', shadow: 'rgba(51,65,85,0.35)', ink: '#334155', bar: '#475569' },
+      gold: { heroBg: '#fefce8', border: '#facc15', glow: 'rgba(202,138,4,0.1)', medal: 'linear-gradient(145deg,#fde047,#a16207)', shadow: 'rgba(161,98,7,0.35)', ink: '#854d0e', bar: '#ca8a04' }
+    };
+    const ci = d.tiers.findIndex((x) => x.id === d.tierId);
+    const cur = d.tiers[ci], next = d.tiers[ci + 1];
+    const remain = next ? next.min - d.lifetime : 0;
+    const pctNum = next ? Math.max(0, Math.min(100, Math.round(((d.lifetime - cur.min) / (next.min - cur.min)) * 100))) : 100;
+    const nearing = !!next && remain <= Math.round((next.min - cur.min) * 0.1);
+    const rangeOf = (x) => x.max == null ? n0(x.min) + '+' : n0(x.min) + ' – ' + n0(x.max);
+    const withBonus = (b) => Math.round(d.examplePts * (1 + b / 100));
+
+    const statusOf = (i) => i < ci ? 'reached' : i === ci ? 'current' : i === ci + 1 ? 'next' : 'future';
+    const tagStyle = {
+      current: { tagInk: '#ffffff', tagBg: '#004c9d', tagBorder: '#004c9d' }, reached: { tagInk: '#15803d', tagBg: '#ecfdf5', tagBorder: '#bbf7d0' },
+      next: { tagInk: '#004c9d', tagBg: '#eef5ff', tagBorder: '#7fa5ce' }, future: { tagInk: '#64748b', tagBg: '#f1f5f9', tagBorder: '#e2e8f0' }
+    };
+    const ladder = d.tiers.map((x, i) => {
+      const s = statusOf(i), c = C[x.id];
+      return {
+        name: t.name[x.id], range: rangeOf(x), bonus: x.bonus, border: c.border, ...tagStyle[s],
+        tag: t.tag[s], hasTag: s !== 'reached' || true,
+        reached: s === 'reached', notReached: s !== 'reached',
+        medal: s === 'future' ? '#cbd5e1' : s === 'reached' ? '#15803d' : c.medal,
+        frame: s === 'current' ? '2px solid ' + c.border : s === 'next' ? '1.5px dashed #7fa5ce' : '1px solid #e2e8f0',
+        rowBg: s === 'current' ? c.heroBg : '#ffffff',
+        op: s === 'future' ? '0.6' : s === 'reached' ? '0.8' : '1',
+        nameInk: s === 'future' ? '#64748b' : s === 'current' ? c.ink : '#0f172a',
+        dot: s === 'reached' || s === 'current' ? '#15803d' : '#ffffff', dotRing: s === 'reached' || s === 'current' ? '#15803d' : '#cbd5e1',
+        aria: t.openTier(t.name[x.id], t.tag[s]),
+        open: () => this.setState({ sheet: x.id }), idx: i
+      };
+    }).reverse().map((l, k, arr) => ({
+      ...l,
+      lineTop: k === 0 ? 'transparent' : (arr[k - 1].reached || arr[k - 1].tag === t.tag.current ? '#15803d' : '#cbd5e1'),
+      lineTopStyle: k === 0 ? 'solid' : (l.reached || l.tag === t.tag.current) && (arr[k - 1].reached || arr[k - 1].tag === t.tag.current) ? 'solid' : 'dashed',
+      lineBot: k === arr.length - 1 ? 'transparent' : (l.reached || l.tag === t.tag.current ? '#15803d' : '#cbd5e1'),
+      lineBotStyle: (l.reached || l.tag === t.tag.current) ? 'solid' : 'dashed'
+    }));
+
+    const si = st.sheet ? d.tiers.findIndex((x) => x.id === st.sheet) : -1;
+    const sT = si >= 0 ? d.tiers[si] : null, ss = si >= 0 ? statusOf(si) : null;
+    const sh = sT ? {
+      ...C[sT.id], ...tagStyle[ss], name: t.name[sT.id], range: rangeOf(sT), bonus: t.bonus(sT.bonus), status: t.tag[ss],
+      hasNeed: ss === 'next', need: ss === 'next' ? t.need(n0(sT.min - d.lifetime)) : '',
+      hasNote: ss !== 'next', note: ss === 'reached' ? t.noteReached : ss === 'current' ? t.noteCurrent : ss === 'future' ? t.noteFuture(t.name[d.tiers[si - 1].id]) : ''
+    } : {};
+
+    const prev = d.prevTierId ? d.tiers.find((x) => x.id === d.prevTierId) : null;
+    return {
+      t, lang, dir: rtl ? 'rtl' : 'ltr', chevBack: rtl ? 'none' : 'scaleX(-1)', chev: rtl ? 'none' : 'scaleX(-1)', startAlign: rtl ? 'right' : 'left',
+      rangeDir: rtl ? 'row-reverse' : 'row',
+      isLevels: st.screen === 'levels', isUpgrade: st.screen === 'upgrade',
+      cur: { ...C[cur.id], title: t.current(t.name[cur.id]), lifetime: t.lifetime(n0(d.lifetime)), bonus: t.bonus(cur.bonus) },
+      hasNext: !!next, isTop: !next, isNearing: nearing,
+      nearText: next ? t.near(t.name[next.id], n0(remain)) : '',
+      pctNum, pct: pctNum + '%',
+      fromLabel: n0(cur.min), toLabel: next ? n0(next.min) : '',
+      remainText: next ? t.remain(n0(remain), t.name[next.id]) : '',
+      hasPending: !!d.pendingPts, pendingText: d.pendingPts ? t.pending(n0(d.pendingPts)) : '',
+      ex: { product: t.exProduct(n0(d.examplePts)), now: t.exNow(n0(withBonus(cur.bonus)), cur.bonus), next: next ? t.exNext(t.name[next.id], n0(withBonus(next.bonus))) : '' },
+      ladder, hasSheet: !!sT, sh,
+      up: prev ? { title: t.upTitle(t.name[cur.id]), bonus: t.upBonus(cur.bonus), prevName: t.name[prev.id], prevBonus: prev.bonus,
+        newName: t.name[cur.id], newBonus: cur.bonus, lifetime: n0(d.lifetime), date: t.day(d.upgradedAt) } : {},
+      closeSheet: () => this.setState({ sheet: null }),
+      viewMine: () => this.setState({ screen: 'levels' })
+    };
+  }
+}
+</script>
+</body>
+</html>

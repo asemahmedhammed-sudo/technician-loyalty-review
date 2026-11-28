@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#f8fafc}
+a{color:#004c9d}a:hover{color:#003a78}
+button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:active,a:active{transform:scale(0.98)}
+button:focus-visible,a:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}
+.mk-scroll::-webkit-scrollbar{display:none}
+@keyframes mkSheetUp{0%{transform:translateY(40px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes mkFade{0%{opacity:0}100%{opacity:1}}
+.mk-sheet{animation:mkSheetUp 260ms ease-out both}
+.mk-fade{animation:mkFade 180ms ease-out both}
+.mk-card{transition:transform 140ms ease, box-shadow 140ms ease}
+.mk-card:active{transform:scale(0.985)}
+@media (prefers-reduced-motion: reduce){.mk-sheet,.mk-fade{animation:none !important}.mk-slide{transition:none !important}}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f8fafc; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column;">
+
+  <header style="flex-shrink: 0; background: #ffffff; padding: 52px 16px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+    <h1 style="margin: 0; font-size: 26px; line-height: 36px; font-weight: 700;">{{t.title}}</h1>
+    <span style="font-size: 11px; line-height: 16px; font-weight: 600; color: #475569; background: #f1f5f9; border-radius: 6px; padding: 2px 6px;">{{t.demo}}</span>
+  </header>
+
+  <sc-if value="{{offline}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 8px; background: #334155; color: #ffffff; padding: 6px 16px; font-size: 12px; line-height: 18px; font-weight: 600;">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"></path><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.3-1.6M12 20h.01"></path></svg>
+      <span>{{t.offline}}</span>
+    </div>
+  </sc-if>
+
+  <main class="mk-scroll" style="flex-grow: 1; overflow-y: auto; scrollbar-width: none; padding: 8px 16px 112px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box; background: linear-gradient(180deg, #ffffff 0, #ffffff 120px, #f8fafc 120px);">
+
+    <sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+      <div role="status" aria-label="{{t.loadingAria}}" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 16px;">
+        <span aria-hidden="true" class="mk-sk" style="width: 100%; aspect-ratio: 2 / 1; border-radius: 20px;"></span>
+        <div aria-hidden="true" style="display: flex; gap: 8px;"><span class="mk-sk" style="width: 96px; height: 40px; border-radius: 9999px;"></span><span class="mk-sk" style="width: 96px; height: 40px; border-radius: 9999px;"></span></div>
+        <sc-for list="{{skCards}}" as="s" hint-placeholder-count="2">
+          <div aria-hidden="true" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; overflow: hidden;">
+            <span class="mk-sk" style="display: block; width: 100%; aspect-ratio: 2 / 1;"></span>
+            <div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;"><span class="mk-sk" style="height: 16px; width: 70%; border-radius: 4px;"></span><span class="mk-sk" style="height: 12px; width: 90%; border-radius: 4px;"></span><span class="mk-sk" style="height: 12px; width: 40%; border-radius: 4px;"></span></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="flex-shrink: 0; margin-top: 64px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 12px;">
+        <span aria-hidden="true" style="width: 96px; height: 96px; border-radius: 9999px; background: #fef2f2; border: 1px solid #fedede; display: flex; align-items: center; justify-content: center;">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"></path><path d="M5.8 8.5A6 6 0 0 0 6.5 20H17c.6 0 1.2-.1 1.7-.3M21.5 16.5A4.5 4.5 0 0 0 17.5 10a6 6 0 0 0-8.3-4.7"></path></svg>
+        </span>
+        <h2 style="margin: 8px 0 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.errTitle}}</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; color: #475569;">{{t.errBody}}</p>
+        <button onClick="{{retry}}" style="margin-top: 8px; min-width: 200px; height: 52px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 15px; line-height: 22px; font-weight: 700; padding: 0 20px;">{{t.retry}}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{noOffers}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="flex-shrink: 0; margin-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 16px;">
+        <div aria-hidden="true" style="position: relative; width: 150px; height: 120px;">
+          <span style="position: absolute; inset: 14px 14px 0; border-radius: 9999px; background: #eef5ff;"></span>
+          <span style="position: absolute; top: 26px; left: 28px; width: 94px; height: 60px; border-radius: 12px; background: #ffffff; border: 2px solid #dcebff; transform: rotate(-6deg); box-shadow: 0 8px 20px rgba(0,76,157,0.12);"></span>
+          <span style="position: absolute; top: 36px; left: 40px; width: 40px; height: 8px; border-radius: 4px; background: #dcebff; transform: rotate(-6deg);"></span>
+          <span style="position: absolute; top: 52px; left: 42px; width: 60px; height: 8px; border-radius: 4px; background: #dcebff; transform: rotate(-6deg);"></span>
+          <span style="position: absolute; top: 66px; left: 98px; width: 34px; height: 34px; border-radius: 9999px; background: #ffde00; border: 3px solid #ffffff; display: flex; align-items: center; justify-content: center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"></path></svg>
+          </span>
+        </div>
+        <h2 style="margin: 4px 0 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.noOffersTitle}}</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; color: #475569; max-width: 300px;">{{t.noOffersBody}}</p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isReady}}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{hasFeatured}}" hint-placeholder-val="{{ true }}">
+      <section aria-roledescription="carousel" aria-label="{{t.featuredAria}}" onPointerDown="{{pause}}" onPointerUp="{{resume}}" onPointerLeave="{{resume}}" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; width: 100%; aspect-ratio: 2 / 1; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,43,90,0.22);">
+          <sc-for list="{{featured}}" as="f" hint-placeholder-count="1">
+            <button onClick="{{f.open}}" aria-hidden="{{f.hidden}}" tabindex="{{f.tab}}" aria-label="{{f.aria}}" class="mk-slide" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; text-align: start; color: #ffffff; opacity: {{f.opacity}}; transition: opacity 700ms ease; pointer-events: {{f.events}};">
+              <span aria-hidden="true" style="position: absolute; inset: 0; background: {{f.art.bg}};"></span>
+              <span aria-hidden="true" style="position: absolute; top: {{f.art.top}}; inset-inline-end: {{f.art.end}}; width: {{f.art.size}}; height: {{f.art.size}}; border-radius: 9999px; background: {{f.art.disc}}; box-shadow: 0 18px 36px rgba(0,0,0,0.35);"></span>
+              <span aria-hidden="true" style="position: absolute; top: {{f.art.accTop}}; inset-inline-end: {{f.art.accEnd}}; width: {{f.art.accW}}; height: {{f.art.accH}}; border-radius: {{f.art.accR}}; background: {{f.art.acc}}; transform: rotate({{f.art.accRot}});"></span>
+              <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,20,45,0.85) 0%, rgba(0,20,45,0.35) 45%, rgba(0,20,45,0) 70%);"></span>
+              <span style="position: absolute; top: 12px; inset-inline-start: 12px; font-size: 12px; line-height: 16px; font-weight: 700; color: #0f172a; background: #ffde00; border-radius: 9999px; padding: 3px 10px;">{{f.badge}}</span>
+              <span style="position: absolute; bottom: 14px; inset-inline: 16px; display: flex; flex-direction: column; gap: 2px;">
+                <span style="font-size: 20px; line-height: 28px; font-weight: 700; text-shadow: 0 1px 8px rgba(0,0,0,0.4);">{{f.title}}</span>
+                <span style="font-size: 12px; line-height: 16px; color: #dcebff;">{{f.validity}}</span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{multiFeatured}}" hint-placeholder-val="{{ false }}">
+          <div role="tablist" aria-label="{{t.dotsAria}}" style="display: flex; justify-content: center; gap: 6px;">
+            <sc-for list="{{featured}}" as="f" hint-placeholder-count="2">
+              <button role="tab" aria-selected="{{f.selected}}" aria-label="{{f.dotAria}}" onClick="{{f.go}}" style="width: 24px; height: 24px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;">
+                <span style="display: block; width: {{f.dotW}}; height: 6px; border-radius: 9999px; background: {{f.dotBg}}; transition: width 240ms ease;"></span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </section>
+    </sc-if>
+
+    <div role="tablist" aria-label="{{t.filterAria}}" style="flex-shrink: 0; display: flex; gap: 8px;">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="2">
+        <button role="tab" aria-selected="{{c.selected}}" onClick="{{c.pick}}" style="min-height: 40px; border-radius: 9999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; padding: 0 16px; font-size: 14px; line-height: 20px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+          <span>{{c.label}}</span>
+          <span style="min-width: 20px; height: 20px; border-radius: 9999px; background: {{c.countBg}}; color: #0f172a; font-size: 12px; line-height: 20px; font-weight: 700; text-align: center; padding: 0 5px; box-sizing: border-box;">{{c.count}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <sc-for list="{{list}}" as="o" hint-placeholder-count="3">
+      <button onClick="{{o.open}}" aria-label="{{o.aria}}" class="mk-card" style="flex-shrink: 0; width: 100%; border: 1px solid #e2e8f0; border-radius: 18px; background: #ffffff; color: #0f172a; padding: 0; overflow: hidden; text-align: start; box-shadow: 0 6px 18px rgba(15,23,42,0.06); display: flex; flex-direction: column;">
+        <span aria-hidden="true" style="position: relative; display: block; width: 100%; aspect-ratio: 2 / 1; overflow: hidden;">
+          <span style="position: absolute; inset: 0; background: {{o.art.bg}};"></span>
+          <span style="position: absolute; top: {{o.art.top}}; inset-inline-end: {{o.art.end}}; width: {{o.art.size}}; height: {{o.art.size}}; border-radius: 9999px; background: {{o.art.disc}}; box-shadow: 0 14px 30px rgba(0,0,0,0.3);"></span>
+          <span style="position: absolute; top: {{o.art.accTop}}; inset-inline-end: {{o.art.accEnd}}; width: {{o.art.accW}}; height: {{o.art.accH}}; border-radius: {{o.art.accR}}; background: {{o.art.acc}}; transform: rotate({{o.art.accRot}});"></span>
+          <sc-if value="{{o.upcoming}}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; inset: 0; background: rgba(241,245,249,0.72); backdrop-filter: grayscale(1); -webkit-backdrop-filter: grayscale(1);"></span>
+          </sc-if>
+          <sc-if value="{{o.hasBadge}}" hint-placeholder-val="{{ true }}">
+            <span style="position: absolute; top: 10px; inset-inline-start: 10px; font-size: 12px; line-height: 16px; font-weight: 700; color: {{o.badgeInk}}; background: {{o.badgeBg}}; border-radius: 9999px; padding: 3px 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">{{o.badge}}</span>
+          </sc-if>
+        </span>
+        <span style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 0;">
+          <span style="display: flex; align-items: center; gap: 8px;">
+            <sc-if value="{{o.isNew}}" hint-placeholder-val="{{ false }}">
+              <span style="flex-shrink: 0; display: flex; align-items: center; gap: 4px; font-size: 11px; line-height: 16px; font-weight: 700; color: #e72125;">
+                <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 9999px; background: #e72125; box-shadow: 0 0 0 3px #fee2e2;"></span>
+                <span>{{t.newTag}}</span>
+              </span>
+            </sc-if>
+            <span style="font-size: 17px; line-height: 26px; font-weight: 700; color: {{o.titleInk}};">{{o.title}}</span>
+          </span>
+          <span style="font-size: 13px; line-height: 20px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{o.desc}}</span>
+        </span>
+        <span style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px 12px; margin-top: 8px; border-top: 1px solid #f1f5f9;">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; font-weight: {{o.valWeight}}; color: {{o.valInk}};">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <span>{{o.validity}}</span>
+          </span>
+          <sc-if value="{{o.hasLink}}" hint-placeholder-val="{{ true }}">
+            <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9999px; background: #eef5ff; color: #004c9d; display: flex; align-items: center; justify-content: center; transform: {{flipX}};">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+            </span>
+          </sc-if>
+        </span>
+      </button>
+    </sc-for>
+
+    <sc-if value="{{showTeaser}}" hint-placeholder-val="{{ true }}">
+      <h2 style="flex-shrink: 0; margin: 6px 0 -6px; font-size: 15px; line-height: 24px; font-weight: 700; color: #475569;">{{t.soon}}</h2>
+      <sc-for list="{{teaser}}" as="o" hint-placeholder-count="1">
+        <button onClick="{{o.open}}" aria-label="{{o.aria}}" class="mk-card" style="flex-shrink: 0; width: 100%; border: 1px dashed #cbd5e1; border-radius: 18px; background: #ffffff; color: #0f172a; padding: 0; overflow: hidden; text-align: start; display: flex; flex-direction: column;">
+          <span aria-hidden="true" style="position: relative; display: block; width: 100%; aspect-ratio: 2 / 1; overflow: hidden;">
+            <span style="position: absolute; inset: 0; background: {{o.art.bg}};"></span>
+            <span style="position: absolute; top: {{o.art.top}}; inset-inline-end: {{o.art.end}}; width: {{o.art.size}}; height: {{o.art.size}}; border-radius: 9999px; background: {{o.art.disc}};"></span>
+            <span style="position: absolute; top: {{o.art.accTop}}; inset-inline-end: {{o.art.accEnd}}; width: {{o.art.accW}}; height: {{o.art.accH}}; border-radius: {{o.art.accR}}; background: {{o.art.acc}}; transform: rotate({{o.art.accRot}});"></span>
+            <span style="position: absolute; inset: 0; background: rgba(241,245,249,0.72); backdrop-filter: grayscale(1); -webkit-backdrop-filter: grayscale(1);"></span>
+            <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; background: #ffffff; color: #334155; border-radius: 9999px; padding: 6px 14px; font-size: 13px; line-height: 18px; font-weight: 700; box-shadow: 0 4px 12px rgba(15,23,42,0.12); white-space: nowrap;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
+              <span>{{o.validity}}</span>
+            </span>
+            <sc-if value="{{o.hasBadge}}" hint-placeholder-val="{{ true }}">
+              <span style="position: absolute; top: 10px; inset-inline-start: 10px; font-size: 12px; line-height: 16px; font-weight: 700; color: #334155; background: #ffffff; border-radius: 9999px; padding: 3px 10px;">{{o.badge}}</span>
+            </sc-if>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px;">
+            <span style="font-size: 17px; line-height: 26px; font-weight: 700; color: #475569;">{{o.title}}</span>
+            <span style="font-size: 13px; line-height: 20px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{o.desc}}</span>
+          </span>
+        </button>
+      </sc-for>
+    </sc-if>
+
+    <sc-if value="{{emptyUpcoming}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
+        <span style="font-size: 15px; line-height: 22px; font-weight: 700;">{{t.noUpcoming}}</span>
+        <button onClick="{{showCurrent}}" style="margin-top: 4px; min-height: 44px; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff; color: #004c9d; font-size: 14px; line-height: 20px; font-weight: 600; padding: 0 16px;">{{t.showCurrent}}</button>
+      </div>
+    </sc-if>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{hasPreview}}" hint-placeholder-val="{{ false }}">
+    <div class="mk-fade" onClick="{{closePreview}}" style="position: absolute; inset: 0; background: rgba(15,23,42,0.55); z-index: 8;"></div>
+    <section role="dialog" aria-modal="true" aria-labelledby="mk-pv" class="mk-sheet" style="position: absolute; bottom: 0; inset-inline: 0; z-index: 9; max-height: 790px; overflow-y: auto; background: #ffffff; border-radius: 24px 24px 0 0; padding: 0 16px 30px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; transform: translateY({{dragY}}); transition: {{dragTransition}};">
+      <div onPointerDown="{{dragStart}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragEnd}}" onPointerCancel="{{dragEnd}}" style="position: sticky; top: 0; z-index: 2; background: #ffffff; display: flex; align-items: center; justify-content: space-between; padding: 8px 0 6px; touch-action: none; cursor: grab;">
+        <button onClick="{{share}}" disabled="{{noShare}}" aria-label="{{t.shareAria}}" style="width: 44px; height: 44px; border: 0; border-radius: 9999px; background: #f1f5f9; color: #0f172a; display: flex; align-items: center; justify-content: center; padding: 0; opacity: {{shareOp}};">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>
+        </button>
+        <span aria-hidden="true" style="width: 40px; height: 5px; border-radius: 3px; background: #cbd5e1;"></span>
+        <button onClick="{{closePreview}}" aria-label="{{t.close}}" style="width: 44px; height: 44px; border: 0; border-radius: 9999px; background: #f1f5f9; color: #0f172a; display: flex; align-items: center; justify-content: center; padding: 0;">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <span aria-hidden="true" style="position: relative; display: block; width: 100%; aspect-ratio: 2 / 1; border-radius: 18px; overflow: hidden; flex-shrink: 0;">
+        <span style="position: absolute; inset: 0; background: {{pv.art.bg}};"></span>
+        <span style="position: absolute; top: {{pv.art.top}}; inset-inline-end: {{pv.art.end}}; width: {{pv.art.size}}; height: {{pv.art.size}}; border-radius: 9999px; background: {{pv.art.disc}}; box-shadow: 0 14px 30px rgba(0,0,0,0.3);"></span>
+        <span style="position: absolute; top: {{pv.art.accTop}}; inset-inline-end: {{pv.art.accEnd}}; width: {{pv.art.accW}}; height: {{pv.art.accH}}; border-radius: {{pv.art.accR}}; background: {{pv.art.acc}}; transform: rotate({{pv.art.accRot}});"></span>
+        <sc-if value="{{pv.dim}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(241,245,249,0.72);"></span></sc-if>
+        <sc-if value="{{pv.hasBadge}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 10px; inset-inline-start: 10px; font-size: 12px; line-height: 16px; font-weight: 700; color: {{pv.badgeInk}}; background: {{pv.badgeBg}}; border-radius: 9999px; padding: 3px 10px;">{{pv.badge}}</span></sc-if>
+      </span>
+
+      <sc-if value="{{pv.expiredNow}}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="display: flex; align-items: center; gap: 8px; background: #fef2f2; border: 1px solid #fedede; border-radius: 12px; padding: 10px 12px; font-size: 14px; line-height: 20px; font-weight: 700; color: #b91c1c;">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M10 14l4 4M14 14l-4 4"></path></svg>
+          <span>{{t.expiredBanner}}</span>
+        </div>
+      </sc-if>
+
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <h2 id="mk-pv" style="margin: 0; font-size: 22px; line-height: 32px; font-weight: 700;">{{pv.title}}</h2>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span style="display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 700; color: {{pv.chipInk}}; background: {{pv.chipBg}}; border: 1px solid {{pv.chipBorder}}; border-radius: 9999px; padding: 2px 10px;">
+            <span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 9999px; background: {{pv.chipDot}};"></span>
+            <span>{{pv.chip}}</span>
+          </span>
+          <span style="display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 20px; color: #475569;">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
+            <span>{{pv.range}}</span>
+          </span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <p style="margin: 0; font-size: 15px; line-height: 24px; color: #334155; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: {{clamp}}; overflow: hidden;">{{pv.long}}</p>
+        <sc-if value="{{canExpand}}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{toggleMore}}" aria-expanded="{{expandedAria}}" style="align-self: flex-start; min-height: 36px; border: 0; background: transparent; color: #004c9d; font-size: 14px; line-height: 20px; font-weight: 700; padding: 0;">{{moreLabel}}</button>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{pv.hasPoints}}" hint-placeholder-val="{{ false }}">
+        <ul style="margin: 0; padding: 12px; list-style: none; display: flex; flex-direction: column; gap: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+          <sc-for list="{{pv.points}}" as="pt" hint-placeholder-count="3">
+            <li style="display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 22px;">
+              <span aria-hidden="true" style="flex-shrink: 0; width: 20px; height: 20px; border-radius: 9999px; background: #15803d; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+              <span>{{pt}}</span>
+            </li>
+          </sc-for>
+        </ul>
+      </sc-if>
+
+      <sc-if value="{{offlineNote}}" hint-placeholder-val="{{ false }}">
+        <p role="note" style="margin: 0; display: flex; align-items: center; gap: 8px; background: #f1f5f9; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 20px; font-weight: 600; color: #334155;">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"></path><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.3-1.6M12 20h.01"></path></svg>
+          <span>{{t.needOnline}}</span>
+        </p>
+      </sc-if>
+
+      <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 2px;">
+        <button onClick="{{learnMore}}" disabled="{{ctaDisabled}}" style="height: 56px; border: 0; border-radius: 12px; background: {{ctaBg}}; color: {{ctaInk}}; font-size: 16px; line-height: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: {{ctaCursor}};">
+          <span>{{ctaLabel}}</span>
+          <sc-if value="{{ctaArrow}}" hint-placeholder-val="{{ true }}">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform: {{flipX}};"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+          </sc-if>
+        </button>
+        <span style="text-align: center; font-size: 12px; line-height: 16px; color: #64748b;">{{ctaHint}}</span>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{showShare}}" hint-placeholder-val="{{ false }}">
+    <div class="mk-fade" onClick="{{closeShare}}" style="position: absolute; inset: 0; background: rgba(15,23,42,0.4); z-index: 10;"></div>
+    <section role="dialog" aria-modal="true" aria-labelledby="mk-share" class="mk-sheet" style="position: absolute; bottom: 0; inset-inline: 0; z-index: 11; background: #ffffff; border-radius: 24px 24px 0 0; padding: 10px 16px 34px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box;">
+      <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #cbd5e1;"></span>
+      <h2 id="mk-share" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.shareTitle}}</h2>
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 14px; line-height: 20px; font-weight: 600;">{{pv.title}}</span>
+        <span dir="ltr" style="font-size: 12px; line-height: 16px; color: #004c9d; text-align: {{startAlign}};">{{pv.url}}</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+        <button onClick="{{shareWhatsapp}}" style="min-height: 84px; border: 1px solid #e2e8f0; border-radius: 14px; background: #ffffff; color: #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
+          <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 9999px; background: #16a34a; color: #ffffff; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600;">{{t.whatsapp}}</span>
+        </button>
+        <button onClick="{{shareSystem}}" style="min-height: 84px; border: 1px solid #e2e8f0; border-radius: 14px; background: #ffffff; color: #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
+          <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 9999px; background: #eef5ff; color: #004c9d; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"></path></svg></span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600;">{{t.moreShare}}</span>
+        </button>
+        <button onClick="{{copyLink}}" style="min-height: 84px; border: 1px solid #e2e8f0; border-radius: 14px; background: #ffffff; color: #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
+          <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 9999px; background: #f1f5f9; color: #334155; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg></span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600;">{{t.copyLink}}</span>
+        </button>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{showNoLink}}" hint-placeholder-val="{{ false }}">
+    <div class="mk-fade" style="position: absolute; inset: 0; background: rgba(15,23,42,0.55); z-index: 12; display: flex; align-items: center; justify-content: center; padding: 0 28px;">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="mk-nolink" style="width: 100%; background: #ffffff; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; box-sizing: border-box;">
+        <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 9999px; background: #f1f5f9; color: #475569; display: flex; align-items: center; justify-content: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path><path d="M3 3l18 18"></path></svg></span>
+        <h2 id="mk-nolink" style="margin: 0; font-size: 17px; line-height: 26px; font-weight: 700;">{{t.noLink}}</h2>
+        <button onClick="{{closeNoLink}}" style="align-self: stretch; height: 52px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700;">{{t.ok}}</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showBrowser}}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-label="{{pv.domain}}" style="position: absolute; inset: 0; z-index: 13; background: #ffffff; display: flex; flex-direction: column;">
+      <div style="flex-shrink: 0; padding: 52px 8px 8px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #e2e8f0; position: relative;">
+        <button onClick="{{closeBrowser}}" aria-label="{{t.close}}" style="width: 44px; height: 44px; border: 0; border-radius: 9999px; background: transparent; color: #0f172a; display: flex; align-items: center; justify-content: center; padding: 0;">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+        <span style="flex-grow: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; color: #0f172a;">
+          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          <span dir="ltr" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{pv.domain}}</span>
+        </span>
+        <button onClick="{{share}}" aria-label="{{t.shareAria}}" style="width: 44px; height: 44px; border: 0; border-radius: 9999px; background: transparent; color: #0f172a; display: flex; align-items: center; justify-content: center; padding: 0;">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>
+        </button>
+        <button onClick="{{openExternal}}" aria-label="{{t.openBrowser}}" style="width: 44px; height: 44px; border: 0; border-radius: 9999px; background: transparent; color: #0f172a; display: flex; align-items: center; justify-content: center; padding: 0;">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{flipX}};"><path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg>
+        </button>
+        <sc-if value="{{browserLoading}}" hint-placeholder-val="{{ false }}">
+          <span role="progressbar" aria-label="{{t.loadingPage}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progress}}" style="position: absolute; bottom: -1px; inset-inline: 0; height: 3px; background: #dcebff;">
+            <span style="display: block; height: 100%; width: {{progressPct}}; background: #004c9d; transition: width 200ms linear;"></span>
+          </span>
+        </sc-if>
+      </div>
+      <div style="flex-grow: 1; overflow: hidden; position: relative;">
+        <sc-if value="{{browserFailed}}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 0 24px; text-align: center;">
+            <span aria-hidden="true" style="width: 88px; height: 88px; border-radius: 9999px; background: #fef2f2; display: flex; align-items: center; justify-content: center;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path><path d="M4 4l16 16"></path></svg></span>
+            <h2 style="margin: 4px 0 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.pageFailed}}</h2>
+            <p style="margin: 0; font-size: 14px; line-height: 22px; color: #475569;">{{t.pageFailedBody}}</p>
+            <button onClick="{{reloadPage}}" style="margin-top: 6px; align-self: stretch; height: 52px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700;">{{t.retry}}</button>
+            <button onClick="{{openExternal}}" style="align-self: stretch; height: 48px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; color: #004c9d; font-size: 15px; line-height: 22px; font-weight: 600;">{{t.openBrowser}}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{browserPage}}" hint-placeholder-val="{{ true }}">
+          <div aria-hidden="true" style="position: absolute; inset: 0; opacity: {{pageOp}}; transition: opacity 300ms ease;">
+            <div style="height: 210px; background: {{pv.art.bg}}; position: relative; overflow: hidden;">
+              <span style="position: absolute; top: {{pv.art.top}}; inset-inline-end: {{pv.art.end}}; width: {{pv.art.size}}; height: {{pv.art.size}}; border-radius: 9999px; background: {{pv.art.disc}};"></span>
+            </div>
+            <div style="padding: 20px 18px; display: flex; flex-direction: column; gap: 12px;">
+              <span style="width: 80%; height: 22px; border-radius: 6px; background: #0f172a; opacity: 0.85;"></span>
+              <span style="width: 60%; height: 22px; border-radius: 6px; background: #0f172a; opacity: 0.85;"></span>
+              <span style="width: 100%; height: 10px; border-radius: 4px; background: #e2e8f0; margin-top: 8px;"></span>
+              <span style="width: 95%; height: 10px; border-radius: 4px; background: #e2e8f0;"></span>
+              <span style="width: 88%; height: 10px; border-radius: 4px; background: #e2e8f0;"></span>
+              <span style="width: 92%; height: 10px; border-radius: 4px; background: #e2e8f0;"></span>
+              <span style="width: 140px; height: 44px; border-radius: 10px; background: #004c9d; margin-top: 10px;"></span>
+            </div>
+          </div>
+          <span style="position: absolute; bottom: 24px; inset-inline: 0; text-align: center; font-size: 11px; line-height: 16px; color: #94a3b8;">{{t.externalSim}}</span>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; inset-inline: 16px; bottom: 104px; background: #0f172a; color: #ffffff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; z-index: 12;">
+      <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 700; background: #ffde00; color: #0f172a; padding: 2px 6px; border-radius: 6px;">{{t.sim}}</span>
+      <span style="font-size: 13px; line-height: 20px;">{{toast}}</span>
+    </div>
+  </sc-if>
+
+  <nav aria-label="{{t.navLabel}}" style="position: absolute; bottom: 0; inset-inline: 0; height: 88px; background: #ffffff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding: 6px 4px 0; box-sizing: border-box; z-index: 4;">
+    <a href="Main.dc.html" style="height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #64748b; text-decoration: none;">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M10 20v-6h4v6"></path></svg>
+      <span style="font-size: 12px; line-height: 16px; font-weight: 500;">{{t.navHome}}</span>
+    </a>
+    <a href="MyRequests.dc.html" style="height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #64748b; text-decoration: none;">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M9 12h6M9 16h4"></path></svg>
+      <span style="font-size: 12px; line-height: 16px; font-weight: 500;">{{t.navClaims}}</span>
+    </a>
+    <div style="display: flex; justify-content: center;">
+      <a href="ScanFlow.dc.html" aria-label="{{t.navScan}}" style="width: 64px; height: 64px; margin-top: -26px; border-radius: 9999px; border: 4px solid #ffffff; background: #004c9d; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,76,157,0.28); box-sizing: border-box;">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 8v8M10.5 8v8M14 8v8M17 8v8"></path></svg>
+      </a>
+    </div>
+    <a href="WalletHub.dc.html" style="height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #64748b; text-decoration: none;">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h15V7"></path><circle cx="16" cy="14" r="1.5"></circle></svg>
+      <span style="font-size: 12px; line-height: 16px; font-weight: 500;">{{t.navWallet}}</span>
+    </a>
+    <span aria-current="page" aria-label="{{navOffersAria}}" style="height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #004c9d; position: relative;">
+      <span aria-hidden="true" style="position: absolute; top: -6px; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: #004c9d;"></span>
+      <span aria-hidden="true" style="position: relative; display: flex;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
+        <sc-if value="{{hasUnseen}}" hint-placeholder-val="{{ true }}">
+          <span style="position: absolute; top: -5px; inset-inline-end: -9px; min-width: 18px; height: 18px; border-radius: 9999px; background: #e72125; border: 2px solid #ffffff; color: #ffffff; font-size: 11px; line-height: 14px; font-weight: 700; text-align: center; padding: 0 4px; box-sizing: border-box;">{{unseen}}</span>
+        </sc-if>
+      </span>
+      <span aria-hidden="true" style="font-size: 12px; line-height: 16px; font-weight: 700;">{{t.navOffers}}</span>
+    </span>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["current","upcoming","preview","previewMore","previewUpcoming","previewSoon","previewExpired","linkMissing","share","browserLoading","browser","browserFailed","empty","emptyUpcoming","loading","error","offline","offlinePreview"],"default":"empty","section":"Prototype state"},"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"autoplay":{"editor":"boolean","default":true,"section":"Prototype state"},"pageLoad":{"editor":"enum","options":["success","fail"],"default":"success","section":"Simulation"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    const p = this.props || args[0] || {};
+    this.state = this.initial(p.stage ?? 'empty');
+  }
+  initial(stage) {
+    const s = { view: 'ready', dataset: 'full', filter: 'current', open: null, seen: [], slide: 0, paused: false, toast: null,
+      more: false, share: false, noLink: false, browser: null, progress: 0, offline: false, expiredNow: false, missingUrl: null, dragY: 0, dragging: false, reloaded: false };
+    const m = {
+      upcoming: { filter: 'upcoming' },
+      preview: { open: 'o2', seen: ['o2'] }, previewMore: { open: 'o2', seen: ['o2'], more: true },
+      previewUpcoming: { open: 'o5' }, previewSoon: { open: 'o3' }, previewExpired: { open: 'o3', expiredNow: true },
+      linkMissing: { open: 'o4', missingUrl: 'o4', noLink: true },
+      share: { open: 'o2', seen: ['o2'], share: true },
+      browserLoading: { open: 'o2', seen: ['o2'], browser: 'loading', progress: 55 }, browser: { open: 'o2', seen: ['o2'], browser: 'loaded', progress: 100 },
+      browserFailed: { open: 'o2', seen: ['o2'], browser: 'failed' },
+      empty: { dataset: 'none' }, emptyUpcoming: { dataset: 'noUpcoming', filter: 'upcoming' },
+      loading: { view: 'loading' }, error: { view: 'error' }, offline: { offline: true }, offlinePreview: { offline: true, open: 'o2', seen: ['o2'] }
+    };
+    return { ...s, ...(m[stage] || {}) };
+  }
+  componentDidMount() {
+    this._auto = setInterval(() => {
+      const n = this.offers('ar', this.state.dataset).filter((o) => o.featured).length;
+      if (n > 1 && !this.state.paused && (this.props.autoplay ?? true) && !this.state.open) this.setState({ slide: (this.state.slide + 1) % n });
+    }, 5000);
+  }
+  componentDidUpdate(prev) { if (prev.stage !== this.props.stage) { this.stopLoad(); this.setState(this.initial(this.props.stage ?? 'empty')); } }
+  componentWillUnmount() { clearInterval(this._auto); clearTimeout(this._t); clearTimeout(this._r); this.stopLoad(); }
+  stopLoad() { clearInterval(this._p); }
+  show(m) { clearTimeout(this._t); this.setState({ toast: m }); this._t = setTimeout(() => this.setState({ toast: null }), 2600); }
+
+  loadPage() {
+    this.stopLoad();
+    const fail = !this.state.reloaded && (this.props.pageLoad ?? 'success') === 'fail';
+    this.setState({ browser: 'loading', progress: 8 });
+    this._p = setInterval(() => {
+      const p = this.state.progress + 12;
+      if (fail && p >= 60) { this.stopLoad(); this.setState({ browser: 'failed', progress: 0 }); return; }
+      if (p >= 100) { this.stopLoad(); this.setState({ browser: 'loaded', progress: 100 }); return; }
+      this.setState({ progress: p });
+    }, 160);
+  }
+
+  offers(lang, dataset) {
+    if (dataset === 'none') return [];
+    const en = lang === 'en';
+    const arts = {
+      brake: { bg: 'radial-gradient(120% 90% at 80% 10%, #1a6cc2 0%, #004c9d 45%, #002b5a 100%)', disc: 'radial-gradient(circle, #002b5a 0 15%, #7fa5ce 15.5% 19%, #0b5fb8 19.5% 42%, #003a78 42.5% 46%, #2a78c9 46.5% 90%, #dcebff 90.5% 93%, transparent 93.5%)', size: '170px', top: '-14px', end: '-26px', acc: '#e72125', accW: '36px', accH: '74px', accR: '14px', accTop: '22px', accEnd: '92px', accRot: '-14deg' },
+      winter: { bg: 'linear-gradient(160deg, #0f3d70 0%, #1e5fa8 55%, #7fa5ce 100%)', disc: 'radial-gradient(circle, #1f2937 0 30%, #374151 31% 62%, #111827 63% 92%, transparent 93%)', size: '150px', top: '8px', end: '-12px', acc: 'radial-gradient(circle, #ffffff 0 30%, transparent 32%) 0 0/18px 18px', accW: '120px', accH: '80px', accR: '12px', accTop: '20px', accEnd: '170px', accRot: '0deg' },
+      workshop: { bg: 'linear-gradient(135deg, #fef3c7 0%, #ffde00 60%, #f59e0b 100%)', disc: 'radial-gradient(circle, #ffffff 0 38%, #004c9d 39% 52%, #ffffff 53%)', size: '120px', top: '24px', end: '22px', acc: '#0f172a', accW: '90px', accH: '16px', accR: '8px', accTop: '78px', accEnd: '150px', accRot: '-8deg' },
+      training: { bg: 'linear-gradient(150deg, #002b5a 0%, #004c9d 70%)', disc: 'radial-gradient(circle, #ffde00 0 32%, transparent 33%)', size: '110px', top: '18px', end: '30px', acc: '#ffffff', accW: '120px', accH: '70px', accR: '10px', accTop: '40px', accEnd: '150px', accRot: '6deg' },
+      yearend: { bg: 'linear-gradient(140deg, #7f1d1d 0%, #e72125 60%, #f87171 100%)', disc: 'radial-gradient(circle, #ffde00 0 26%, #ffffff 27% 34%, transparent 35%)', size: '130px', top: '10px', end: '24px', acc: '#ffffff', accW: '60px', accH: '60px', accR: '9999px', accTop: '60px', accEnd: '170px', accRot: '0deg' }
+    };
+    const longDemo = en
+      ? 'Example offer text from the backend. It explains who the offer is for, which products are included and how to take part. Full terms and conditions are on the offer page, which opens inside the app.'
+      : 'نص تجريبي للعرض كما يرسله النظام. يوضح لمن العرض، والمنتجات المشمولة، وطريقة المشاركة. الشروط والأحكام الكاملة في صفحة العرض التي تُفتح داخل التطبيق.';
+    const all = [
+      { id: 'o1', featured: true, art: arts.brake, badge: en ? 'Bonus points' : 'نقاط مضافة', start: [2026, 10, 20], end: [2026, 11, 10], url: 'https://offers.mk-example.com/brake-pads',
+        title: en ? 'Double points on brake pads (example)' : 'ضعف النقاط على فحمات الفرامل (مثال)',
+        desc: en ? 'Selected brake pads earn extra points this season.' : 'فحمات مختارة تمنحك نقاطًا إضافية هذا الموسم.', long: longDemo,
+        points: en ? ['Applies to approved installations only', 'Selected item numbers'] : ['يُطبق على التركيبات المعتمدة فقط', 'أرقام أصناف محددة'] },
+      { id: 'o2', art: arts.winter, badge: en ? 'Silver only' : 'خاص بالفضي', isNew: true, start: [2026, 10, 25], end: [2026, 11, 15], url: 'https://offers.mk-example.com/winter',
+        title: en ? 'Winter offer on brake shoes (example)' : 'عرض الشتاء على أقمشة الفرامل (مثال)',
+        desc: en ? 'A seasonal offer for Silver technicians and above.' : 'عرض موسمي لفنيي المستوى الفضي وما فوق.', long: longDemo,
+        points: en ? ['For Silver level and above', 'Valid in all regions', 'Details on the offer page'] : ['للمستوى الفضي وما فوق', 'ساري في جميع المناطق', 'التفاصيل في صفحة العرض'] },
+      { id: 'o3', art: arts.workshop, badge: en ? 'Partners' : 'ورش شريكة', start: [2026, 10, 1], end: [2026, 10, 30], url: 'https://partners.mk-example.com/discount',
+        title: en ? 'Partner workshop discount (example)' : 'خصم الورش الشريكة (مثال)',
+        desc: en ? 'Discounts at participating workshops in your city.' : 'خصومات لدى الورش المشاركة في مدينتك.', long: longDemo, points: [] },
+      { id: 'o4', art: arts.training, badge: null, start: [2026, 10, 10], end: [2026, 11, 31], url: 'https://training.mk-example.com/brakes',
+        title: en ? 'Brake installation course (example)' : 'دورة تركيب الفرامل (مثال)',
+        desc: en ? 'A short online course on installation best practices.' : 'دورة قصيرة عبر الإنترنت لأفضل ممارسات التركيب.', long: longDemo, points: [] },
+      { id: 'o5', art: arts.yearend, badge: en ? 'Coming soon' : 'قريبًا', start: [2026, 11, 5], end: [2026, 11, 31], url: 'https://offers.mk-example.com/year-end',
+        title: en ? 'Year-end campaign (example)' : 'حملة نهاية العام (مثال)',
+        desc: en ? 'Details are announced when the campaign starts.' : 'تُعلن التفاصيل عند بدء الحملة.', long: longDemo, points: [] }
+    ];
+    return dataset === 'noUpcoming' ? all.filter((o) => o.id !== 'o5') : all;
+  }
+
+  strings(lang) {
+    const arM = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const enM = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const dm = (d) => lang === 'en' ? d[2] + ' ' + enM[d[1]] : d[2] + ' ' + arM[d[1]];
+    if (lang === 'en') return { dm,
+      title: 'Offers', demo: 'Demo data', featuredAria: 'Featured offers', dotsAria: 'Choose featured offer', filterAria: 'Filter offers',
+      f: { current: 'Current', upcoming: 'Upcoming' }, newTag: 'New', soon: 'Starting soon',
+      endsOn: (d) => 'Ends ' + d, startsOn: (d) => 'Starts ' + d, endsIn: (n) => n === 1 ? 'Ends tomorrow' : 'Ends in ' + n + ' days',
+      range: (a, b) => 'From ' + a + ' to ' + b, startsLong: (d) => 'The offer starts on ' + d,
+      chip: { active: 'Available', soon: 'Ending soon', upcoming: 'Coming soon', expired: 'Ended' },
+      more: 'Show more', less: 'Show less', learn: 'Learn more', comingSoon: 'Coming soon', ended: 'Ended',
+      hintOpen: 'The offer page will open', hintUpcoming: 'You can open the offer once it starts', hintExpired: 'This offer is no longer available', hintOffline: 'Connect to the internet to open the offer',
+      expiredBanner: 'This offer has ended', needOnline: 'You need an internet connection to open the offer',
+      shareAria: 'Share offer', shareTitle: 'Share offer', whatsapp: 'WhatsApp', moreShare: 'More', copyLink: 'Copy link',
+      close: 'Close', ok: 'OK', noLink: 'This offer’s details aren’t available right now',
+      openBrowser: 'Open in browser', loadingPage: 'Loading page', pageFailed: 'Couldn’t open the offer page', pageFailedBody: 'Check your connection and try again.',
+      externalSim: 'External page · simulated', retry: 'Retry',
+      noOffersTitle: 'No offers available right now', noOffersBody: 'Keep an eye on this page for the latest offers for technicians.',
+      noUpcoming: 'No upcoming offers', showCurrent: 'Show current offers',
+      errTitle: 'Couldn’t load offers', errBody: 'Something went wrong. Please try again.', loadingAria: 'Loading offers',
+      offline: 'You’re offline · Last updated 10:30 AM',
+      sim: 'Demo', toast: { wa: 'Simulated: WhatsApp opens with the offer title and link.', sys: 'Simulated: the system share sheet opens.', copy: 'Link copied', ext: 'Simulated: the page opens in the browser.' },
+      openAria: (t, v) => t + '. ' + v + '. Open preview', slideAria: (i, n) => 'Offer ' + i + ' of ' + n,
+      navLabel: 'Main navigation', navHome: 'Home', navClaims: 'My requests', navScan: 'Scan product barcode', navWallet: 'Wallet', navOffers: 'Offers',
+      offersAria: (n) => 'Offers' + (n ? ', ' + n + ' new' : '')
+    };
+    return { dm,
+      title: 'العروض', demo: 'بيانات تجريبية', featuredAria: 'العروض المميزة', dotsAria: 'اختيار العرض المميز', filterAria: 'تصفية العروض',
+      f: { current: 'الحالية', upcoming: 'القادمة' }, newTag: 'جديد', soon: 'تبدأ قريبًا',
+      endsOn: (d) => 'ينتهي ' + d, startsOn: (d) => 'يبدأ ' + d, endsIn: (n) => n === 1 ? 'ينتهي غدًا' : n === 2 ? 'ينتهي خلال يومين' : 'ينتهي خلال ' + n + ' أيام',
+      range: (a, b) => 'من ' + a + ' حتى ' + b, startsLong: (d) => 'يبدأ العرض في ' + d,
+      chip: { active: 'متاح', soon: 'ينتهي قريبًا', upcoming: 'قريبًا', expired: 'انتهى' },
+      more: 'عرض المزيد', less: 'عرض أقل', learn: 'اعرف المزيد', comingSoon: 'قريبًا', ended: 'انتهى العرض',
+      hintOpen: 'سيتم فتح صفحة العرض', hintUpcoming: 'يمكنك فتح العرض عند بدايته', hintExpired: 'لم يعد هذا العرض متاحًا', hintOffline: 'تحتاج اتصالًا بالإنترنت لفتح العرض',
+      expiredBanner: 'انتهت مدة هذا العرض', needOnline: 'تحتاج اتصالًا بالإنترنت لفتح العرض',
+      shareAria: 'مشاركة العرض', shareTitle: 'مشاركة العرض', whatsapp: 'واتساب', moreShare: 'المزيد', copyLink: 'نسخ الرابط',
+      close: 'إغلاق', ok: 'حسنًا', noLink: 'تفاصيل هذا العرض غير متاحة حاليًا',
+      openBrowser: 'فتح في المتصفح', loadingPage: 'جارٍ تحميل الصفحة', pageFailed: 'تعذّر فتح صفحة العرض', pageFailedBody: 'تحقق من الاتصال وحاول مرة أخرى.',
+      externalSim: 'صفحة خارجية · محاكاة', retry: 'إعادة المحاولة',
+      noOffersTitle: 'لا توجد عروض متاحة حاليًا', noOffersBody: 'تابع هذه الصفحة للاطلاع على أحدث العروض المقدمة للفنيين.',
+      noUpcoming: 'لا توجد عروض قادمة', showCurrent: 'عرض العروض الحالية',
+      errTitle: 'تعذر تحميل العروض', errBody: 'حدثت مشكلة أثناء جلب العروض. يرجى المحاولة مرة أخرى.', loadingAria: 'جارٍ تحميل العروض',
+      offline: 'أنت غير متصل · آخر تحديث 10:30 ص',
+      sim: 'محاكاة', toast: { wa: 'محاكاة: يُفتح واتساب مع عنوان العرض ورابطه.', sys: 'محاكاة: تُفتح قائمة المشاركة في الجهاز.', copy: 'تم نسخ الرابط', ext: 'محاكاة: تُفتح الصفحة في المتصفح.' },
+      openAria: (t, v) => t + '. ' + v + '. فتح المعاينة', slideAria: (i, n) => 'العرض ' + i + ' من ' + n,
+      navLabel: 'التنقل الرئيسي', navHome: 'الرئيسية', navClaims: 'طلباتي', navScan: 'مسح باركود المنتج', navWallet: 'المحفظة', navOffers: 'العروض',
+      offersAria: (n) => 'العروض' + (n ? '، ' + n + ' جديد' : '')
+    };
+  }
+
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ar';
+    const rtl = lang === 'ar';
+    const t = this.strings(lang);
+    const st = this.state;
+    const all = this.offers(lang, st.dataset);
+    const today = Date.UTC(2026, 10, 27);
+    const day = (d) => Date.UTC(d[0], d[1], d[2]);
+    const daysLeft = (o) => Math.round((day(o.end) - today) / 86400000);
+    const isUpcoming = (o) => day(o.start) > today;
+    const isExpired = (o) => day(o.end) < today;
+
+    const decorate = (o) => {
+      const up = isUpcoming(o), left = daysLeft(o), soon = !up && left <= 3;
+      const isNew = !!o.isNew && !st.seen.includes(o.id);
+      const validity = up ? t.startsOn(t.dm(o.start)) : soon ? t.endsIn(left) : t.endsOn(t.dm(o.end));
+      return {
+        ...o, upcoming: up, soonEnding: soon, hasLink: !up, isNew, hasBadge: !!o.badge,
+        badgeBg: o.badge && (o.badge.indexOf('فضي') >= 0 || o.badge.indexOf('Silver') >= 0) ? '#e2e8f0' : '#ffde00', badgeInk: '#0f172a',
+        validity, valInk: up ? '#64748b' : soon ? '#b45309' : '#475569', valWeight: soon ? 700 : 500, titleInk: up ? '#475569' : '#0f172a',
+        aria: t.openAria(o.title, validity) + (isNew ? ', ' + t.newTag : ''),
+        open: () => this.setState({ open: o.id, more: false, dragY: 0, seen: st.seen.includes(o.id) ? st.seen : st.seen.concat([o.id]) })
+      };
+    };
+    const live = all.filter((o) => !isExpired(o));
+    const feat = live.filter((o) => o.featured && !isUpcoming(o)).map(decorate);
+    const n = feat.length;
+    const cur = st.slide % Math.max(n, 1);
+    const featured = feat.map((o, i) => ({
+      ...o, hidden: i === cur ? 'false' : 'true', tab: i === cur ? '0' : '-1', opacity: i === cur ? 1 : 0, events: i === cur ? 'auto' : 'none',
+      selected: i === cur ? 'true' : 'false', dotW: i === cur ? '22px' : '6px', dotBg: i === cur ? '#004c9d' : '#cbd5e1',
+      dotAria: t.slideAria(i + 1, n), go: () => this.setState({ slide: i })
+    }));
+    const current = live.filter((o) => !o.featured && !isUpcoming(o)).map(decorate);
+    const upcoming = live.filter((o) => isUpcoming(o)).map(decorate);
+    const list = st.filter === 'current' ? current : upcoming;
+    const chips = ['current', 'upcoming'].map((k) => {
+      const sel = st.filter === k;
+      return { label: t.f[k], count: k === 'current' ? current.length + n : upcoming.length, selected: sel ? 'true' : 'false',
+        bg: sel ? '#004c9d' : '#ffffff', ink: sel ? '#ffffff' : '#0f172a', border: sel ? '#004c9d' : '#e2e8f0', countBg: sel ? '#ffde00' : '#f1f5f9',
+        pick: () => this.setState({ filter: k }) };
+    });
+
+    const pv0 = all.find((o) => o.id === st.open);
+    const pvd = pv0 ? decorate(pv0) : null;
+    let pv = { art: {}, points: [] }, cta = {};
+    if (pvd) {
+      const expired = st.expiredNow;
+      const kind = expired ? 'expired' : pvd.upcoming ? 'upcoming' : pvd.soonEnding ? 'soon' : 'active';
+      const chipStyle = { active: ['#ecfdf5', '#065f46', '#bbf7d0', '#15803d'], soon: ['#fffbeb', '#78350f', '#fde68a', '#b45309'],
+        upcoming: ['#f1f5f9', '#334155', '#e2e8f0', '#64748b'], expired: ['#fef2f2', '#b91c1c', '#fedede', '#b91c1c'] }[kind];
+      const missing = st.missingUrl === pvd.id;
+      pv = { ...pvd, chip: t.chip[kind], chipBg: chipStyle[0], chipInk: chipStyle[1], chipBorder: chipStyle[2], chipDot: chipStyle[3],
+        range: t.range(t.dm(pvd.start), t.dm(pvd.end)), dim: pvd.upcoming || expired, expiredNow: expired,
+        hasPoints: (pvd.points || []).length > 0, points: (pvd.points || []).slice(0, 3),
+        url: missing ? '' : pvd.url, domain: (pvd.url || '').replace(/^https?:\/\//, '').split('/')[0] };
+      const blocked = kind === 'upcoming' || kind === 'expired' || st.offline;
+      cta = {
+        ctaDisabled: blocked, ctaBg: blocked ? '#e2e8f0' : '#004c9d', ctaInk: blocked ? '#64748b' : '#ffffff', ctaCursor: blocked ? 'not-allowed' : 'pointer',
+        ctaLabel: kind === 'upcoming' ? t.comingSoon : kind === 'expired' ? t.ended : t.learn, ctaArrow: !blocked,
+        ctaHint: kind === 'upcoming' ? t.startsLong(t.dm(pvd.start)) : kind === 'expired' ? t.hintExpired : st.offline ? t.hintOffline : t.hintOpen,
+        noShare: kind === 'expired' || missing, shareOp: kind === 'expired' || missing ? '0.4' : '1'
+      };
+    }
+    const unseen = all.filter((o) => o.isNew && !st.seen.includes(o.id)).length;
+    const ready = st.view === 'ready' && all.length > 0;
+
+    return {
+      t, lang, dir: rtl ? 'rtl' : 'ltr', flipX: rtl ? 'scaleX(-1)' : 'none', startAlign: rtl ? 'right' : 'left',
+      isLoading: st.view === 'loading', isError: st.view === 'error', noOffers: st.view === 'ready' && all.length === 0, isReady: ready,
+      skCards: [1, 2], offline: st.offline && ready, offlineNote: st.offline && !!pvd && !pv.dim,
+      hasFeatured: n > 0 && st.filter === 'current', multiFeatured: n > 1, featured,
+      chips, list, emptyUpcoming: ready && st.filter === 'upcoming' && upcoming.length === 0,
+      showTeaser: st.filter === 'current' && upcoming.length > 0, teaser: upcoming,
+      hasPreview: !!pvd, pv, ...cta,
+      clamp: st.more ? 'unset' : '3', canExpand: !!pvd && (pv.long || '').length > 120, moreLabel: st.more ? t.less : t.more, expandedAria: st.more ? 'true' : 'false',
+      dragY: st.dragY + 'px', dragTransition: st.dragging ? 'none' : 'transform 200ms ease',
+      showShare: st.share && !!pvd, showNoLink: st.noLink,
+      showBrowser: !!st.browser && !!pvd, browserLoading: st.browser === 'loading', browserFailed: st.browser === 'failed', browserPage: st.browser !== 'failed',
+      progress: st.progress, progressPct: st.progress + '%', pageOp: st.browser === 'loaded' ? '1' : '0.35',
+      closePreview: () => this.setState({ open: null, share: false, expiredNow: false, dragY: 0 }),
+      toggleMore: () => this.setState({ more: !st.more }),
+      learnMore: () => {
+        if (!pvd || cta.ctaDisabled) return;
+        if (!pv.url) { this.setState({ noLink: true }); return; }
+        this.loadPage();
+      },
+      share: () => this.setState({ share: true }), closeShare: () => this.setState({ share: false }),
+      shareWhatsapp: () => { this.setState({ share: false }); this.show(t.toast.wa); },
+      shareSystem: () => { this.setState({ share: false }); this.show(t.toast.sys); },
+      copyLink: () => { try { navigator.clipboard && navigator.clipboard.writeText(pv.url); } catch (e) {} this.setState({ share: false }); this.show(t.toast.copy); },
+      closeNoLink: () => this.setState({ noLink: false }),
+      closeBrowser: () => { this.stopLoad(); this.setState({ browser: null, progress: 0 }); },
+      reloadPage: () => { this.setState({ reloaded: true }, () => this.loadPage()); },
+      openExternal: () => this.show(t.toast.ext),
+      dragStart: (e) => { this._dy = e.clientY; this.setState({ dragging: true }); },
+      dragMove: (e) => { if (this._dy != null) this.setState({ dragY: Math.max(0, e.clientY - this._dy) }); },
+      dragEnd: () => { const close = st.dragY > 90; this._dy = null; this.setState(close ? { dragging: false, dragY: 0, open: null } : { dragging: false, dragY: 0 }); },
+      showCurrent: () => this.setState({ filter: 'current' }),
+      retry: () => { this.setState({ view: 'loading' }); clearTimeout(this._r); this._r = setTimeout(() => this.setState({ view: 'ready' }), 1200); },
+      pause: () => this.setState({ paused: true }), resume: () => { if (st.paused) this.setState({ paused: false }); },
+      hasUnseen: unseen > 0, unseen, navOffersAria: t.offersAria(unseen),
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#f8fafc}
+a{color:#004c9d}a:hover{color:#003a78}
+button,a,input{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:active,a:active{transform:scale(0.98)}
+button:disabled{cursor:not-allowed}
+button:disabled:active{transform:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.mk-scroll::-webkit-scrollbar{display:none}
+@keyframes mkSheetUp{0%{transform:translateY(40px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes mkFade{0%{opacity:0}100%{opacity:1}}
+@keyframes mkSpin{to{transform:rotate(360deg)}}
+@keyframes mkPop{0%{transform:scale(0.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes mkRise{0%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes mkPulse{0%{box-shadow:0 0 0 0 rgba(180,83,9,0.45)}70%{box-shadow:0 0 0 9px rgba(180,83,9,0)}100%{box-shadow:0 0 0 0 rgba(180,83,9,0)}}
+.mk-sheet{animation:mkSheetUp 240ms ease-out both}
+.mk-fade{animation:mkFade 180ms ease-out both}
+.mk-spin{animation:mkSpin 900ms linear infinite}
+.mk-pop{animation:mkPop 500ms ease-out both}
+.mk-rise{animation:mkRise 450ms ease-out both}
+.mk-pulse{animation:mkPulse 1.6s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.mk-sheet,.mk-fade,.mk-spin,.mk-pop,.mk-rise,.mk-pulse{animation:none !important}}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f8fafc; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column;">
+
+  <sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
+    <header style="flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 52px 12px 12px; display: flex; align-items: center; gap: 8px;">
+      <a href="WalletHub.dc.html" aria-label="{{t.back}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 9999px; border: 1px solid #e2e8f0; background: #ffffff; color: #0f172a; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chevBack}};"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+      <h1 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700; flex-grow: 1;">{{t.title}}</h1>
+      <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 600; color: #475569; background: #f1f5f9; border-radius: 6px; padding: 2px 6px;">{{t.demo}}</span>
+    </header>
+
+    <main class="mk-scroll" style="flex-grow: 1; overflow-y: auto; scrollbar-width: none; padding: 16px 16px 120px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box;">
+      <div style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; background: #eef5ff; border: 1px solid #dcebff; border-radius: 12px; padding: 10px 12px;">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004c9d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h15V7"></path><circle cx="16" cy="14" r="1.5"></circle></svg>
+        <span style="font-size: 14px; line-height: 22px; color: #002b5a;">{{t.yourBalance}} <strong>{{bal}}</strong></span>
+      </div>
+
+      <section aria-labelledby="mk-amt" style="flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+        <label id="mk-amt" for="mk-amount" style="font-size: 14px; line-height: 20px; font-weight: 600; color: #334155;">{{t.amountLabel}}</label>
+        <div style="display: flex; align-items: center; gap: 8px; border: {{amtBorder}}; border-radius: 14px; padding: 6px 14px; background: #ffffff;">
+          <input id="mk-amount" type="text" inputmode="numeric" autocomplete="off" dir="ltr" value="{{amountStr}}" onInput="{{onAmount}}" placeholder="0" aria-invalid="{{amtInvalid}}" aria-describedby="mk-amt-help" style="flex-grow: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 40px; line-height: 52px; font-weight: 700; color: #0f172a; text-align: {{startAlign}}; padding: 0;">
+          <span style="flex-shrink: 0; font-size: 18px; line-height: 28px; font-weight: 700; color: #475569;">{{t.sar}}</span>
+        </div>
+        <span style="font-size: 15px; line-height: 22px; font-weight: 600; color: #004c9d;">{{equiv}}</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button onClick="{{pickMin}}" aria-pressed="{{minPressed}}" style="min-height: 40px; border-radius: 9999px; border: 1px solid {{minBorder}}; background: {{minBg}}; color: {{minInk}}; font-size: 13px; line-height: 20px; font-weight: 600; padding: 0 14px;">{{chipMin}}</button>
+          <button onClick="{{pickMax}}" aria-pressed="{{maxPressed}}" style="min-height: 40px; border-radius: 9999px; border: 1px solid {{maxBorder}}; background: {{maxBg}}; color: {{maxInk}}; font-size: 13px; line-height: 20px; font-weight: 600; padding: 0 14px;">{{chipMax}}</button>
+        </div>
+        <sc-if value="{{amtOk}}" hint-placeholder-val="{{ true }}">
+          <span id="mk-amt-help" style="font-size: 13px; line-height: 20px; color: #475569;">{{helper}}</span>
+        </sc-if>
+        <sc-if value="{{amtErr}}" hint-placeholder-val="{{ false }}">
+          <span id="mk-amt-help" role="alert" style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; font-weight: 600; color: #b91c1c;">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+            <span>{{amtError}}</span>
+          </span>
+        </sc-if>
+      </section>
+
+      <dl style="flex-shrink: 0; margin: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 2px 14px; display: flex; flex-direction: column; opacity: {{breakOp}};">
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;">
+          <dt style="display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: #78350f;"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span>{{t.willReserve}}</span></dt>
+          <dd style="margin: 0; font-size: 15px; line-height: 20px; font-weight: 700;">{{reserveTxt}}</dd>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;">
+          <dt style="font-size: 14px; line-height: 20px; color: #475569;">{{t.remains}}</dt>
+          <dd style="margin: 0; font-size: 15px; line-height: 20px; font-weight: 700;">{{remainTxt}}</dd>
+        </div>
+      </dl>
+
+      <section aria-labelledby="mk-stc" style="flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+        <h2 id="mk-stc" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: #334155;">{{t.stcTitle}}</h2>
+        <sc-if value="{{hasNumber}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span aria-hidden="true" style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; background: #4f1d8c; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;">
+              <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.3px;">stc</span>
+              <span style="font-size: 9px; font-weight: 600; margin-top: 2px;">pay</span>
+            </span>
+            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 13px; line-height: 18px; color: #475569;">STC Pay</span>
+              <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-size: 17px; line-height: 24px; font-weight: 600; text-align: {{startAlign}};">{{masked}}</span>
+            </span>
+            <button onClick="{{changeNumber}}" style="flex-shrink: 0; min-height: 44px; border: 0; background: transparent; color: #004c9d; font-size: 14px; line-height: 20px; font-weight: 700; padding: 0 6px; text-decoration: underline; text-underline-offset: 3px;">{{t.change}}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{editingNumber}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label for="mk-phone" style="font-size: 13px; line-height: 20px; color: #475569;">{{t.phoneLabel}}</label>
+            <input id="mk-phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" value="{{phone}}" onInput="{{onPhone}}" placeholder="05XXXXXXXX" aria-invalid="{{phoneInvalid}}" style="height: 52px; border-radius: 12px; border: {{phoneBorder}}; background: #ffffff; padding: 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: 1px; color: #0f172a; outline: none; box-sizing: border-box; text-align: {{startAlign}};">
+            <sc-if value="{{phoneErr}}" hint-placeholder-val="{{ false }}">
+              <span role="alert" style="font-size: 13px; line-height: 20px; font-weight: 600; color: #b91c1c;">{{t.phoneError}}</span>
+            </sc-if>
+            <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; line-height: 20px; cursor: pointer;">
+              <input type="checkbox" checked="{{saveNumber}}" onChange="{{toggleSave}}" style="width: 20px; height: 20px; accent-color: #004c9d; margin: 0;">
+              <span>{{t.saveNumber}}</span>
+            </label>
+          </div>
+        </sc-if>
+        <p style="margin: 0; display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 18px; color: #475569;">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+          <span>{{t.stcHint}}</span>
+        </p>
+      </section>
+
+      <p style="flex-shrink: 0; margin: 0; display: flex; align-items: flex-start; gap: 8px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 20px; color: #78350f;">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+        <span>{{t.reserveNote}}</span>
+      </p>
+    </main>
+
+    <div style="position: absolute; bottom: 0; inset-inline: 0; background: #ffffff; border-top: 1px solid #e2e8f0; padding: 12px 16px 30px; box-shadow: 0 -8px 24px rgba(15,23,42,0.06); z-index: 3;">
+      <button onClick="{{next}}" disabled="{{cantContinue}}" style="width: 100%; height: 56px; border: 0; border-radius: 12px; background: {{nextBg}}; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700;">{{t.continue}}</button>
+    </div>
+
+    <sc-if value="{{hasSheet}}" hint-placeholder-val="{{ false }}">
+      <div class="mk-fade" aria-busy="{{busyAria}}" style="position: absolute; inset: 0; background: rgba(15,23,42,0.55); z-index: 8;">
+        <section role="dialog" aria-modal="true" aria-labelledby="mk-confirm" class="mk-sheet" style="position: absolute; bottom: 0; inset-inline: 0; background: #ffffff; border-radius: 24px 24px 0 0; padding: 10px 16px 34px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box;">
+          <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #e2e8f0;"></span>
+          <h2 id="mk-confirm" style="margin: 0; font-size: 19px; line-height: 28px; font-weight: 700;">{{t.confirmTitle}}</h2>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; background: #eef5ff; border-radius: 14px; padding: 14px;">
+            <span style="font-size: 13px; line-height: 20px; color: #475569;">{{t.amountLabel}}</span>
+            <span style="font-size: 32px; line-height: 40px; font-weight: 700; color: #004c9d;">{{amountSar}}</span>
+          </div>
+          <dl style="margin: 0; border: 1px solid #e2e8f0; border-radius: 14px; padding: 2px 12px; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;"><dt style="font-size: 14px; line-height: 20px; color: #78350f;">{{t.toReserve}}</dt><dd style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700;">{{reserveTxt}}</dd></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;"><dt style="font-size: 14px; line-height: 20px; color: #475569;">{{t.remainingBal}}</dt><dd style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700;">{{remainTxt}}</dd></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0;"><dt style="font-size: 14px; line-height: 20px; color: #475569;">{{t.stcNumber}}</dt><dd dir="ltr" style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: 1px;">{{fullNumber}}</dd></div>
+          </dl>
+          <span style="font-size: 12px; line-height: 18px; color: #475569;">{{t.checkNumber}}</span>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button onClick="{{confirm}}" disabled="{{submitting}}" style="height: 56px; border: 0; border-radius: 12px; background: {{confirmBg}}; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px;">
+              <sc-if value="{{submitting}}" hint-placeholder-val="{{ false }}">
+                <span aria-hidden="true" class="mk-spin" style="width: 20px; height: 20px; border-radius: 9999px; border: 2.5px solid rgba(255,255,255,0.35); border-top-color: #ffffff; box-sizing: border-box;"></span>
+              </sc-if>
+              <span role="status">{{confirmLabel}}</span>
+            </button>
+            <button onClick="{{edit}}" disabled="{{submitting}}" style="height: 48px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; color: {{editInk}}; font-size: 15px; line-height: 22px; font-weight: 600;">{{t.edit}}</button>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+    <sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}">
+      <div class="mk-fade" style="position: absolute; inset: 0; background: rgba(15,23,42,0.55); z-index: 9;">
+        <section role="alertdialog" aria-modal="true" aria-labelledby="mk-err" aria-describedby="mk-err-body" class="mk-sheet" style="position: absolute; bottom: 0; inset-inline: 0; background: #ffffff; border-radius: 24px 24px 0 0; padding: 10px 16px 34px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box;">
+          <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #e2e8f0;"></span>
+          <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <span aria-hidden="true" style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; background: {{er.tileBg}}; border: 1px solid {{er.tileBorder}}; color: {{er.ink}}; display: flex; align-items: center; justify-content: center;">
+              <sc-if value="{{er.iconNet}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"></path><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.3-1.6M1.5 9a15 15 0 0 1 4.3-2.7M22.5 9A15 15 0 0 0 12 5c-.8 0-1.6.1-2.4.2M12 20h.01"></path></svg></sc-if>
+              <sc-if value="{{er.iconLock}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
+              <sc-if value="{{er.iconWallet}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h15V7"></path><circle cx="16" cy="14" r="1.5"></circle></svg></sc-if>
+              <sc-if value="{{er.iconClock}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></sc-if>
+              <sc-if value="{{er.iconUser}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 11-7.4"></path><path d="M18 15v3l2 1"></path><circle cx="18" cy="18" r="4"></circle></svg></sc-if>
+            </span>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <span style="align-self: flex-start; font-size: 11px; line-height: 16px; font-weight: 700; color: {{er.kindInk}}; background: {{er.kindBg}}; border-radius: 6px; padding: 1px 8px;">{{er.kind}}</span>
+              <h2 id="mk-err" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{er.title}}</h2>
+              <p id="mk-err-body" style="margin: 0; font-size: 14px; line-height: 22px; color: #475569;">{{er.body}}</p>
+            </div>
+          </div>
+          <sc-if value="{{er.hasInfo}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px;">
+              <span style="font-size: 13px; line-height: 20px; color: #475569;">{{er.infoK}}</span>
+              <span style="font-size: 15px; line-height: 22px; font-weight: 700;">{{er.infoV}}</span>
+            </div>
+          </sc-if>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <sc-if value="{{er.primaryIsLink}}" hint-placeholder-val="{{ false }}">
+              <a href="{{er.href}}" style="height: 56px; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">{{er.primaryLabel}}</a>
+            </sc-if>
+            <sc-if value="{{er.primaryIsButton}}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{er.primary}}" style="height: 56px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700;">{{er.primaryLabel}}</button>
+            </sc-if>
+            <button onClick="{{closeErr}}" style="height: 48px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; color: #0f172a; font-size: 15px; line-height: 22px; font-weight: 600;">{{er.secondaryLabel}}</button>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+  </sc-if>
+
+  <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+    <div class="mk-fade" style="position: absolute; inset: 0; background: #f8fafc; display: flex; flex-direction: column; padding: 64px 16px 30px; box-sizing: border-box; gap: 14px; overflow-y: auto;">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
+        <div aria-hidden="true" style="position: relative; width: 104px; height: 104px; display: flex; align-items: center; justify-content: center;">
+          <span class="mk-pop" style="position: absolute; inset: 0; border-radius: 9999px; background: #ecfdf5;"></span>
+          <span class="mk-pop" style="position: absolute; inset: 14px; border-radius: 9999px; background: #d1fae5; animation-delay: 100ms;"></span>
+          <span class="mk-pop" style="position: relative; width: 52px; height: 52px; border-radius: 9999px; background: #15803d; display: flex; align-items: center; justify-content: center; animation-delay: 200ms;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </span>
+        </div>
+        <h1 class="mk-rise" style="margin: 0; font-size: 22px; line-height: 32px; font-weight: 700; animation-delay: 250ms;">{{t.doneTitle}}</h1>
+        <span class="mk-rise" style="display: flex; align-items: center; gap: 4px; background: #fffbeb; color: #78350f; border: 1px solid #fde68a; border-radius: 9999px; padding: 3px 12px; font-size: 13px; line-height: 18px; font-weight: 600; animation-delay: 320ms;">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          <span>{{t.awaiting}}</span>
+        </span>
+      </div>
+
+      <dl class="mk-rise" style="margin: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2px 14px; display: flex; flex-direction: column; animation-delay: 380ms;">
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.requestId}}</dt><dd dir="ltr" style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 20px; font-weight: 600;">WD-2041</dd></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;"><dt style="flex-shrink: 0; font-size: 13px; line-height: 20px; color: #475569;">{{t.transfer}}</dt><dd style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 700; text-align: end;">{{toLine}} <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace;">{{masked}}</span></dd></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.date}}</dt><dd style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600;">{{doneDate}}</dd></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.points}}</dt><dd style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 20px; font-weight: 700; color: #78350f;"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span>{{reservedLine}}</span></dd></div>
+      </dl>
+
+      <section class="mk-rise" aria-labelledby="mk-steps" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; animation-delay: 440ms;">
+        <h2 id="mk-steps" style="margin: 0 0 10px; font-size: 14px; line-height: 20px; font-weight: 700;">{{t.stepsTitle}}</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+          <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+            <li aria-current="{{s.current}}" style="display: flex; gap: 12px; min-height: 40px;">
+              <div aria-hidden="true" style="width: 22px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+                <sc-if value="{{s.done}}" hint-placeholder-val="{{ true }}">
+                  <span style="width: 22px; height: 22px; border-radius: 9999px; background: #15803d; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+                </sc-if>
+                <sc-if value="{{s.now}}" hint-placeholder-val="{{ false }}">
+                  <span class="mk-pulse" style="width: 22px; height: 22px; border-radius: 9999px; background: #fffbeb; border: 2.5px solid #b45309; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: center;"><span style="width: 7px; height: 7px; border-radius: 9999px; background: #b45309;"></span></span>
+                </sc-if>
+                <sc-if value="{{s.wait}}" hint-placeholder-val="{{ false }}">
+                  <span style="width: 22px; height: 22px; border-radius: 9999px; background: #ffffff; border: 2px solid #cbd5e1; box-sizing: border-box; flex-shrink: 0;"></span>
+                </sc-if>
+                <sc-if value="{{s.hasLine}}" hint-placeholder-val="{{ true }}">
+                  <span style="flex-grow: 1; width: 0; border-inline-start: 2px {{s.lineStyle}} {{s.lineColor}}; margin: 3px 0;"></span>
+                </sc-if>
+              </div>
+              <div style="flex-grow: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding-bottom: 10px;">
+                <span style="font-size: 14px; line-height: 22px; font-weight: {{s.weight}}; color: {{s.ink}};">{{s.label}}</span>
+                <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 700; color: {{s.tagInk}}; background: {{s.tagBg}}; border: 1px solid {{s.tagBorder}}; border-radius: 9999px; padding: 1px 8px;">{{s.tag}}</span>
+              </div>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+
+      <p class="mk-rise" style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; color: #002b5a; background: #eef5ff; border: 1px solid #dcebff; border-radius: 12px; padding: 10px 12px; animation-delay: 500ms;">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004c9d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+        <span>{{t.notify}}</span>
+      </p>
+
+      <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px;">
+        <a href="WithdrawReqPending.dc.html" style="display: flex; align-items: center; justify-content: center; text-decoration: none; height: 56px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700;">{{t.track}}</a>
+        <a href="WalletHubPending.dc.html" style="height: 48px; border-radius: 12px; border: 1px solid #e2e8f0; background: #ffffff; color: #004c9d; font-size: 15px; line-height: 22px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box;">{{t.backWallet}}</a>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; inset-inline: 16px; bottom: 120px; background: #0f172a; color: #ffffff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; z-index: 12;">
+      <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 700; background: #ffde00; color: #0f172a; padding: 2px 6px; border-radius: 6px;">{{t.sim}}</span>
+      <span style="font-size: 13px; line-height: 20px;">{{toast}}</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["form","empty","belowMin","aboveBalance","noNumber","confirm","submitting","done","errBalance","errBelowMin","errPending","errNetwork","errReserve","errDuplicate","errSession"],"default":"submitting","section":"Prototype state"},"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"submitResult":{"editor":"enum","options":["success","balanceChanged","belowMin","pending","network","reserve","duplicate","session"],"default":"success","section":"Simulation"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    const p = this.props || args[0] || {};
+    this.state = this.initial(p.stage ?? 'submitting');
+  }
+  initial(stage) {
+    const s = { screen: 'form', amount: '50', savedNumber: '0551234789', editing: false, phone: '', save: true, sheet: false, submitting: false, toast: null, err: null, avail: null, retried: false };
+    const m = {
+      empty: { amount: '' }, belowMin: { amount: '40' }, aboveBalance: { amount: '70' },
+      noNumber: { savedNumber: null, editing: true, phone: '' },
+      confirm: { sheet: true }, submitting: { sheet: true, submitting: true }, done: { screen: 'done' },
+      errBalance: { err: 'balanceChanged' }, errBelowMin: { err: 'belowMin' }, errPending: { err: 'pending' }, errNetwork: { err: 'network' },
+      errReserve: { err: 'reserve' }, errDuplicate: { err: 'duplicate' }, errSession: { err: 'session' }
+    };
+    return { ...s, ...(m[stage] || {}) };
+  }
+  componentDidUpdate(prev) { if (prev.stage !== this.props.stage) { clearTimeout(this._s); this.setState(this.initial(this.props.stage ?? 'submitting')); } }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._s); }
+  resubmit() {
+    if (this.state.submitting) return;
+    const outcome = this.state.retried ? 'success' : (this.props.submitResult ?? 'success');
+    this.setState({ submitting: true, sheet: true, err: null });
+    clearTimeout(this._s);
+    this._s = setTimeout(() => {
+      if (outcome === 'success') this.setState({ submitting: false, sheet: false, screen: 'done' });
+      else this.setState({ submitting: false, sheet: false, err: outcome, retried: ['network', 'reserve'].includes(outcome) });
+    }, 1600);
+  }
+  show(m) { clearTimeout(this._t); this.setState({ toast: m }); this._t = setTimeout(() => this.setState({ toast: null }), 2400); }
+
+  server() { return { available: this.state && this.state.avail != null ? this.state.avail : 226, sarPer220: 60, minSar: 50, submittedAt: [2026, 10, 27, 10, 15] }; }
+
+  strings(lang) {
+    const arM = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const enM = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const fmt = (d) => {
+      const h12 = ((d[3] + 11) % 12) + 1, mm = String(d[4]).padStart(2, '0');
+      return lang === 'en' ? d[2] + ' ' + enM[d[1]] + ' ' + d[0] + ' · ' + h12 + ':' + mm + (d[3] < 12 ? ' AM' : ' PM')
+        : d[2] + ' ' + arM[d[1]] + ' ' + d[0] + ' · ' + h12 + ':' + mm + (d[3] < 12 ? ' ص' : ' م');
+    };
+    if (lang === 'en') return { fmt,
+      title: 'Withdraw reward', back: 'Back to wallet', demo: 'Demo data',
+      yourBalance: 'Your available balance:', balLine: (p, s) => p + ' points ≈ SAR ' + s,
+      amountLabel: 'Amount in SAR', sar: 'SAR', equiv: (p) => '= ' + p + ' points',
+      chipMin: (s) => 'Minimum SAR ' + s, chipMax: (s) => 'Full balance SAR ' + s,
+      helper: (a, b) => 'You can withdraw from SAR ' + a + ' up to SAR ' + b,
+      errMin: (s) => 'Minimum withdrawal is SAR ' + s, errMax: 'The amount is more than your available balance', errEmpty: 'Enter an amount',
+      willReserve: 'Points to be reserved', remains: 'Remaining available', pts: (p) => p + ' points',
+      stcTitle: 'STC Pay wallet number', change: 'Change', phoneLabel: 'STC Pay mobile number',
+      phoneError: 'Enter a 10-digit number starting with 05', saveNumber: 'Save the number to my profile',
+      stcHint: 'Make sure the number is registered in STC Pay under your name.',
+      reserveNote: 'Points are reserved until the transfer completes. If the transfer fails, they return to your balance.',
+      continue: 'Continue',
+      confirmTitle: 'Confirm withdrawal request', toReserve: 'Points to reserve', remainingBal: 'Remaining balance', stcNumber: 'STC Pay number',
+      checkNumber: 'Check the number carefully. The amount will be transferred to this wallet.',
+      confirmBtn: 'Confirm request', sending: 'Sending request...', edit: 'Edit',
+      doneTitle: 'Withdrawal request sent successfully', awaiting: 'Awaiting transfer',
+      requestId: 'Request ID', transfer: 'Transfer', toLine: (s) => 'SAR ' + s + ' to STC Pay', date: 'Date', points: 'Points', reservedLine: (p) => p + ' points reserved',
+      stepsTitle: 'Request progress', steps: ['Request sent', 'Points reserved', 'Transfer in progress', 'Transfer confirmed'],
+      tag: { done: 'Done', now: 'In progress', wait: 'Waiting' },
+      notify: 'We’ll notify you when the transfer is complete.',
+      kindTech: 'Temporary technical issue', kindRule: 'Program rule',
+      eBalT: 'Your available balance changed, review the amount', eBalB: (p, s) => 'Another request reserved points. Your balance is now ' + p + ' points ≈ SAR ' + s + '.', eBalA: 'Review amount',
+      eMinT: 'Your balance is below the withdrawal minimum', eMinB: (n) => n + ' more points to go.', eMinK: 'Updated balance',
+      ePendT: 'You have a withdrawal request in progress', ePendB: 'Only one withdrawal request can be in progress at a time. You can request again once it’s complete.',
+      eNetT: 'Couldn’t send the request. No points were reserved', eNetB: 'Check your connection and try again. Your amount is kept.',
+      eResT: 'Couldn’t reserve the points, try again', eResB: 'The request wasn’t created and your balance didn’t change.',
+      eDupT: 'We already received your request', eDupB: 'The same request was sent twice. Only one was created.',
+      eSesT: 'Your session has ended. Sign in to continue', eSesB: 'The request wasn’t sent. Your amount and number are kept.',
+      retry: 'Retry', signIn: 'Sign in', close: 'Close', cancel: 'Cancel', signInToast: 'Simulated: sign-in would open.',
+      track: 'Track request', backWallet: 'Back to wallet', sim: 'Demo', trackToast: 'Simulated: transfer status would open.', amountSar: (s) => 'SAR ' + s
+    };
+    return { fmt,
+      title: 'سحب المكافأة', back: 'العودة إلى المحفظة', demo: 'بيانات تجريبية',
+      yourBalance: 'رصيدك المتاح:', balLine: (p, s) => p + ' نقطة ≈ ' + s + ' ر.س',
+      amountLabel: 'المبلغ بالريال', sar: 'ر.س', equiv: (p) => '= ' + p + ' نقطة',
+      chipMin: (s) => 'الحد الأدنى ' + s + ' ر.س', chipMax: (s) => 'كامل الرصيد ' + s + ' ر.س',
+      helper: (a, b) => 'يمكنك سحب من ' + a + ' حتى ' + b + ' ر.س',
+      errMin: (s) => 'الحد الأدنى للسحب ' + s + ' ر.س', errMax: 'المبلغ أكبر من رصيدك المتاح', errEmpty: 'أدخل المبلغ',
+      willReserve: 'سيتم حجز', remains: 'يتبقى متاحًا', pts: (p) => p + ' نقطة',
+      stcTitle: 'رقم محفظة STC Pay', change: 'تغيير', phoneLabel: 'رقم الجوال المسجّل في STC Pay',
+      phoneError: 'أدخل رقمًا من 10 أرقام يبدأ بـ 05', saveNumber: 'حفظ الرقم في ملفي',
+      stcHint: 'تأكد أن الرقم مسجّل في STC Pay باسمك.',
+      reserveNote: 'تُحجز النقاط حتى يكتمل التحويل. إذا تعذّر التحويل تُعاد إلى رصيدك.',
+      continue: 'متابعة',
+      confirmTitle: 'تأكيد طلب السحب', toReserve: 'النقاط المحجوزة', remainingBal: 'الرصيد المتبقي', stcNumber: 'رقم STC Pay',
+      checkNumber: 'راجع الرقم جيدًا، سيتم تحويل المبلغ إلى هذه المحفظة.',
+      confirmBtn: 'تأكيد الطلب', sending: 'جارٍ إرسال الطلب...', edit: 'تعديل',
+      doneTitle: 'تم إرسال طلب السحب بنجاح', awaiting: 'بانتظار التحويل',
+      requestId: 'رقم الطلب', transfer: 'التحويل', toLine: (s) => s + ' ر.س إلى STC Pay', date: 'التاريخ', points: 'النقاط', reservedLine: (p) => 'تم حجز ' + p + ' نقطة',
+      stepsTitle: 'مراحل الطلب', steps: ['إرسال الطلب', 'حجز النقاط', 'تنفيذ التحويل', 'تأكيد التحويل'],
+      tag: { done: 'مكتمل', now: 'قيد الإجراء', wait: 'منتظر' },
+      notify: 'سنُشعرك عند اكتمال التحويل.',
+      kindTech: 'خطأ تقني مؤقت', kindRule: 'حسب قواعد البرنامج',
+      eBalT: 'تغيّر رصيدك المتاح، راجع المبلغ', eBalB: (p, s) => 'تم حجز نقاط لطلب آخر، وأصبح رصيدك ' + p + ' نقطة ≈ ' + s + ' ر.س.', eBalA: 'مراجعة المبلغ',
+      eMinT: 'رصيدك أقل من الحد الأدنى للسحب', eMinB: (n) => 'باقي ' + n + ' نقطة.', eMinK: 'رصيدك بعد التحديث',
+      ePendT: 'لديك طلب سحب قيد المعالجة', ePendB: 'يمكن معالجة طلب سحب واحد في كل مرة. يمكنك الطلب مجددًا بعد اكتماله.',
+      eNetT: 'تعذّر إرسال الطلب، لم يتم حجز أي نقاط', eNetB: 'تحقق من الاتصال وحاول مرة أخرى. المبلغ الذي أدخلته محفوظ.',
+      eResT: 'تعذّر حجز النقاط، حاول مرة أخرى', eResB: 'لم يُنشأ الطلب ولم يتغير رصيدك.',
+      eDupT: 'تم استلام طلبك مسبقًا', eDupB: 'وصل الطلب نفسه مرتين، وأُنشئ طلب واحد فقط.',
+      eSesT: 'انتهت الجلسة، سجّل الدخول للمتابعة', eSesB: 'لم يُرسل الطلب. المبلغ والرقم محفوظان.',
+      retry: 'إعادة المحاولة', signIn: 'تسجيل الدخول', close: 'إغلاق', cancel: 'إلغاء', signInToast: 'محاكاة: تُفتح شاشة تسجيل الدخول.',
+      track: 'تتبع الطلب', backWallet: 'العودة للمحفظة', sim: 'محاكاة', trackToast: 'محاكاة: تُفتح شاشة حالة التحويل.', amountSar: (s) => s + ' ر.س'
+    };
+  }
+
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ar';
+    const rtl = lang === 'ar';
+    const t = this.strings(lang);
+    const st = this.state;
+    const sv = this.server();
+    const n0 = (n) => Math.round(n).toLocaleString('en-US');
+    const rate = sv.sarPer220 / 220;
+    const maxSar = Math.floor(sv.available * rate);
+    const ptsFor = (sar) => Math.round(sar / rate);
+
+    const amt = st.amount === '' ? null : parseInt(st.amount, 10);
+    const amtErrKind = amt == null ? 'empty' : amt < sv.minSar ? 'min' : amt > maxSar ? 'max' : null;
+    const valid = !amtErrKind;
+    const pts = valid ? ptsFor(amt) : (amt != null && amt > 0 ? ptsFor(amt) : 0);
+    const remain = sv.available - (valid ? pts : 0);
+
+    const number = st.savedNumber && !st.editing ? st.savedNumber : st.phone;
+    const phoneValid = /^05\d{8}$/.test(number || '');
+    const masked = phoneValid ? number.slice(0, 2) + '•••••' + number.slice(7) : '';
+    const showPhoneErr = st.editing && (st.phone || '').length > 0 && !phoneValid;
+    const canGo = valid && phoneValid && !st.submitting;
+
+    const chipSel = (on) => ({ bg: on ? '#004c9d' : '#ffffff', ink: on ? '#ffffff' : '#004c9d', border: on ? '#004c9d' : '#7fa5ce', p: on ? 'true' : 'false' });
+    const cMin = chipSel(amt === sv.minSar), cMax = chipSel(amt === maxSar);
+
+    const steps = t.steps.map((label, i) => {
+      const s = i < 2 ? 'done' : i === 2 ? 'now' : 'wait';
+      return { label, done: s === 'done', now: s === 'now', wait: s === 'wait', current: s === 'now' ? 'step' : 'false',
+        hasLine: i < 3, lineStyle: s === 'done' ? 'solid' : 'dashed', lineColor: s === 'done' ? '#15803d' : '#cbd5e1',
+        weight: s === 'wait' ? 500 : 600, ink: s === 'wait' ? '#64748b' : '#0f172a', tag: t.tag[s],
+        tagInk: s === 'done' ? '#065f46' : s === 'now' ? '#78350f' : '#475569',
+        tagBg: s === 'done' ? '#ecfdf5' : s === 'now' ? '#fffbeb' : '#f1f5f9',
+        tagBorder: s === 'done' ? '#bbf7d0' : s === 'now' ? '#fde68a' : '#e2e8f0' };
+    });
+
+    const tech = { kindInk: '#334155', kindBg: '#f1f5f9', tileBg: '#f1f5f9', tileBorder: '#e2e8f0', ink: '#475569' };
+    const rule = { kindInk: '#78350f', kindBg: '#fffbeb', tileBg: '#fffbeb', tileBorder: '#fde68a', ink: '#b45309' };
+    const eb = { iconNet: false, iconLock: false, iconWallet: false, iconClock: false, iconUser: false, hasInfo: false, primaryIsLink: false, primaryIsButton: true, href: '', secondaryLabel: t.close, primary: () => {} };
+    const newAvail = 205, belowAvail = 164, minPts = Math.ceil(sv.minSar / rate);
+    const ERR = {
+      balanceChanged: { ...eb, ...rule, kind: t.kindRule, iconWallet: true, title: t.eBalT, body: t.eBalB(n0(newAvail), n0(Math.floor(newAvail * rate))),
+        primaryLabel: t.eBalA, primary: () => this.setState({ err: null, sheet: false, avail: newAvail }), secondaryLabel: t.cancel },
+      belowMin: { ...eb, ...rule, kind: t.kindRule, iconWallet: true, title: t.eMinT, body: t.eMinB(n0(minPts - belowAvail)), hasInfo: true, infoK: t.eMinK, infoV: t.pts(n0(belowAvail)),
+        primaryIsLink: true, primaryIsButton: false, href: 'WalletHubBelowMin.dc.html', primaryLabel: t.backWallet },
+      pending: { ...eb, ...rule, kind: t.kindRule, iconClock: true, title: t.ePendT, body: t.ePendB, primaryIsLink: true, primaryIsButton: false, href: 'WithdrawReqPending.dc.html', primaryLabel: t.track },
+      network: { ...eb, ...tech, kind: t.kindTech, iconNet: true, title: t.eNetT, body: t.eNetB, primaryLabel: t.retry, primary: () => this.resubmit() },
+      reserve: { ...eb, ...tech, kind: t.kindTech, iconLock: true, title: t.eResT, body: t.eResB, primaryLabel: t.retry, primary: () => this.resubmit() },
+      duplicate: { ...eb, ...rule, kind: t.kindRule, iconClock: true, title: t.eDupT, body: t.eDupB, primaryIsLink: true, primaryIsButton: false, href: 'WithdrawReqPending.dc.html', primaryLabel: t.track },
+      session: { ...eb, ...tech, kind: t.kindTech, iconUser: true, title: t.eSesT, body: t.eSesB, primaryLabel: t.signIn, primary: () => { this.show(t.signInToast); this.setState({ err: null }); } }
+    };
+    const er = ERR[st.err] || { ...eb, ...tech };
+
+    return {
+      t, lang, dir: rtl ? 'rtl' : 'ltr', chevBack: rtl ? 'none' : 'scaleX(-1)', startAlign: rtl ? 'right' : 'left',
+      hasErr: !!st.err && st.screen === 'form', er, closeErr: () => this.setState({ err: null }),
+      isForm: st.screen === 'form', isDone: st.screen === 'done',
+      bal: t.balLine(n0(sv.available), n0(maxSar)),
+      amountStr: st.amount,
+      amtBorder: amtErrKind && amtErrKind !== 'empty' ? '2px solid #b91c1c' : '2px solid #004c9d',
+      amtInvalid: amtErrKind && amtErrKind !== 'empty' ? 'true' : 'false',
+      equiv: t.equiv(n0(amt ? ptsFor(amt) : 0)),
+      chipMin: t.chipMin(n0(sv.minSar)), chipMax: t.chipMax(n0(maxSar)),
+      minBg: cMin.bg, minInk: cMin.ink, minBorder: cMin.border, minPressed: cMin.p,
+      maxBg: cMax.bg, maxInk: cMax.ink, maxBorder: cMax.border, maxPressed: cMax.p,
+      amtOk: !amtErrKind || amtErrKind === 'empty', amtErr: amtErrKind === 'min' || amtErrKind === 'max',
+      helper: t.helper(n0(sv.minSar), n0(maxSar)),
+      amtError: amtErrKind === 'min' ? t.errMin(n0(sv.minSar)) : amtErrKind === 'max' ? t.errMax : '',
+      reserveTxt: valid ? t.pts(n0(pts)) : '—', remainTxt: valid ? t.pts(n0(remain)) : '—', breakOp: valid ? '1' : '0.55',
+      hasNumber: !!st.savedNumber && !st.editing, editingNumber: !st.savedNumber || st.editing,
+      masked, phone: st.phone, phoneErr: showPhoneErr, phoneInvalid: showPhoneErr ? 'true' : 'false',
+      phoneBorder: showPhoneErr ? '2px solid #b91c1c' : '1px solid #cbd5e1', saveNumber: st.save,
+      cantContinue: !canGo, nextBg: canGo ? '#004c9d' : '#7fa5ce',
+      hasSheet: st.sheet && st.screen === 'form', submitting: st.submitting, busyAria: st.submitting ? 'true' : 'false',
+      amountSar: t.amountSar(n0(amt || 0)), fullNumber: number || '',
+      confirmLabel: st.submitting ? t.sending : t.confirmBtn, confirmBg: st.submitting ? '#003a78' : '#004c9d',
+      editInk: st.submitting ? '#94a3b8' : '#0f172a',
+      toLine: t.toLine(n0(amt && valid ? amt : 50)), doneDate: t.fmt(sv.submittedAt),
+      reservedLine: t.reservedLine(n0(valid ? pts : 183)), steps,
+      onAmount: (e) => this.setState({ amount: (e.target.value || '').replace(/[^0-9]/g, '').slice(0, 6) }),
+      pickMin: () => this.setState({ amount: String(sv.minSar) }),
+      pickMax: () => this.setState({ amount: String(maxSar) }),
+      changeNumber: () => this.setState({ editing: true, phone: '' }),
+      onPhone: (e) => this.setState({ phone: (e.target.value || '').replace(/[^0-9]/g, '').slice(0, 10) }),
+      toggleSave: () => this.setState({ save: !st.save }),
+      next: () => { if (canGo) this.setState({ sheet: true }); },
+      edit: () => { if (!st.submitting) this.setState({ sheet: false }); },
+      confirm: () => this.resubmit(),
+      track: () => this.show(t.trackToast),
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

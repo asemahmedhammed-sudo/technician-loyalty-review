@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0f172a}
+a{color:#004c9d}
+a:focus-visible{outline:3px solid #ffde00;outline-offset:2px}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 1400px; box-sizing: border-box; padding: 28px 12px 28px; background: {{wall}}; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 12px;">
+  <div style="display: flex; align-items: center; justify-content: space-between; color: #ffffff; padding: 0 4px;">
+    <h1 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 700;">{{t.title}}</h1>
+    <span style="font-size: 12px; line-height: 16px; font-weight: 700; background: rgba(255,255,255,0.18); border-radius: 9999px; padding: 3px 10px;">{{platformLabel}}</span>
+  </div>
+
+  <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #cbd5e1; padding: 0 4px;">{{t.bannerLabel}}</span>
+  <a href="RequestDetailsApproved.dc.html" style="display: flex; flex-direction: column; gap: 4px; background: {{cardBg}}; border-radius: {{radius}}; padding: 12px 14px; text-decoration: none; color: #0f172a; box-shadow: 0 10px 24px rgba(0,0,0,0.35);">
+    <span style="display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: #475569;">
+      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 512 512" style="width: {{iconSize}}; height: {{iconSize}}; border-radius: {{iconRadius}}; display: block; overflow: hidden;"><rect width="512" height="512" rx="0" fill="#004C9D"/><path d="M148,396 L256,192 L364,396" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="106" r="40" fill="#FFDE00"/></svg>
+      <span style="font-weight: 600;">{{appName}}</span>
+      <span aria-hidden="true">·</span>
+      <span>{{t.now}}</span>
+    </span>
+    <span style="font-size: 15px; line-height: 22px; font-weight: 700;">{{t.p1}}</span>
+    <span style="font-size: 13px; line-height: 18px; color: #334155;">{{t.p1b}}</span>
+  </a>
+
+  <span style="margin-top: 8px; font-size: 12px; line-height: 16px; font-weight: 700; color: #cbd5e1; padding: 0 4px;">{{t.lockLabel}}</span>
+  <sc-for list="{{items}}" as="n" hint-placeholder-count="5">
+    <a href="{{n.href}}" style="display: flex; gap: 10px; align-items: flex-start; background: {{cardBg}}; border-radius: {{radius}}; padding: 12px; text-decoration: none; color: #0f172a;">
+      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 512 512" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: {{iconRadiusLg}}; display: block; overflow: hidden;"><rect width="512" height="512" rx="0" fill="#004C9D"/><path d="M148,396 L256,192 L364,396" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="106" r="40" fill="#FFDE00"/></svg>
+      <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+        <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 11px; line-height: 16px; color: #475569;">
+          <span style="font-weight: 600;">{{appName}}</span><span>{{n.time}}</span>
+        </span>
+        <span style="font-size: 14px; line-height: 20px; font-weight: 700;">{{n.title}}</span>
+        <sc-if value="{{n.hasBody}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; line-height: 18px; color: #334155;">{{n.body}}</span></sc-if>
+      </span>
+    </a>
+  </sc-for>
+
+  <span style="margin-top: 8px; font-size: 12px; line-height: 16px; font-weight: 700; color: #cbd5e1; padding: 0 4px;">{{t.expandedLabel}}</span>
+  <a href="OffersPreview.dc.html" style="display: flex; flex-direction: column; gap: 8px; background: {{cardBg}}; border-radius: {{radius}}; padding: 12px; text-decoration: none; color: #0f172a;">
+    <span style="display: flex; gap: 10px; align-items: flex-start;">
+      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 512 512" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: {{iconRadiusLg}}; display: block; overflow: hidden;"><rect width="512" height="512" rx="0" fill="#004C9D"/><path d="M148,396 L256,192 L364,396" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="106" r="40" fill="#FFDE00"/></svg>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;">
+        <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 11px; line-height: 16px; color: #475569;"><span style="font-weight: 600;">{{appName}}</span><span>{{t.t3}}</span></span>
+        <span style="font-size: 14px; line-height: 20px; font-weight: 700;">{{t.p6}}</span>
+        <span style="font-size: 13px; line-height: 18px; color: #334155;">{{t.p6b}}</span>
+      </span>
+    </span>
+    <span aria-hidden="true" style="position: relative; display: block; width: 100%; aspect-ratio: 2 / 1; border-radius: 12px; overflow: hidden; background: linear-gradient(160deg, #0f3d70 0%, #1e5fa8 55%, #7fa5ce 100%);">
+      <span style="position: absolute; top: 10%; inset-inline-end: -4%; width: 44%; aspect-ratio: 1; border-radius: 9999px; background: radial-gradient(circle, #1f2937 0 30%, #374151 31% 62%, #111827 63% 92%, transparent 93%);"></span>
+      <span style="position: absolute; top: 12px; inset-inline-start: 12px; font-size: 11px; line-height: 16px; font-weight: 700; color: #0f172a; background: #ffde00; border-radius: 9999px; padding: 2px 8px;">{{t.newBadge}}</span>
+    </span>
+    <sc-if value="{{isAndroid}}" hint-placeholder-val="{{ false }}">
+      <span style="display: flex; gap: 18px; font-size: 13px; line-height: 20px; font-weight: 700; color: #004c9d; padding: 2px 4px;"><span>{{t.viewOffer}}</span><span>{{t.mute}}</span></span>
+    </sc-if>
+  </a>
+
+  <span style="margin-top: 8px; font-size: 12px; line-height: 16px; font-weight: 700; color: #cbd5e1; padding: 0 4px;">{{t.groupLabel}}</span>
+  <sc-if value="{{isIos}}" hint-placeholder-val="{{ true }}">
+    <a href="Notifications.dc.html" style="position: relative; display: block; padding-bottom: 16px; text-decoration: none; color: #0f172a;">
+      <span aria-hidden="true" style="position: absolute; bottom: 0; inset-inline: 18px; height: 40px; border-radius: 18px; background: rgba(255,255,255,0.45);"></span>
+      <span aria-hidden="true" style="position: absolute; bottom: 8px; inset-inline: 9px; height: 40px; border-radius: 18px; background: rgba(255,255,255,0.65);"></span>
+      <span style="position: relative; display: flex; gap: 10px; align-items: flex-start; background: {{cardBg}}; border-radius: 18px; padding: 12px;">
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 512 512" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 9px; display: block; overflow: hidden;"><rect width="512" height="512" rx="0" fill="#004C9D"/><path d="M148,396 L256,192 L364,396" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="106" r="40" fill="#FFDE00"/></svg>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;">
+          <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 11px; line-height: 16px; color: #475569;"><span style="font-weight: 600;">{{appName}}</span><span>{{t.now}}</span></span>
+          <span style="font-size: 14px; line-height: 20px; font-weight: 700;">{{t.p3}}</span>
+          <span style="font-size: 12px; line-height: 16px; color: #475569;">{{t.moreFrom}}</span>
+        </span>
+      </span>
+    </a>
+  </sc-if>
+  <sc-if value="{{isAndroid}}" hint-placeholder-val="{{ false }}">
+    <a href="Notifications.dc.html" style="display: flex; flex-direction: column; gap: 8px; background: {{cardBg}}; border-radius: 24px; padding: 12px 14px; text-decoration: none; color: #0f172a;">
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: #475569;">
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 512 512" style="width: 18px; height: 18px; border-radius: 9999px; display: block; overflow: hidden;"><rect width="512" height="512" rx="0" fill="#004C9D"/><path d="M148,396 L256,192 L364,396" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="106" r="40" fill="#FFDE00"/></svg>
+        <span style="font-weight: 600;">{{appName}}</span><span aria-hidden="true">·</span><span>{{t.groupCount}}</span>
+      </span>
+      <sc-for list="{{grouped}}" as="g" hint-placeholder-count="3">
+        <span style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px; line-height: 20px;">
+          <span style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{g.title}}</span>
+          <span style="flex-shrink: 0; color: #64748b;">{{g.time}}</span>
+        </span>
+      </sc-for>
+    </a>
+  </sc-if>
+
+  <p style="margin: 8px 4px 0; font-size: 12px; line-height: 18px; color: #cbd5e1;">{{t.privacy}}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Prototype state"},"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ar';
+    const en = lang === 'en';
+    const ios = (this.props.platform ?? 'ios') === 'ios';
+    const t = en ? {
+      title: 'Push previews', bannerLabel: 'Banner while using the phone', lockLabel: ios ? 'Lock screen' : 'Notification shade', expandedLabel: 'Expanded with image', groupLabel: 'Several at once (grouped)',
+      now: 'now', t3: '1h ago',
+      p1: 'Your request was approved and 11 points were added', p1b: 'Tap to see the request details.',
+      p6: 'New offer: Atlas filters', p6b: 'Open the offer to see the details.', newBadge: 'New', viewOffer: 'View offer', mute: 'Mute offers',
+      p3: 'You can now withdraw your reward', moreFrom: '+2 more notifications', groupCount: '3 notifications',
+      privacy: 'No sensitive data in push: no QR codes, vehicle registration data or full STC Pay numbers.'
+    } : {
+      title: 'معاينات الإشعارات', bannerLabel: 'بانر أثناء استخدام الهاتف', lockLabel: ios ? 'شاشة القفل' : 'لوحة الإشعارات', expandedLabel: 'عرض موسّع مع صورة', groupLabel: 'عدة إشعارات معًا (مجمّعة)',
+      now: 'الآن', t3: 'قبل ساعة',
+      p1: 'تم اعتماد طلبك وإضافة 11 نقطة', p1b: 'اضغط لعرض تفاصيل الطلب.',
+      p6: 'عرض جديد: فلاتر أطلس', p6b: 'افتح العرض لمعرفة التفاصيل.', newBadge: 'جديد', viewOffer: 'عرض العرض', mute: 'إيقاف العروض',
+      p3: 'أصبح بإمكانك سحب مكافأتك', moreFrom: '+2 إشعارات أخرى', groupCount: '3 إشعارات',
+      privacy: 'لا بيانات حساسة في الإشعارات: لا رموز QR ولا بيانات استمارة ولا رقم STC Pay كامل.'
+    };
+    const items = en ? [
+      { title: 'Installation request couldn’t be approved – see the reason', body: '', time: '5m ago', href: 'RequestDetailsRejected.dc.html' },
+      { title: 'You can now withdraw your reward', body: 'Your balance reached SAR 61.', time: '20m ago', href: 'Withdraw.dc.html' },
+      { title: 'SAR 50 was transferred to your wallet', body: 'STC Pay 05•••••789', time: '9:30 AM', href: 'WithdrawReqDone.dc.html' },
+      { title: 'Congratulations! You’ve been upgraded to Silver', body: '+20% on every product’s points.', time: 'Yesterday', href: 'TierUpgrade.dc.html' },
+      { title: 'Scheduled maintenance tonight 2–4 AM', body: 'The app may be unavailable during this time.', time: 'Yesterday', href: 'NotifAnnouncement.dc.html' }
+    ] : [
+      { title: 'تعذّر اعتماد طلب التركيب – اطّلع على السبب', body: '', time: 'قبل 5 د', href: 'RequestDetailsRejected.dc.html' },
+      { title: 'أصبح بإمكانك سحب مكافأتك', body: 'رصيدك وصل إلى 61 ر.س.', time: 'قبل 20 د', href: 'Withdraw.dc.html' },
+      { title: 'تم تحويل 50 ر.س إلى محفظتك', body: 'STC Pay 05•••••789', time: '9:30 ص', href: 'WithdrawReqDone.dc.html' },
+      { title: 'مبروك! تمت ترقيتك إلى فضي', body: '+20% على نقاط كل منتج.', time: 'أمس', href: 'TierUpgrade.dc.html' },
+      { title: 'صيانة مجدولة الليلة 2–4 ص', body: 'قد يتوقف التطبيق خلال هذه الفترة.', time: 'أمس', href: 'NotifAnnouncement.dc.html' }
+    ];
+    const grouped = en ? [{ title: 'You can now withdraw your reward', time: 'now' }, { title: '11 points added', time: '2m' }, { title: 'Installation request approved', time: '2m' }]
+      : [{ title: 'أصبح بإمكانك سحب مكافأتك', time: 'الآن' }, { title: 'تمت إضافة 11 نقطة', time: '2 د' }, { title: 'تم اعتماد طلب التركيب', time: '2 د' }];
+    return {
+      t, lang, appName: en ? 'TAB PAY' : 'تاب باي', dir: en ? 'ltr' : 'rtl', isIos: ios, isAndroid: !ios, platformLabel: ios ? 'iOS' : 'Android',
+      wall: ios ? 'linear-gradient(170deg, #002b5a 0%, #003a78 40%, #1e293b 100%)' : 'linear-gradient(170deg, #1e293b 0%, #0f172a 100%)',
+      cardBg: ios ? 'rgba(255,255,255,0.9)' : '#ffffff', radius: ios ? '18px' : '24px', iconSize: ios ? '20px' : '18px', iconRadius: ios ? '5px' : '9999px', iconRadiusLg: ios ? '9px' : '9999px',
+      items: items.map((x) => ({ ...x, hasBody: !!x.body })), grouped
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#f8fafc}
+a{color:#004c9d;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 1560px; box-sizing: border-box; padding: 36px 20px 28px; background: #f8fafc; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 0;">
+  <h1 style="margin: 0 0 4px; font-size: 22px; line-height: 32px; font-weight: 700;">{{t.title}}</h1>
+  <p style="margin: 0 0 18px; font-size: 13px; line-height: 20px; color: #475569;">{{t.sub}}</p>
+
+  <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+    <div style="display: flex; gap: 12px;">
+      <div aria-hidden="true" style="width: 32px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+        <span style="width: 32px; height: 32px; border-radius: 9999px; background: #004c9d; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0;">{{s.n}}</span>
+        <sc-if value="{{s.line}}" hint-placeholder-val="{{ true }}"><span style="flex-grow: 1; width: 0; border-inline-start: 2px solid #cfe0f5; min-height: 16px;"></span></sc-if>
+      </div>
+      <div style="flex-grow: 1; padding-bottom: 18px; display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 16px; line-height: 32px; font-weight: 700;">{{s.title}}</span>
+        <sc-for list="{{s.out}}" as="o" hint-placeholder-count="2">
+          <div style="display: flex; flex-direction: column; gap: 4px; background: #ffffff; border: 1px solid #e2e8f0; border-inline-start: 4px solid {{o.c}}; border-radius: 12px; padding: 10px 12px;">
+            <span style="font-size: 13px; line-height: 20px; color: #475569;">{{o.when}}</span>
+            <a href="{{o.href}}" style="display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 700;">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform: {{flip}};"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              <span>{{o.to}}</span>
+            </a>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+
+  <div style="margin-top: 4px; display: flex; flex-direction: column; gap: 8px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px; padding: 12px 14px;">
+    <span style="font-size: 14px; line-height: 20px; font-weight: 700; color: #78350f;">{{t.anyTitle}}</span>
+    <sc-for list="{{any}}" as="o" hint-placeholder-count="2">
+      <span style="font-size: 13px; line-height: 20px; color: #78350f;">{{o.when}} ← <a href="{{o.href}}" style="font-weight: 700;">{{o.to}}</a></span>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const en = this.props.lang === 'en';
+    const red = '#b91c1c', amber = '#d97706', blue = '#004c9d', green = '#15803d', grey = '#64748b';
+    const o = (when, to, href, c) => ({ when, to, href, c });
+    const t = en ? { title: 'Launch routing', sub: 'Each check runs in order; the first match decides the destination. Tap a destination to open its board.', anyTitle: 'At any step' }
+                 : { title: 'مسار التوجيه عند الإقلاع', sub: 'تُنفَّذ الفحوص بالترتيب، وأول حالة مطابقة تحدد الوجهة. اضغط على الوجهة لفتح لوحتها.', anyTitle: 'في أي خطوة' };
+    const steps = en ? [
+      { n: 1, title: 'Launch', out: [o('Native splash → Flutter splash (under 1 s)', 'Splash motion', 'SplashMotion.dc.html', blue)] },
+      { n: 2, title: 'Version check', out: [o('Version no longer supported (blocking)', 'Mandatory update', 'LaunchUpdate.dc.html', red), o('Newer optional version (once per version, after Home opens)', 'Home + update sheet', 'MainUpdateSheet.dc.html', grey)] },
+      { n: 3, title: 'Maintenance check', out: [o('Service under maintenance', 'Maintenance', 'LaunchMaintenance.dc.html', amber), o('Backend sent a return time', 'Maintenance + expected time', 'LaunchMaintenanceEta.dc.html', amber)] },
+      { n: 4, title: 'Session check', out: [o('No session', 'Login', 'Login.dc.html', blue), o('Expired or invalid session', 'Login + session banner', 'LoginSessionExpired.dc.html', blue), o('No internet + valid session (does not block)', 'Home with cached data + offline banner', 'MainOffline.dc.html', grey)] },
+      { n: 5, title: 'Account status → destination', out: [o('Active account', 'Home', 'Main.dc.html', green), o('Opened from a push notification', 'The notification’s screen (e.g. request details), Home underneath so Back returns to Home', 'RequestDetailsApproved.dc.html', green), o('Profile not completed', 'Complete technician profile', 'CompleteProfile.dc.html', blue), o('Suspended account', 'Account suspended', 'AccountSuspended.dc.html', red)] }
+    ] : [
+      { n: 1, title: 'الإقلاع', out: [o('شاشة النظام ← شاشة Flutter (أقل من ثانية)', 'حركة الإقلاع', 'SplashMotion.dc.html', blue)] },
+      { n: 2, title: 'فحص الإصدار', out: [o('الإصدار لم يعد مدعومًا (يمنع المتابعة)', 'تحديث إجباري', 'LaunchUpdate.dc.html', red), o('يتوفر إصدار أحدث اختياري (مرة لكل إصدار، بعد فتح الرئيسية)', 'الرئيسية + نافذة التحديث', 'MainUpdateSheet.dc.html', grey)] },
+      { n: 3, title: 'فحص الصيانة', out: [o('الخدمة تحت الصيانة', 'صيانة', 'LaunchMaintenance.dc.html', amber), o('أرسل النظام وقت العودة', 'صيانة + وقت العودة المتوقع', 'LaunchMaintenanceEta.dc.html', amber)] },
+      { n: 4, title: 'فحص الجلسة', out: [o('لا توجد جلسة', 'تسجيل الدخول', 'Login.dc.html', blue), o('الجلسة منتهية أو غير صالحة', 'الدخول + تنبيه انتهاء الجلسة', 'LoginSessionExpired.dc.html', blue), o('لا يوجد إنترنت + جلسة صالحة (لا يمنع)', 'الرئيسية ببيانات محفوظة + شريط عدم الاتصال', 'MainOffline.dc.html', grey)] },
+      { n: 5, title: 'حالة الحساب ← الوجهة', out: [o('حساب نشط', 'الرئيسية', 'Main.dc.html', green), o('فُتح من إشعار', 'شاشة الإشعار نفسها (مثل تفاصيل الطلب)، والرئيسية تحتها فيعود زر الرجوع إليها', 'RequestDetailsApproved.dc.html', green), o('الملف غير مكتمل', 'إكمال ملف الفني', 'CompleteProfile.dc.html', blue), o('حساب موقوف', 'الحساب موقوف', 'AccountSuspended.dc.html', red)] }
+    ];
+    const any = en ? [o('No internet and no session', 'No internet', 'LaunchOffline.dc.html'), o('No answer within ~10 s or configuration failed', 'The app can’t start', 'LaunchFail.dc.html'), o('Retry tapped', 'Retrying', 'LaunchRetrying.dc.html')]
+                   : [o('لا يوجد إنترنت ولا جلسة', 'لا يوجد اتصال', 'LaunchOffline.dc.html'), o('لا رد خلال ~10 ثوانٍ أو فشل الإعدادات', 'تعذر تشغيل التطبيق', 'LaunchFail.dc.html'), o('الضغط على إعادة المحاولة', 'جارٍ المحاولة', 'LaunchRetrying.dc.html')];
+    return { t, lang: en ? 'en' : 'ar', dir: en ? 'ltr' : 'rtl', flip: en ? 'none' : 'scaleX(-1)', steps: steps.map((s, i) => ({ ...s, line: i < steps.length - 1 })), any };
+  }
+}
+</script>
+</body>
+</html>

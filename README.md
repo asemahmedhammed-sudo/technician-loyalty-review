@@ -36,7 +36,9 @@ ui-ux/                      Stage 2
 mobile-app/
   index.html                Stage 3 showcase (phone frame + side panel)
   prototype/
-    index.html              Standalone app prototype
+    index.html              App entry (opens the splash, then sign-in)
+    *.dc.html               App screens (258), linked to each other
+    support.js              Screen runtime (keep next to the screens)
     manifest.webmanifest    Home-screen install (name, icons, colours)
   assets/
     tabpay-*.svg            Logo, symbol and app icon

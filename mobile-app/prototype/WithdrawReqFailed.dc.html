@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#f8fafc}
+a{color:#004c9d}a:hover{color:#003a78}
+button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:active,a:active{transform:scale(0.98)}
+button:focus-visible,a:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}
+.mk-scroll::-webkit-scrollbar,.mk-chips::-webkit-scrollbar{display:none}
+@keyframes mkShimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@keyframes mkFade{0%{opacity:0}100%{opacity:1}}
+@keyframes mkPulse{0%{box-shadow:0 0 0 0 rgba(180,83,9,0.45)}70%{box-shadow:0 0 0 9px rgba(180,83,9,0)}100%{box-shadow:0 0 0 0 rgba(180,83,9,0)}}
+@keyframes mkSpin{to{transform:rotate(360deg)}}
+.mk-sk{background:linear-gradient(90deg,#eef2f6 0%,#e2e8f0 50%,#eef2f6 100%);background-size:200% 100%;animation:mkShimmer 1.3s linear infinite}
+.mk-fade{animation:mkFade 180ms ease-out both}
+.mk-pulse{animation:mkPulse 1.6s ease-out infinite}
+.mk-spin{animation:mkSpin 1.4s linear infinite}
+@media (prefers-reduced-motion: reduce){.mk-sk,.mk-fade,.mk-pulse,.mk-spin{animation:none !important}}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f8fafc; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column;">
+
+  <header style="flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 52px 12px 12px; display: flex; flex-direction: column; gap: 12px; z-index: 2;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
+        <a href="WalletHub.dc.html" aria-label="{{t.backWallet}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 9999px; border: 1px solid #e2e8f0; background: #ffffff; color: #0f172a; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chevBack}};"><path d="M9 6l6 6-6 6"></path></svg>
+        </a>
+      </sc-if>
+      <sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{backToList}}" aria-label="{{t.backList}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 9999px; border: 1px solid #e2e8f0; background: #ffffff; color: #0f172a; display: flex; align-items: center; justify-content: center; padding: 0;">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chevBack}};"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+      </sc-if>
+      <h1 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700; flex-grow: 1;">{{title}}</h1>
+      <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 600; color: #475569; background: #f1f5f9; border-radius: 6px; padding: 2px 6px;">{{t.demo}}</span>
+    </div>
+    <sc-if value="{{showChips}}" hint-placeholder-val="{{ true }}">
+      <div role="tablist" aria-label="{{t.filterAria}}" class="mk-chips" style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px;">
+        <sc-for list="{{chips}}" as="ch" hint-placeholder-count="4">
+          <button role="tab" aria-selected="{{ch.selected}}" onClick="{{ch.pick}}" style="flex-shrink: 0; min-height: 40px; border-radius: 9999px; border: 1px solid {{ch.border}}; background: {{ch.bg}}; color: {{ch.ink}}; padding: 0 14px; font-size: 13px; line-height: 20px; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 6px;">
+            <span>{{ch.label}}</span>
+            <span style="min-width: 20px; height: 20px; border-radius: 9999px; background: {{ch.countBg}}; color: #0f172a; font-size: 12px; line-height: 20px; font-weight: 700; text-align: center; padding: 0 5px; box-sizing: border-box;">{{ch.count}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </header>
+
+  <main class="mk-scroll" aria-busy="{{busyAria}}" style="flex-grow: 1; overflow-y: auto; scrollbar-width: none; padding: 14px 16px {{padBottom}}; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box;">
+
+    <sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+      <div role="status" aria-label="{{t.loadingAria}}" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 10px;">
+        <span aria-hidden="true" class="mk-sk" style="width: 90px; height: 14px; border-radius: 4px;"></span>
+        <sc-for list="{{skRows}}" as="r" hint-placeholder-count="4">
+          <div aria-hidden="true" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between;"><span class="mk-sk" style="width: 90px; height: 26px; border-radius: 6px;"></span><span class="mk-sk" style="width: 90px; height: 22px; border-radius: 9999px;"></span></div>
+            <span class="mk-sk" style="width: 70%; height: 12px; border-radius: 4px;"></span>
+            <span class="mk-sk" style="width: 45%; height: 12px; border-radius: 4px;"></span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="flex-shrink: 0; margin-top: 72px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 12px;">
+        <span aria-hidden="true" style="width: 96px; height: 96px; border-radius: 9999px; background: #fef2f2; border: 1px solid #fedede; display: flex; align-items: center; justify-content: center;">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"></path><path d="M5.8 8.5A6 6 0 0 0 6.5 20H17c.6 0 1.2-.1 1.7-.3M21.5 16.5A4.5 4.5 0 0 0 17.5 10a6 6 0 0 0-8.3-4.7"></path></svg>
+        </span>
+        <h2 style="margin: 8px 0 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.errTitle}}</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; color: #475569;">{{t.errBody}}</p>
+        <button onClick="{{retry}}" style="margin-top: 8px; min-width: 200px; height: 52px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 15px; line-height: 22px; font-weight: 700; padding: 0 20px;">{{t.retry}}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="flex-shrink: 0; margin-top: 64px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 16px;">
+        <span aria-hidden="true" style="width: 96px; height: 96px; border-radius: 9999px; background: #eef5ff; display: flex; align-items: center; justify-content: center;">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#004c9d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"></rect><circle cx="12" cy="12.5" r="2.5"></circle><path d="M6 9.5v.01M18 15.5v.01"></path></svg>
+        </span>
+        <h2 style="margin: 6px 0 0; font-size: 17px; line-height: 26px; font-weight: 700;">{{t.emptyTitle}}</h2>
+        <sc-if value="{{eligible}}" hint-placeholder-val="{{ true }}">
+          <a href="Withdraw.dc.html" style="margin-top: 6px; min-width: 200px; height: 52px; border-radius: 12px; background: #ffde00; color: #0f172a; font-size: 15px; line-height: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 20px; text-decoration: none;">{{t.withdraw}}</a>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{filterEmpty}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;">
+        <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 9999px; background: #f1f5f9; display: flex; align-items: center; justify-content: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg></span>
+        <span style="font-size: 15px; line-height: 22px; font-weight: 700;">{{t.noFilter}}</span>
+        <button onClick="{{showAll}}" style="margin-top: 6px; min-height: 44px; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff; color: #004c9d; font-size: 14px; line-height: 20px; font-weight: 600; padding: 0 16px;">{{t.showAll}}</button>
+      </div>
+    </sc-if>
+
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <section style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px;">
+        <h2 style="margin: 2px 0 0; font-size: 12px; line-height: 16px; font-weight: 700; color: #475569;">{{g.month}}</h2>
+        <sc-for list="{{g.items}}" as="r" hint-placeholder-count="2">
+          <button onClick="{{r.open}}" aria-label="{{r.aria}}" style="width: 100%; border: 1px solid #e2e8f0; border-radius: 14px; background: #ffffff; color: #0f172a; display: flex; flex-direction: column; gap: 8px; padding: 14px; text-align: start; box-shadow: 0 1px 2px rgba(15,23,42,0.05);">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;">
+              <span style="font-size: 24px; line-height: 32px; font-weight: 700;">{{r.sarLabel}}</span>
+              <span style="display: flex; align-items: center; gap: 4px; background: {{r.bg}}; color: {{r.ink}}; border: 1px solid {{r.border}}; border-radius: 9999px; padding: 2px 10px; font-size: 12px; line-height: 16px; font-weight: 700;">
+                <span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 9999px; background: {{r.dot}};"></span>
+                <span>{{r.statusLabel}}</span>
+              </span>
+            </span>
+            <span style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; line-height: 20px; color: #334155;">
+              <span>{{r.ptsLabel}}</span>
+              <span aria-hidden="true">·</span>
+              <span>STC Pay <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-weight: 600;">{{masked}}</span></span>
+            </span>
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;">
+              <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: #475569;">
+                <span>{{r.date}}</span>
+                <span aria-hidden="true">·</span>
+                <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-weight: 600;">{{r.id}}</span>
+              </span>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chev}};"><path d="M15 6l-6 6 6 6"></path></svg>
+            </span>
+          </button>
+        </sc-for>
+      </section>
+    </sc-for>
+
+    <sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+      <section style="flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
+        <span aria-hidden="true" style="width: 60px; height: 60px; border-radius: 16px; background: {{d.bg}}; border: 1px solid {{d.border}}; color: {{d.ink}}; display: flex; align-items: center; justify-content: center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+        </span>
+        <span style="font-size: 36px; line-height: 44px; font-weight: 700;">{{d.sarLabel}}</span>
+        <span style="display: flex; align-items: center; gap: 4px; background: {{d.bg}}; color: {{d.ink}}; border: 1px solid {{d.border}}; border-radius: 9999px; padding: 3px 12px; font-size: 13px; line-height: 18px; font-weight: 700;">
+          <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 9999px; background: {{d.dot}};"></span>
+          <span>{{d.statusLabel}}</span>
+        </span>
+        <span style="font-size: 14px; line-height: 20px; color: #475569;">{{t.toStc}} <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #0f172a;">{{masked}}</span></span>
+      </section>
+
+      <sc-if value="{{d.isDone}}" hint-placeholder-val="{{ false }}">
+        <section style="flex-shrink: 0; background: #ecfdf5; border: 1.5px solid #15803d; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 22px; font-weight: 700; color: #065f46;">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            <span>{{d.doneLine}}</span>
+          </span>
+          <dl style="margin: 0; background: #ffffff; border-radius: 12px; padding: 2px 12px; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f1f5f9;">
+              <dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.transferRef}}</dt>
+              <dd style="margin: 0; display: flex; align-items: center; gap: 2px;">
+                <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 20px; font-weight: 600;">{{d.transferRef}}</span>
+                <button onClick="{{copyRef}}" aria-label="{{t.copyRef}}" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: #004c9d; display: flex; align-items: center; justify-content: center; padding: 0;">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>
+                </button>
+              </dd>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.transferDate}}</dt><dd style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600;">{{d.transferDate}}</dd></div>
+          </dl>
+          <sc-if value="{{d.hasProof}}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{openProof}}" aria-label="{{t.proofAria}}" style="display: flex; align-items: center; gap: 12px; border: 1px solid #bbf7d0; border-radius: 12px; background: #ffffff; padding: 8px 12px 8px 8px; color: #0f172a; text-align: start;">
+              <span aria-hidden="true" style="flex-shrink: 0; position: relative; width: 52px; height: 64px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; overflow: hidden;">
+                <span style="position: absolute; top: 0; left: 0; right: 0; height: 12px; background: #4f1d8c;"></span>
+                <span style="position: absolute; top: 20px; left: 8px; right: 8px; height: 5px; border-radius: 3px; background: #cbd5e1;"></span>
+                <span style="position: absolute; top: 30px; left: 8px; width: 24px; height: 5px; border-radius: 3px; background: #cbd5e1;"></span>
+                <span style="position: absolute; top: 44px; left: 8px; right: 14px; height: 7px; border-radius: 3px; background: #15803d; opacity: 0.6;"></span>
+              </span>
+              <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;">
+                <span style="font-size: 14px; line-height: 20px; font-weight: 600;">{{t.proof}}</span>
+                <span style="font-size: 12px; line-height: 16px; color: #475569;">{{t.proofSub}}</span>
+              </span>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chev}};"><path d="M15 6l-6 6 6 6"></path></svg>
+            </button>
+          </sc-if>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{d.hasReason}}" hint-placeholder-val="{{ false }}">
+        <section style="flex-shrink: 0; background: #fef2f2; border: 1.5px solid #b91c1c; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 22px; font-weight: 700; color: #b91c1c;">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+            <span>{{d.reasonTitle}}</span>
+          </span>
+          <p style="margin: 0; font-size: 15px; line-height: 24px; font-weight: 600; color: #0f172a;">{{d.reason}}</p>
+        </section>
+      </sc-if>
+
+      <section aria-labelledby="mk-tl" style="flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px;">
+        <h2 id="mk-tl" style="margin: 0 0 10px; font-size: 15px; line-height: 24px; font-weight: 700;">{{t.steps}}</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+          <sc-for list="{{d.steps}}" as="s" hint-placeholder-count="4">
+            <li aria-current="{{s.current}}" style="display: flex; gap: 12px; min-height: 44px;">
+              <div aria-hidden="true" style="width: 22px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+                <sc-if value="{{s.done}}" hint-placeholder-val="{{ true }}"><span style="width: 22px; height: 22px; border-radius: 9999px; background: #15803d; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if>
+                <sc-if value="{{s.now}}" hint-placeholder-val="{{ false }}"><span class="mk-pulse" style="width: 22px; height: 22px; border-radius: 9999px; background: #fffbeb; border: 2.5px solid #b45309; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: center;"><span style="width: 7px; height: 7px; border-radius: 9999px; background: #b45309;"></span></span></sc-if>
+                <sc-if value="{{s.wait}}" hint-placeholder-val="{{ false }}"><span style="width: 22px; height: 22px; border-radius: 9999px; background: #ffffff; border: 2px solid #cbd5e1; box-sizing: border-box; flex-shrink: 0;"></span></sc-if>
+                <sc-if value="{{s.fail}}" hint-placeholder-val="{{ false }}"><span style="width: 22px; height: 22px; border-radius: 9999px; background: #b91c1c; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"></path></svg></span></sc-if>
+                <sc-if value="{{s.hasLine}}" hint-placeholder-val="{{ true }}"><span style="flex-grow: 1; width: 0; border-inline-start: 2px {{s.lineStyle}} {{s.lineColor}}; margin: 3px 0;"></span></sc-if>
+              </div>
+              <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px; padding-bottom: 10px;">
+                <span style="font-size: 14px; line-height: 22px; font-weight: {{s.weight}}; color: {{s.ink}};">{{s.label}}</span>
+                <span style="font-size: 12px; line-height: 16px; color: {{s.subInk}};">{{s.sub}}</span>
+              </div>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+
+      <section style="flex-shrink: 0; background: {{d.ptBg}}; border: 1px solid {{d.ptBorder}}; border-radius: 14px; padding: 12px 14px; display: flex; align-items: flex-start; gap: 12px;">
+        <span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; background: #ffffff; border: 1px solid {{d.ptBorder}}; color: {{d.ptInk}}; display: flex; align-items: center; justify-content: center;">
+          <sc-if value="{{d.ptLock}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
+          <sc-if value="{{d.ptMinus}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></sc-if>
+          <sc-if value="{{d.ptBack}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg></sc-if>
+          <sc-if value="{{d.ptWait}}" hint-placeholder-val="{{ false }}"><span class="mk-spin" style="width: 18px; height: 18px; border-radius: 9999px; border: 2.5px solid #e2e8f0; border-top-color: #64748b; box-sizing: border-box;"></span></sc-if>
+        </span>
+        <span style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #475569;">{{t.pointsCard}}</span>
+          <span style="font-size: 15px; line-height: 22px; font-weight: 700; color: {{d.ptTitleInk}};">{{d.ptTitle}}</span>
+          <sc-if value="{{d.hasPtNote}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 18px; color: #475569;">{{d.ptNote}}</span></sc-if>
+        </span>
+      </section>
+
+      <dl style="flex-shrink: 0; margin: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 2px 14px; display: flex; flex-direction: column;">
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.requestId}}</dt><dd dir="ltr" style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 20px; font-weight: 600;">{{d.id}}</dd></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.date}}</dt><dd style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600;">{{d.when}}</dd></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.points}}</dt><dd style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600;">{{d.ptsLabel}}</dd></div>
+      </dl>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{showActions}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; bottom: 0; inset-inline: 0; background: #ffffff; border-top: 1px solid #e2e8f0; padding: 10px 16px 30px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 -8px 24px rgba(15,23,42,0.06); z-index: 3;">
+      <a href="WithdrawNoNumber.dc.html" style="height: 52px; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">{{t.updateNumber}}</a>
+      <button onClick="{{support}}" style="height: 48px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; color: #004c9d; font-size: 15px; line-height: 22px; font-weight: 600;">{{t.support}}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showProof}}" hint-placeholder-val="{{ false }}">
+    <div class="mk-fade" role="dialog" aria-modal="true" aria-labelledby="mk-proof" style="position: absolute; inset: 0; z-index: 10; background: #000000; color: #ffffff;">
+      <div style="position: absolute; top: 0; inset-inline: 0; padding: 52px 12px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+        <button onClick="{{closeProof}}" aria-label="{{t.close}}" style="width: 44px; height: 44px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0;">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+        <h2 id="mk-proof" style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; flex-grow: 1; text-align: center;">{{t.proof}}</h2>
+        <span aria-hidden="true" style="width: 44px;"></span>
+      </div>
+      <div role="img" aria-label="{{t.proofAria}}" style="position: absolute; top: 140px; left: 50%; width: 260px; height: 460px; margin-left: -130px; border-radius: 16px; background: #ffffff; overflow: hidden;">
+        <div style="height: 64px; background: #4f1d8c;"></div>
+        <div style="padding: 24px 20px; display: flex; flex-direction: column; gap: 14px; align-items: center;">
+          <span style="width: 56px; height: 56px; border-radius: 9999px; background: #ecfdf5; display: flex; align-items: center; justify-content: center;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <span style="width: 120px; height: 14px; border-radius: 4px; background: #cbd5e1;"></span>
+          <span style="width: 160px; height: 28px; border-radius: 6px; background: #e2e8f0;"></span>
+          <span style="width: 200px; height: 10px; border-radius: 4px; background: #e2e8f0;"></span>
+          <span style="width: 180px; height: 10px; border-radius: 4px; background: #e2e8f0;"></span>
+          <span style="width: 200px; height: 10px; border-radius: 4px; background: #e2e8f0;"></span>
+        </div>
+      </div>
+      <span style="position: absolute; bottom: 48px; inset-inline: 0; text-align: center; font-size: 13px; line-height: 20px; color: #dcebff;">{{t.proofNote}}</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; inset-inline: 16px; bottom: 136px; background: #0f172a; color: #ffffff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; z-index: 12;">
+      <span style="font-size: 13px; line-height: 20px;">{{toast}}</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["list","pending","done","rejected","failed","returnPending","loading","empty","emptyFilter","error"],"default":"failed","section":"Prototype state"},"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    const p = this.props || args[0] || {};
+    this.state = this.initial(p.stage ?? 'failed');
+  }
+  initial(stage) {
+    const s = { screen: 'list', view: 'ready', dataset: 'full', filter: 'all', open: null, returnPending: false, proof: false, toast: null };
+    const m = {
+      pending: { screen: 'detail', open: 'WD-2041' }, done: { screen: 'detail', open: 'WD-2033' },
+      rejected: { screen: 'detail', open: 'WD-2019' }, failed: { screen: 'detail', open: 'WD-2027' },
+      returnPending: { screen: 'detail', open: 'WD-2019', returnPending: true },
+      loading: { view: 'loading' }, error: { view: 'error' }, empty: { dataset: 'none' },
+      emptyFilter: { dataset: 'noRejected', filter: 'rejected' }
+    };
+    return { ...s, ...(m[stage] || {}) };
+  }
+  componentDidUpdate(prev) { if (prev.stage !== this.props.stage) this.setState(this.initial(this.props.stage ?? 'failed')); }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._r); }
+  show(m) { clearTimeout(this._t); this.setState({ toast: m }); this._t = setTimeout(() => this.setState({ toast: null }), 2400); }
+
+  requests(dataset, en) {
+    if (dataset === 'none') return [];
+    const all = [
+      { id: 'WD-2041', sar: 50, pts: 183, status: 'pending', at: [2026, 10, 27, 10, 15] },
+      { id: 'WD-2033', sar: 50, pts: 183, status: 'done', at: [2026, 9, 26, 18, 2], transferRef: 'STC-88412907', transferAt: [2026, 9, 29, 12, 40], proof: true },
+      { id: 'WD-2027', sar: 50, pts: 183, status: 'failed', at: [2026, 9, 12, 14, 30], returnedAt: [2026, 9, 15, 10, 40], returned: true,
+        reason: en ? 'The wallet isn’t enabled to receive transfers.' : 'المحفظة غير مفعّلة لاستقبال التحويلات.' },
+      { id: 'WD-2019', sar: 60, pts: 220, status: 'rejected', at: [2026, 8, 20, 11, 5], returnedAt: [2026, 8, 21, 9, 30], returned: true,
+        reason: en ? 'The STC Pay number doesn’t match the technician’s name.' : 'رقم STC Pay غير مطابق لاسم الفني.' },
+      { id: 'WD-2011', sar: 55, pts: 202, status: 'done', at: [2026, 8, 2, 16, 45], transferRef: 'STC-88305512', transferAt: [2026, 8, 4, 13, 10], proof: false }
+    ];
+    return dataset === 'noRejected' ? all.filter((r) => r.status !== 'rejected' && r.status !== 'failed') : all;
+  }
+
+  strings(lang) {
+    const arM = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const enM = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const fmt = (d, time) => {
+      const h12 = ((d[3] + 11) % 12) + 1, mm = String(d[4]).padStart(2, '0');
+      return lang === 'en' ? d[2] + ' ' + enM[d[1]].slice(0, 3) + ' ' + d[0] + (time ? ' · ' + h12 + ':' + mm + (d[3] < 12 ? ' AM' : ' PM') : '')
+        : d[2] + ' ' + arM[d[1]] + ' ' + d[0] + (time ? ' · ' + h12 + ':' + mm + (d[3] < 12 ? ' ص' : ' م') : '');
+    };
+    const month = (y, m) => (lang === 'en' ? enM[m] : arM[m]) + ' ' + y;
+    if (lang === 'en') return { fmt, month,
+      listTitle: 'Withdrawal requests', detailTitle: 'Withdrawal request', backWallet: 'Back to wallet', backList: 'Back to requests', demo: 'Demo data', close: 'Close',
+      filterAria: 'Filter by status', f: { all: 'All', pending: 'Awaiting transfer', done: 'Completed', rejected: 'Rejected' },
+      st: { pending: 'Awaiting transfer', done: 'Completed', rejected: 'Rejected', failed: 'Transfer failed' },
+      sar: (s) => 'SAR ' + s, pts: (p) => p + ' points', toStc: 'To STC Pay',
+      doneLine: (s) => 'SAR ' + s + ' was transferred to your wallet', transferRef: 'Transfer reference', copyRef: 'Copy transfer reference', copied: 'Reference copied', transferDate: 'Transfer date',
+      proof: 'Proof of transfer', proofSub: 'Attached by the admin team', proofAria: 'View proof of transfer', proofNote: 'Transfer receipt attached by the admin team',
+      reasonRejected: 'Rejection reason', reasonFailed: 'Couldn’t complete the transfer to your wallet',
+      steps: 'Request progress', s: { sent: 'Request sent', reserve: (p) => p + ' points reserved', exec: 'Transfer in progress', confirm: 'Transfer confirmed', rejected: 'Request rejected', failed: 'Transfer failed' },
+      now: 'In progress', waiting: 'Waiting',
+      pointsCard: 'Points status', ptReserved: (p) => p + ' points reserved for this request', ptDeducted: (p) => p + ' points deducted',
+      ptReturned: (p) => p + ' points returned to your balance', ptReturnPending: 'Returning the points to your balance',
+      ptReturnPendingNote: 'Your balance updates once the system confirms the return.', ptReservedNote: 'They’re deducted only after the transfer is confirmed.',
+      requestId: 'Request ID', date: 'Date', points: 'Points',
+      updateNumber: 'Update STC Pay number', support: 'Contact support', supportToast: 'Simulated: support contact options would open.',
+      emptyTitle: 'No withdrawal requests yet', withdraw: 'Withdraw reward', noFilter: 'No requests with this status', showAll: 'Show all',
+      errTitle: 'Couldn’t load withdrawal requests', errBody: 'Something went wrong. Please try again.', retry: 'Retry', loadingAria: 'Loading withdrawal requests',
+      open: (s, st) => s + ', ' + st + '. Open details'
+    };
+    return { fmt, month,
+      listTitle: 'طلبات السحب', detailTitle: 'تفاصيل طلب السحب', backWallet: 'العودة إلى المحفظة', backList: 'العودة إلى الطلبات', demo: 'بيانات تجريبية', close: 'إغلاق',
+      filterAria: 'تصفية حسب الحالة', f: { all: 'الكل', pending: 'بانتظار التحويل', done: 'مكتمل', rejected: 'مرفوض' },
+      st: { pending: 'بانتظار التحويل', done: 'مكتمل', rejected: 'مرفوض', failed: 'تعذّر التحويل' },
+      sar: (s) => s + ' ر.س', pts: (p) => p + ' نقطة', toStc: 'إلى STC Pay',
+      doneLine: (s) => 'تم تحويل ' + s + ' ر.س إلى محفظتك', transferRef: 'رقم مرجع التحويل', copyRef: 'نسخ رقم مرجع التحويل', copied: 'تم نسخ رقم المرجع', transferDate: 'تاريخ التحويل',
+      proof: 'إثبات التحويل', proofSub: 'أرفقته الإدارة', proofAria: 'عرض إثبات التحويل', proofNote: 'إيصال التحويل المرفق من الإدارة',
+      reasonRejected: 'سبب الرفض', reasonFailed: 'تعذّر تنفيذ التحويل إلى محفظتك',
+      steps: 'مراحل الطلب', s: { sent: 'إرسال الطلب', reserve: (p) => 'حجز ' + p + ' نقطة', exec: 'تنفيذ التحويل', confirm: 'تأكيد التحويل', rejected: 'تم رفض الطلب', failed: 'تعذّر تنفيذ التحويل' },
+      now: 'قيد الإجراء', waiting: 'منتظر',
+      pointsCard: 'حالة النقاط', ptReserved: (p) => p + ' نقطة محجوزة لهذا الطلب', ptDeducted: (p) => 'تم خصم ' + p + ' نقطة',
+      ptReturned: (p) => 'تمت إعادة ' + p + ' نقطة إلى رصيدك', ptReturnPending: 'جارٍ إعادة النقاط إلى رصيدك',
+      ptReturnPendingNote: 'سيتم تحديث رصيدك بعد تأكيد النظام لإعادة النقاط.', ptReservedNote: 'لا تُخصم إلا بعد تأكيد التحويل.',
+      requestId: 'رقم الطلب', date: 'التاريخ', points: 'النقاط',
+      updateNumber: 'تحديث رقم STC Pay', support: 'تواصل مع الدعم', supportToast: 'محاكاة: تُفتح وسائل التواصل مع الدعم.',
+      emptyTitle: 'لا توجد طلبات سحب حتى الآن', withdraw: 'سحب المكافأة', noFilter: 'لا توجد طلبات بهذه الحالة', showAll: 'عرض الكل',
+      errTitle: 'تعذر تحميل طلبات السحب', errBody: 'حدثت مشكلة أثناء جلب طلباتك. يرجى المحاولة مرة أخرى.', retry: 'إعادة المحاولة', loadingAria: 'جارٍ تحميل طلبات السحب',
+      open: (s, st) => s + '، ' + st + '. فتح التفاصيل'
+    };
+  }
+
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ar';
+    const rtl = lang === 'ar';
+    const t = this.strings(lang);
+    const st = this.state;
+    const all = this.requests(st.dataset, lang === 'en');
+    const n0 = (n) => Math.round(n).toLocaleString('en-US');
+    const S = {
+      pending: { bg: '#fffbeb', ink: '#78350f', border: '#fde68a', dot: '#b45309' },
+      done: { bg: '#ecfdf5', ink: '#065f46', border: '#bbf7d0', dot: '#15803d' },
+      rejected: { bg: '#fef2f2', ink: '#b91c1c', border: '#fedede', dot: '#b91c1c' },
+      failed: { bg: '#fef2f2', ink: '#b91c1c', border: '#fedede', dot: '#b91c1c' }
+    };
+    const inFilter = (r) => st.filter === 'all' || r.status === st.filter || (st.filter === 'rejected' && r.status === 'failed');
+    const groups = [];
+    all.filter(inFilter).forEach((r) => {
+      const key = r.at[0] + '-' + r.at[1];
+      let g = groups.find((x) => x.key === key);
+      if (!g) { g = { key, month: t.month(r.at[0], r.at[1]), items: [] }; groups.push(g); }
+      g.items.push({ ...r, ...S[r.status], sarLabel: t.sar(n0(r.sar)), ptsLabel: t.pts(n0(r.pts)), statusLabel: t.st[r.status], date: t.fmt(r.at, false),
+        aria: t.open(t.sar(n0(r.sar)), t.st[r.status]), open: () => this.setState({ screen: 'detail', open: r.id }) });
+    });
+    const counts = { all: all.length, pending: all.filter((r) => r.status === 'pending').length, done: all.filter((r) => r.status === 'done').length,
+      rejected: all.filter((r) => r.status === 'rejected' || r.status === 'failed').length };
+    const chips = ['all', 'pending', 'done', 'rejected'].map((k) => ({
+      label: t.f[k], count: counts[k], selected: st.filter === k ? 'true' : 'false',
+      bg: st.filter === k ? '#004c9d' : '#ffffff', ink: st.filter === k ? '#ffffff' : '#0f172a', border: st.filter === k ? '#004c9d' : '#e2e8f0',
+      countBg: st.filter === k ? '#ffde00' : '#f1f5f9', pick: () => this.setState({ filter: k })
+    }));
+
+    const r = all.find((x) => x.id === st.open);
+    let d = {};
+    if (r) {
+      const returned = r.returned && !st.returnPending;
+      const step = (label, kind, sub, last) => ({ label, sub: sub || '', done: kind === 'done', now: kind === 'now', wait: kind === 'wait', fail: kind === 'fail',
+        current: kind === 'now' || kind === 'fail' ? 'step' : 'false', hasLine: !last, lineStyle: kind === 'done' ? 'solid' : 'dashed', lineColor: kind === 'done' ? '#15803d' : '#cbd5e1',
+        weight: kind === 'wait' ? 500 : kind === 'fail' ? 700 : 600, ink: kind === 'wait' ? '#64748b' : kind === 'fail' ? '#b91c1c' : '#0f172a',
+        subInk: kind === 'now' ? '#b45309' : '#64748b' });
+      const base = [step(t.s.sent, 'done', t.fmt(r.at, true)), step(t.s.reserve(n0(r.pts)), 'done', t.fmt(r.at, true))];
+      const steps = r.status === 'pending' ? base.concat([step(t.s.exec, 'now', t.now), step(t.s.confirm, 'wait', t.waiting, true)])
+        : r.status === 'done' ? base.concat([step(t.s.exec, 'done'), step(t.s.confirm, 'done', t.fmt(r.transferAt, true), true)])
+        : base.concat([step(r.status === 'failed' ? t.s.failed : t.s.rejected, 'fail', t.fmt(r.returnedAt || r.at, true), true)]);
+      const pt = r.status === 'pending' ? { ptBg: '#fffbeb', ptBorder: '#fde68a', ptInk: '#b45309', ptTitleInk: '#78350f', ptTitle: t.ptReserved(n0(r.pts)), ptNote: t.ptReservedNote, ptLock: true }
+        : r.status === 'done' ? { ptBg: '#f8fafc', ptBorder: '#e2e8f0', ptInk: '#334155', ptTitleInk: '#0f172a', ptTitle: t.ptDeducted(n0(r.pts)), ptMinus: true }
+        : returned ? { ptBg: '#eef5ff', ptBorder: '#dcebff', ptInk: '#004c9d', ptTitleInk: '#002b5a', ptTitle: t.ptReturned(n0(r.pts)), ptNote: t.fmt(r.returnedAt, true), ptBack: true }
+        : { ptBg: '#f1f5f9', ptBorder: '#e2e8f0', ptInk: '#64748b', ptTitleInk: '#334155', ptTitle: t.ptReturnPending, ptNote: t.ptReturnPendingNote, ptWait: true };
+      d = { ...r, ...S[r.status], sarLabel: t.sar(n0(r.sar)), ptsLabel: t.pts(n0(r.pts)), statusLabel: t.st[r.status], when: t.fmt(r.at, true),
+        isDone: r.status === 'done', hasProof: !!r.proof, doneLine: t.doneLine(n0(r.sar)),
+        transferDate: r.transferAt ? t.fmt(r.transferAt, true) : '',
+        hasReason: r.status === 'rejected' || r.status === 'failed', reasonTitle: r.status === 'failed' ? t.reasonFailed : t.reasonRejected,
+        steps, ptLock: false, ptMinus: false, ptBack: false, ptWait: false, ...pt, hasPtNote: !!pt.ptNote };
+    }
+
+    const ready = st.view === 'ready';
+    const isDetail = ready && st.screen === 'detail' && !!r;
+    const isList = !isDetail;
+    const showActions = isDetail && d.hasReason;
+    return {
+      t, lang, dir: rtl ? 'rtl' : 'ltr', chevBack: rtl ? 'none' : 'scaleX(-1)', chev: rtl ? 'none' : 'scaleX(-1)',
+      title: isDetail ? t.detailTitle : t.listTitle, isList, isDetail,
+      showChips: isList && ready && all.length > 0, chips,
+      groups: isList && ready ? groups : [],
+      isLoading: st.view === 'loading', isError: st.view === 'error', busyAria: st.view === 'loading' ? 'true' : 'false', skRows: [1, 2, 3, 4],
+      isEmpty: isList && ready && all.length === 0, eligible: true,
+      filterEmpty: isList && ready && all.length > 0 && groups.length === 0,
+      masked: '05•••••789', d, showActions, padBottom: showActions ? '150px' : '40px',
+      showProof: st.proof,
+      backToList: () => this.setState({ screen: 'list', open: null }),
+      showAll: () => this.setState({ filter: 'all' }),
+      copyRef: () => { try { navigator.clipboard && navigator.clipboard.writeText(d.transferRef); } catch (e) {} this.show(t.copied); },
+      openProof: () => this.setState({ proof: true }), closeProof: () => this.setState({ proof: false }),
+      support: () => this.show(t.supportToast),
+      retry: () => { this.setState({ view: 'loading' }); clearTimeout(this._r); this._r = setTimeout(() => this.setState({ view: 'ready' }), 1200); },
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

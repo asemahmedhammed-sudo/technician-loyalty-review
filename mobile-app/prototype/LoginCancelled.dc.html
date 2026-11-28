@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Roboto:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#eef5ff}
+a{color:#004c9d}a:hover{color:#003a78}
+button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}
+.g-btn{background:#ffffff;border:1px solid #747775;color:#1f1f1f;font-family:'Roboto','IBM Plex Sans Arabic',sans-serif}
+.g-btn:active:not(:disabled),.g-btn.is-pressed{background:#e8e8e8}
+.g-btn:disabled:not(.is-loading){background:rgba(255,255,255,0.61);border-color:rgba(31,31,31,0.12);color:rgba(31,31,31,0.38)}
+.g-btn:disabled:not(.is-loading) .g-mark{opacity:0.38}
+.a-btn{background:#000000;border:1px solid #000000;color:#ffffff;font-family:-apple-system,'SF Pro Text','IBM Plex Sans Arabic',sans-serif}
+.a-btn:active:not(:disabled),.a-btn.is-pressed{background:#333333;border-color:#333333}
+.a-btn:disabled:not(.is-loading){opacity:0.38}
+@keyframes mkSpin{to{transform:rotate(360deg)}}
+@keyframes mkUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.mk-spin{animation:mkSpin 800ms linear infinite}
+.mk-up{animation:mkUp 220ms ease-out both}
+@media (prefers-reduced-motion: reduce){.mk-spin,.mk-up{animation:none !important}}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: linear-gradient(180deg, #e3eefc 0%, #f3f8ff 45%, #ffffff 100%); color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; box-sizing: border-box; padding: 54px 20px 28px;">
+
+  <div style="display: flex; justify-content: flex-end;">
+    <button onClick="{{switchLang}}" disabled="{{locked}}" lang="{{otherLang}}" aria-label="{{t.langAria}}" style="min-height: 44px; display: flex; align-items: center; gap: 6px; border: 1px solid #cfe0f5; border-radius: 9999px; background: rgba(255,255,255,0.8); color: #004c9d; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; padding: 0 14px;">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+      <span>{{t.otherLangLabel}}</span>
+    </button>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; text-align: center; padding-bottom: 12px;">
+    <sc-if value="{{logoIsAr}}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{t.appName}}" viewBox="0 -10 2073 625" style="display: block; height: 64px; width: 212.3px; margin-bottom: 40px; flex-shrink: 0;"><g transform="translate(1561.6000000000001,0)"><rect width="512" height="512" rx="112" fill="#004C9D"/><path d="M148,396 L256,192 L364,396" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="106" r="40" fill="#FFDE00"/></g><g transform="translate(-568.32,90) scale(2.56)"><path d="M760,62 V100 H690" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="748" cy="34" r="10" fill="#004C9D"/><circle cx="772" cy="34" r="10" fill="#004C9D"/><path d="M690,100 V0" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M646,70 V88 Q646,100 634,100 H540 Q528,100 528,88 V78" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="587.0" cy="134" r="10" fill="#004C9D"/><path d="M432,62 V100 H362" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="432" cy="134" r="12" fill="#FFDE00"/><path d="M362,100 V0" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M318,64 V86 Q318,100 304,100 H264 Q244,100 244,120 Q244,140 264,140 H322" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="274" cy="176" r="10" fill="#004C9D"/><circle cx="298" cy="176" r="10" fill="#004C9D"/></g></svg></sc-if><sc-if value="{{logoIsEn}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{t.appName}}" viewBox="0 -30 2231 545" style="display: block; height: 64px; width: 262.0px; margin-bottom: 40px; flex-shrink: 0;"><g><rect width="512" height="512" rx="112" fill="#004C9D"/><path d="M148,396 L256,192 L364,396" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="106" r="40" fill="#FFDE00"/></g><g transform="translate(640,128) scale(2.56)"><path d="M0,0 H64 M32,0 V100" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M96,100 L134,0 L172,100" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M204,0 V100 M204,0 H232 A24,24 0 0 1 232,48 H204 M204,48 H236 A26,26 0 0 1 236,100 H204" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M334,100 V0 H364 A27,27 0 0 1 364,54 H334" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M423,100 L461,0 L499,100" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="461" cy="-42" r="13" fill="#FFDE00"/><path d="M531,0 L566,50 L601,0 M566,50 V100" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></g></svg></sc-if>
+    <h1 style="margin: 0; font-size: 26px; line-height: 38px; font-weight: 700; color: #0f172a;">{{t.headline}}</h1>
+    <p style="margin: 10px 0 0; max-width: 300px; font-size: 15px; line-height: 24px; color: #475569;">{{t.sub}}</p>
+  </div>
+
+  <sc-if value="{{hasBanner}}" hint-placeholder-val="{{ false }}">
+    <div role="{{bannerRole}}" style="display: flex; align-items: flex-start; gap: 10px; background: {{bannerBg}}; border: 1px solid {{bannerBorder}}; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{bannerInk}}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;"><path d="{{bannerIcon}}"></path></svg>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;">
+        <span style="font-size: 14px; line-height: 22px; font-weight: 600; color: {{bannerText}};">{{bannerMsg}}</span>
+        <sc-if value="{{bannerRetry}}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{retry}}" disabled="{{locked}}" style="min-height: 36px; border: 0; background: transparent; padding: 0; color: #004c9d; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 14px; line-height: 20px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;">{{t.retry}}</button>
+        </sc-if>
+      </span>
+    </div>
+  </sc-if>
+
+  <div role="group" aria-label="{{t.groupAria}}" aria-busy="{{busyAria}}" style="display: flex; flex-direction: column; gap: 12px;">
+    <button class="{{gClass}}" onClick="{{google}}" disabled="{{gDisabled}}" style="height: 52px; width: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 15px; line-height: 20px; padding: 0 16px; box-sizing: border-box;">
+      <sc-if value="{{gLoading}}" hint-placeholder-val="{{ false }}">
+        <span aria-hidden="true" class="mk-spin" style="width: 20px; height: 20px; border-radius: 9999px; border: 2.5px solid rgba(31,31,31,0.18); border-top-color: #1f1f1f; box-sizing: border-box;"></span>
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">{{t.signingIn}}</span>
+      </sc-if>
+      <sc-if value="{{gIdle}}" hint-placeholder-val="{{ true }}">
+        <svg class="g-mark" aria-hidden="true" width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+        <span style="font-weight: 500;">{{t.google}}</span>
+      </sc-if>
+    </button>
+    <button class="{{aClass}}" onClick="{{apple}}" disabled="{{aDisabled}}" style="height: 52px; width: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; line-height: 20px; padding: 0 16px; box-sizing: border-box;">
+      <sc-if value="{{aLoading}}" hint-placeholder-val="{{ false }}">
+        <span aria-hidden="true" class="mk-spin" style="width: 20px; height: 20px; border-radius: 9999px; border: 2.5px solid rgba(255,255,255,0.3); border-top-color: #ffffff; box-sizing: border-box;"></span>
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">{{t.signingIn}}</span>
+      </sc-if>
+      <sc-if value="{{aIdle}}" hint-placeholder-val="{{ true }}">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" style="margin-top: -3px;"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg>
+        <span style="font-weight: 600;">{{t.apple}}</span>
+      </sc-if>
+    </button>
+  </div>
+
+  <a href="EmailLogin.dc.html" aria-disabled="{{busyAria}}" style="align-self: center; margin-top: 14px; min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 8px; color: #004c9d; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; pointer-events: {{linkEvents}}; opacity: {{linkOpacity}};">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+    <span>{{t.emailLink}}</span>
+  </a>
+
+  <p style="margin: 8px 0 0; text-align: center; font-size: 12px; line-height: 20px; color: #475569;">
+    <span>{{t.legal1}}</span><button onClick="{{openTerms}}" style="border: 0; background: transparent; padding: 0; color: #004c9d; font-family: inherit; font-size: 12px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 24px;">{{t.terms}}</button><span>{{t.legalAnd}}</span><button onClick="{{openPrivacy}}" style="border: 0; background: transparent; padding: 0; color: #004c9d; font-family: inherit; font-size: 12px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 24px;">{{t.privacy}}</button><span>{{t.legalEnd}}</span>
+  </p>
+
+  <sc-if value="{{hasSnack}}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="mk-up" style="position: absolute; inset-inline: 16px; bottom: 112px; z-index: 5; background: #1e293b; color: #ffffff; border-radius: 12px; padding-block: 10px; padding-inline-start: 14px; padding-inline-end: 8px; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 24px rgba(15,23,42,0.28);">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="{{snackIcon}}"></path></svg>
+      <span style="flex-grow: 1; font-size: 14px; line-height: 20px;">{{snackMsg}}</span>
+      <sc-if value="{{snackRetry}}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{retry}}" style="flex-shrink: 0; min-height: 40px; border: 0; border-radius: 8px; background: transparent; color: #ffde00; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 14px; line-height: 20px; font-weight: 700; padding: 0 10px;">{{t.retry}}</button>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isVerifying}}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="mk-up" style="position: absolute; inset-inline: 16px; bottom: 112px; z-index: 5; background: #ffffff; border: 1px solid #dcebff; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 24px rgba(0,76,157,0.16);">
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 700;">
+        <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 700; color: #0f172a; background: #ffde00; border-radius: 6px; padding: 1px 6px;">{{t.sim}}</span>
+        <span>{{t.okTitle}}</span>
+      </span>
+      <span style="font-size: 13px; line-height: 20px; color: #475569;">{{t.okBody}} <strong style="color: #0f172a;">{{routeMsg}}</strong></span>
+      <a href="{{routeHref}}" style="align-self: flex-start; min-height: 40px; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 700;">{{t.okGo}}</a>
+    </div>
+  </sc-if>
+  <sc-if value="{{hasConflict}}" hint-placeholder-val="{{ false }}">
+    <div class="mk-up" style="position: absolute; inset: 0; z-index: 10; background: rgba(15,23,42,0.55); display: flex; align-items: center; justify-content: center; padding: 0 24px;">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="mk-cf-t" aria-describedby="mk-cf-b" style="width: 100%; background: #ffffff; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box;">
+        <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 9999px; background: #eef5ff; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#004c9d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></span>
+        <h2 id="mk-cf-t" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.cfTitle}}</h2>
+        <p id="mk-cf-b" style="margin: 0; font-size: 15px; line-height: 24px; color: #334155;">{{cfMsg}}</p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <sc-if value="{{cfGoogle}}" hint-placeholder-val="{{ true }}">
+            <button class="g-btn" onClick="{{useOther}}" style="height: 52px; width: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 15px; line-height: 20px; padding: 0 16px; box-sizing: border-box;"><svg class="g-mark" aria-hidden="true" width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg><span style="font-weight: 500;">{{t.google}}</span></button>
+          </sc-if>
+          <sc-if value="{{cfApple}}" hint-placeholder-val="{{ false }}">
+            <button class="a-btn" onClick="{{useOther}}" style="height: 52px; width: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; line-height: 20px; padding: 0 16px; box-sizing: border-box;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" style="margin-top: -3px;"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg><span style="font-weight: 600;">{{t.apple}}</span></button>
+          </sc-if>
+          <button onClick="{{closeConflict}}" style="height: 48px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; color: #0f172a; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 15px; line-height: 22px; font-weight: 600;">{{t.cancelBtn}}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["default","googleLoading","appleLoading","cancelled","providerFail","offline","backendFail","sessionExpired","verified","conflict"],"default":"cancelled","section":"Prototype state"},"outcome":{"editor":"enum","options":["returning","newUser","conflict","suspended","cancel","providerFail","offline","backendFail"],"default":"cancel","section":"Prototype state"},"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    const p = this.props || args[0] || {};
+    this.state = this.initial(p.stage ?? 'cancelled');
+  }
+  initial(stage) {
+    const s = { langOv: null, loading: null, banner: null, snack: null, last: null, verified: false, route: 'returning', conflict: null };
+    const m = {
+      googleLoading: { loading: 'google' }, appleLoading: { loading: 'apple' },
+      cancelled: { snack: 'cancel', last: 'google' }, providerFail: { snack: 'fail', last: 'google' },
+      offline: { banner: 'offline', last: 'google' }, backendFail: { banner: 'backend', last: 'apple' },
+      sessionExpired: { banner: 'expired' }, verified: { verified: true, last: 'google' }, conflict: { conflict: 'google', last: 'apple' }
+    };
+    return { ...s, ...(m[stage] || {}) };
+  }
+  componentDidUpdate(prev) {
+    if (prev.stage !== this.props.stage) this.setState(this.initial(this.props.stage ?? 'cancelled'));
+    else if (prev.lang !== this.props.lang) this.setState({ langOv: null });
+  }
+  componentWillUnmount() { clearTimeout(this._r); clearTimeout(this._s); }
+  start(provider, forced) {
+    if (this.state.loading) return;
+    clearTimeout(this._s);
+    this.setState({ loading: provider, last: provider, snack: null, banner: null, verified: false, conflict: null });
+    clearTimeout(this._r);
+    this._r = setTimeout(() => {
+      let o = forced || (this.props.outcome ?? 'cancel');
+      if (o === 'success') o = 'returning';
+      const done = { loading: null };
+      if (o === 'cancel') this.setSnack({ ...done, snack: 'cancel' }, 4000);
+      else if (o === 'providerFail') this.setSnack({ ...done, snack: 'fail' }, 7000);
+      else if (o === 'offline') this.setState({ ...done, banner: 'offline' });
+      else if (o === 'backendFail') this.setState({ ...done, banner: 'backend' });
+      else if (o === 'conflict') this.setState({ ...done, conflict: provider === 'apple' ? 'google' : 'apple' });
+      else this.setState({ ...done, verified: true, route: o });
+    }, 1500);
+  }
+  setSnack(next, ms) { this.setState(next); clearTimeout(this._s); this._s = setTimeout(() => this.setState({ snack: null }), ms); }
+
+  strings(lang) {
+    if (lang === 'en') return {
+      appName: 'TAB PAY', otherLangLabel: 'العربية', langAria: 'Switch language to Arabic',
+      headline: 'Welcome to TAB PAY', sub: 'Earn points on every installation and withdraw your rewards with ease.',
+      emailLink: 'Sign in with email', google: 'Continue with Google', apple: 'Continue with Apple', groupAria: 'Sign-in options', signingIn: 'Signing in…',
+      legal1: 'By continuing, you agree to the ', terms: 'Terms & Conditions', legalAnd: ' and ', privacy: 'Privacy Policy', legalEnd: '.',
+      cancel: 'Sign-in was cancelled.', fail: 'Couldn’t sign in. Please try again.', retry: 'Try again',
+      offline: 'Check your internet connection and try again.', backend: 'We can’t reach the service right now. Please try again.',
+      expired: 'Your session has expired, please sign in again.',
+      sim: 'Simulated', okTitle: 'Provider sign-in succeeded', okBody: 'The system decides the next step:', rt_returning: 'Returning active user → signing in to Home', rt_newUser: 'New user → complete technician profile', rt_suspended: 'Account suspended', okGo: 'Continue', cfBody: (p) => 'This email is registered with ' + p + '. Use it to sign in.', cfTitle: 'Use your original sign-in method', cancelBtn: 'Cancel',
+      termsT: 'Simulated: opens Terms & Conditions', privacyT: 'Simulated: opens the Privacy Policy'
+    };
+    return {
+      appName: 'تاب باي', otherLangLabel: 'English', langAria: 'تغيير اللغة إلى الإنجليزية',
+      headline: 'مرحبًا بك في تاب باي', sub: 'اكسب النقاط من كل تركيب، واسحب مكافآتك بسهولة.',
+      emailLink: 'الدخول بالبريد الإلكتروني', google: 'المتابعة باستخدام Google', apple: 'المتابعة باستخدام Apple', groupAria: 'خيارات تسجيل الدخول', signingIn: 'جارٍ تسجيل الدخول…',
+      legal1: 'بالمتابعة، فإنك توافق على ', terms: 'الشروط والأحكام', legalAnd: ' و', privacy: 'سياسة الخصوصية', legalEnd: '.',
+      cancel: 'تم إلغاء تسجيل الدخول.', fail: 'تعذر تسجيل الدخول. حاول مرة أخرى.', retry: 'إعادة المحاولة',
+      offline: 'تحقق من اتصال الإنترنت وحاول مرة أخرى.', backend: 'تعذر الاتصال بالخدمة حاليًا. حاول مرة أخرى.',
+      expired: 'انتهت جلسة الدخول، يرجى تسجيل الدخول مرة أخرى.',
+      sim: 'محاكاة', okTitle: 'تم تسجيل الدخول لدى المزوّد', okBody: 'يحدد النظام الخطوة التالية:', rt_returning: 'مستخدم نشط عائد ← الدخول إلى الرئيسية', rt_newUser: 'مستخدم جديد ← إكمال ملف الفني', rt_suspended: 'الحساب موقوف', okGo: 'متابعة', cfBody: (p) => 'هذا البريد مسجّل باستخدام ' + p + '. استخدمه لتسجيل الدخول.', cfTitle: 'استخدم طريقة الدخول الأصلية', cancelBtn: 'إلغاء',
+      termsT: 'محاكاة: يفتح الشروط والأحكام', privacyT: 'محاكاة: يفتح سياسة الخصوصية'
+    };
+  }
+
+  renderVals() {
+    const st = this.state;
+    const lang = st.langOv || (this.props.lang === 'en' ? 'en' : 'ar');
+    const rtl = lang === 'ar';
+    const t = this.strings(lang);
+    const locked = !!st.loading;
+    const icons = {
+      offline: 'M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5a15 15 0 0 1 11.3 3.8M5 12.5a10 10 0 0 1 5.2-2.7M16.8 10.7A10 10 0 0 1 19 12.5M8.5 16a5 5 0 0 1 7 0M12 20h.01M2 2l20 20',
+      backend: 'M12 3l9.5 16.5h-19zM12 10v4M12 17h.01',
+      expired: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+      cancel: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16v-4M12 8h.01',
+      fail: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8v5M12 16h.01',
+      termsT: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6', privacyT: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'
+    };
+    const tone = {
+      offline: { bg: '#fffbeb', border: '#fde68a', ink: '#b45309', text: '#78350f', role: 'alert', retry: true },
+      backend: { bg: '#fef2f2', border: '#fedede', ink: '#b91c1c', text: '#7f1d1d', role: 'alert', retry: true },
+      expired: { bg: '#eef5ff', border: '#cfe0f5', ink: '#004c9d', text: '#002b5a', role: 'status', retry: false }
+    }[st.banner] || {};
+    const btn = (p, base) => base + (st.loading === p ? ' is-loading' : '');
+    return {
+      t, lang, dir: rtl ? 'rtl' : 'ltr', otherLang: rtl ? 'en' : 'ar',
+      logoIsAr: rtl, logoIsEn: !rtl, logo: rtl ? 'brand/tabpay-logo-ar.svg' : 'brand/tabpay-logo-en.svg',
+      locked, busyAria: locked ? 'true' : 'false', linkEvents: locked ? 'none' : 'auto', linkOpacity: locked ? '0.45' : '1',
+      gClass: btn('google', 'g-btn'), aClass: btn('apple', 'a-btn'),
+      gDisabled: locked, aDisabled: locked,
+      gLoading: st.loading === 'google', gIdle: st.loading !== 'google',
+      aLoading: st.loading === 'apple', aIdle: st.loading !== 'apple',
+      hasBanner: !!st.banner, bannerMsg: st.banner ? t[st.banner] : '', bannerIcon: icons[st.banner] || '',
+      bannerBg: tone.bg, bannerBorder: tone.border, bannerInk: tone.ink, bannerText: tone.text, bannerRole: tone.role || 'status', bannerRetry: !!tone.retry,
+      hasSnack: !!st.snack && !st.verified, snackMsg: st.snack ? t[st.snack] : '', snackIcon: icons[st.snack] || '', snackRetry: st.snack === 'fail',
+      isVerifying: st.verified,
+      routeMsg: t['rt_' + st.route] || t.rt_returning,
+      routeHref: { returning: 'LoginTransition.dc.html', newUser: 'CompleteProfile.dc.html', suspended: 'AccountSuspended.dc.html' }[st.route] || 'LoginTransition.dc.html',
+      hasConflict: !!st.conflict, cfGoogle: st.conflict === 'google', cfApple: st.conflict === 'apple',
+      cfMsg: st.conflict ? t.cfBody(st.conflict === 'google' ? 'Google' : 'Apple') : '',
+      useOther: () => { const p = st.conflict; this.setState({ conflict: null }); setTimeout(() => this.start(p, 'returning'), 0); },
+      closeConflict: () => this.setState({ conflict: null }),
+      google: () => this.start('google'), apple: () => this.start('apple'),
+      retry: () => { if (st.last) this.start(st.last); else this.setState({ banner: null, snack: null }); },
+      switchLang: () => { if (!locked) this.setState({ langOv: rtl ? 'en' : 'ar' }); },
+      openTerms: () => this.setSnack({ snack: 'termsT' }, 2500),
+      openPrivacy: () => this.setSnack({ snack: 'privacyT' }, 2500)
+    };
+  }
+}
+</script>
+</body>
+</html>

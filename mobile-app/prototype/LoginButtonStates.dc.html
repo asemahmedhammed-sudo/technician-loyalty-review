@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Roboto:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#eef5ff}
+a{color:#004c9d}a:hover{color:#003a78}
+button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}
+.g-btn{background:#ffffff;border:1px solid #747775;color:#1f1f1f;font-family:'Roboto','IBM Plex Sans Arabic',sans-serif}
+.g-btn:active:not(:disabled),.g-btn.is-pressed{background:#e8e8e8}
+.g-btn:disabled:not(.is-loading){background:rgba(255,255,255,0.61);border-color:rgba(31,31,31,0.12);color:rgba(31,31,31,0.38)}
+.g-btn:disabled:not(.is-loading) .g-mark{opacity:0.38}
+.a-btn{background:#000000;border:1px solid #000000;color:#ffffff;font-family:-apple-system,'SF Pro Text','IBM Plex Sans Arabic',sans-serif}
+.a-btn:active:not(:disabled),.a-btn.is-pressed{background:#333333;border-color:#333333}
+.a-btn:disabled:not(.is-loading){opacity:0.38}
+@keyframes mkSpin{to{transform:rotate(360deg)}}
+@keyframes mkUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.mk-spin{animation:mkSpin 800ms linear infinite}
+.mk-up{animation:mkUp 220ms ease-out both}
+@media (prefers-reduced-motion: reduce){.mk-spin,.mk-up{animation:none !important}}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 1120px; box-sizing: border-box; padding: 40px 20px 28px; background: #f3f8ff; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 18px;">
+  <div style="display: flex; flex-direction: column; gap: 4px;">
+    <h1 style="margin: 0; font-size: 22px; line-height: 32px; font-weight: 700;">{{t.title}}</h1>
+    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #475569;">{{t.sub}}</p>
+  </div>
+  <section style="display: flex; flex-direction: column; gap: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px;">
+    <h2 style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 700;">Google</h2>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #475569;">{{t.sDefault}}</span>
+        <button class="g-btn" tabindex="-1" aria-hidden="true" style="height: 52px; width: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 15px; line-height: 20px; padding: 0 16px; box-sizing: border-box; cursor: default;"><svg class="g-mark" aria-hidden="true" width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg><span style="font-weight: 500;">{{t.google}}</span></button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #475569;">{{t.sPressed}}</span>
+        <button class="g-btn is-pressed" tabindex="-1" aria-hidden="true" style="height: 52px; width: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 15px; line-height: 20px; padding: 0 16px; box-sizing: border-box; cursor: default;"><svg class="g-mark" aria-hidden="true" width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg><span style="font-weight: 500;">{{t.google}}</span></button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #475569;">{{t.sLoading}}</span>
+        <button class="g-btn is-loading" tabindex="-1" aria-hidden="true" disabled style="height: 52px; width: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 15px; line-height: 20px; padding: 0 16px; box-sizing: border-box; cursor: default;"><span aria-hidden="true" class="mk-spin" style="width: 20px; height: 20px; border-radius: 9999px; border: 2.5px solid rgba(31,31,31,0.18); border-top-color: #1f1f1f; box-sizing: border-box;"></span></button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #475569;">{{t.sDisabled}}</span>
+        <button class="g-btn" tabindex="-1" aria-hidden="true" disabled style="height: 52px; width: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 15px; line-height: 20px; padding: 0 16px; box-sizing: border-box; cursor: default;"><svg class="g-mark" aria-hidden="true" width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg><span style="font-weight: 500;">{{t.google}}</span></button>
+      </div>
+  </section>
+  <section style="display: flex; flex-direction: column; gap: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px;">
+    <h2 style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 700;">Apple</h2>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #475569;">{{t.sDefault}}</span>
+        <button class="a-btn" tabindex="-1" aria-hidden="true" style="height: 52px; width: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 15px; line-height: 20px; padding: 0 16px; box-sizing: border-box; cursor: default;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" style="margin-top: -3px;"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg><span style="font-weight: 600;">{{t.apple}}</span></button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #475569;">{{t.sPressed}}</span>
+        <button class="a-btn is-pressed" tabindex="-1" aria-hidden="true" style="height: 52px; width: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 15px; line-height: 20px; padding: 0 16px; box-sizing: border-box; cursor: default;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" style="margin-top: -3px;"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg><span style="font-weight: 600;">{{t.apple}}</span></button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #475569;">{{t.sLoading}}</span>
+        <button class="a-btn is-loading" tabindex="-1" aria-hidden="true" disabled style="height: 52px; width: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 15px; line-height: 20px; padding: 0 16px; box-sizing: border-box; cursor: default;"><span aria-hidden="true" class="mk-spin" style="width: 20px; height: 20px; border-radius: 9999px; border: 2.5px solid rgba(255,255,255,0.3); border-top-color: #ffffff; box-sizing: border-box;"></span></button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #475569;">{{t.sDisabled}}</span>
+        <button class="a-btn" tabindex="-1" aria-hidden="true" disabled style="height: 52px; width: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 15px; line-height: 20px; padding: 0 16px; box-sizing: border-box; cursor: default;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" style="margin-top: -3px;"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg><span style="font-weight: 600;">{{t.apple}}</span></button>
+      </div>
+  </section>
+  <ul style="margin: 0; padding-inline-start: 18px; font-size: 12px; line-height: 20px; color: #475569; display: flex; flex-direction: column; gap: 4px;">
+    <li>{{t.r1}}</li><li>{{t.r2}}</li><li>{{t.r3}}</li>
+  </ul>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const en = this.props.lang === 'en';
+    const t = en ? {
+      title: 'Sign-in button states', sub: 'Same size (52px, full width) and prominence for both providers, on iOS and Android.',
+      google: 'Continue with Google', apple: 'Continue with Apple',
+      sDefault: 'Default', sPressed: 'Pressed', sLoading: 'Loading (tapped button)', sDisabled: 'Disabled (while the other provider is loading)',
+      r1: 'Google: white fill, #747775 border, official four-colour G, Roboto Medium label.',
+      r2: 'Apple: black fill, white Apple logo, system font label.',
+      r3: 'While one provider loads, both buttons are locked to block duplicate taps.'
+    } : {
+      title: 'حالات أزرار الدخول', sub: 'نفس الحجم (52px بعرض كامل) ونفس البروز للمزوّدين، على iOS و Android.',
+      google: 'المتابعة باستخدام Google', apple: 'المتابعة باستخدام Apple',
+      sDefault: 'الافتراضي', sPressed: 'عند الضغط', sLoading: 'تحميل (الزر المضغوط)', sDisabled: 'معطّل (أثناء تحميل المزوّد الآخر)',
+      r1: 'Google: خلفية بيضاء، حد #747775، شعار G الرسمي بأربعة ألوان، ونص بخط Roboto Medium.',
+      r2: 'Apple: خلفية سوداء، شعار Apple أبيض، ونص بخط النظام.',
+      r3: 'أثناء تحميل أحد المزوّدين يُقفل الزرّان لمنع الضغط المكرر.'
+    };
+    return { t, lang: en ? 'en' : 'ar', dir: en ? 'ltr' : 'rtl' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0;background:#f8fafc}a{color:#004c9d}a:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 1900px; box-sizing: border-box; padding: 36px 18px 28px; background: #f8fafc; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 12px;">
+  <h1 style="margin: 0; font-size: 22px; line-height: 32px; font-weight: 700;">{{t.title}}</h1>
+  <p style="margin: 0 0 4px; font-size: 13px; line-height: 20px; color: #475569;">{{t.sub}}</p>
+  <sc-for list="{{items}}" as="d" hint-placeholder-count="12">
+    <section style="background: #ffffff; border: 1px solid #e2e8f0; border-inline-start: 4px solid {{d.c}}; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px;">
+      <span style="display: flex; align-items: center; gap: 8px;">
+        <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 700; color: #ffffff; background: {{d.c}}; border-radius: 6px; padding: 1px 6px;">{{d.n}}</span>
+        <span style="font-size: 14px; line-height: 22px; font-weight: 700;">{{d.q}}</span>
+      </span>
+      <span style="font-size: 13px; line-height: 20px; color: #334155;">{{d.a}}</span>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const en = this.props.lang === 'en';
+    const done = '#15803d', rule = '#004c9d', next = '#b45309';
+    const t = en ? { title: 'Product decisions', sub: 'Green: applied in the design. Blue: a rule for the system. Amber: content or a later screen.' }
+                 : { title: 'قرارات المنتج', sub: 'أخضر: مطبّق في التصميم. أزرق: قاعدة للنظام. برتقالي: محتوى أو شاشة لاحقة.' };
+    const D = en ? [
+      ['Home navigation', 'Every Home element opens its screen: scan, wallet, levels, my requests, request details, offers and the bottom tabs.', done],
+      ['One demo account', 'Mohammed Salem · Bronze · 1,240 qualification points · 226 available points (SAR rate and minimum from the system).', done],
+      ['Tab name', '«Wallet» everywhere (not «Rewards»). No rewards catalogue: points are withdrawn as cash to STC Pay.', done],
+      ['Request statuses', 'Only: in review, approved, rejected. «Needs attention» removed from Home.', done],
+      ['STC Pay badge', '«Linked» instead of «Verified», because there is no OTP.', done],
+      ['STC Pay without OTP', 'On save, the system checks that the STC Pay account holder name matches the technician name; a mismatch fails the save. Every number change sends a notification and is logged.', rule],
+      ['STC Pay at sign-up', 'Optional. When missing, the Wallet shows «Add your STC Pay number» instead of the withdraw button.', done],
+      ['Delete account', 'Blocked while a withdrawal is being processed. With an available balance it is allowed after a clear warning.', done],
+      ['Email sign-in lockout', '5 wrong attempts pause sign-in for 5 minutes. Both values are set in the system.', rule],
+      ['«Start now» button', 'Looks dimmed until the required fields are valid, but stays tappable to show the errors.', done],
+      ['Splash exit to Home', 'The logo fades and scales down slightly; Home has no logo.', done],
+      ['Edit profile', 'Name and city only. Changing the sign-in email or provider is done through support.', next],
+      ['FAQ, privacy, terms, about', 'Content managed by the admin (CMS) and opened inside the app; no extra screens to design.', next],
+      ['Support contact', 'WhatsApp number and working hours come from the system.', rule],
+      ['Brand-new technician', 'Home shows the welcome card, 0 points, Basic level and «No requests yet» instead of demo data.', next],
+      ['Dark mode', 'Not in version 1. The app stays light; the splash stays brand blue.', rule]
+    ] : [
+      ['التنقل من الرئيسية', 'كل عناصر الرئيسية تفتح شاشتها: المسح، المحفظة، المستويات، طلباتي، تفاصيل الطلب، العروض، وتبويبات الشريط السفلي.', done],
+      ['حساب تجريبي واحد', 'محمد سالم · برونزي · 1,240 نقطة تأهيل · 226 نقطة متاحة (سعر التحويل والحد الأدنى من النظام).', done],
+      ['اسم التبويب', '«المحفظة» في كل مكان بدل «المكافآت». لا يوجد كتالوج مكافآت: النقاط تُسحب نقدًا إلى STC Pay.', done],
+      ['حالات الطلب', 'ثلاث فقط: قيد المراجعة، معتمد، مرفوض. حُذفت «يحتاج انتباه» من الرئيسية.', done],
+      ['شارة رقم STC Pay', '«مرتبط» بدل «موثّق»، لأنه لا يوجد رمز تحقق.', done],
+      ['STC Pay بدون رمز تحقق', 'عند الحفظ يتحقق النظام من تطابق اسم صاحب محفظة STC Pay مع اسم الفني، وإذا لم يتطابق يفشل الحفظ. كل تغيير للرقم يرسل إشعارًا ويُسجَّل.', rule],
+      ['STC Pay عند التسجيل', 'اختياري. إذا لم يُضَف تعرض المحفظة «أضف رقم STC Pay» بدل زر السحب.', done],
+      ['حذف الحساب', 'ممنوع أثناء وجود طلب سحب قيد المعالجة. مع وجود رصيد متاح يُسمح بعد تحذير واضح.', done],
+      ['قفل الدخول بالبريد', '5 محاولات خاطئة توقف الدخول 5 دقائق. القيمتان تُضبطان من النظام.', rule],
+      ['زر «ابدأ الآن»', 'يبدو باهتًا حتى تصح الحقول المطلوبة، لكنه يبقى قابلًا للضغط لإظهار الأخطاء.', done],
+      ['الخروج من الإقلاع إلى الرئيسية', 'يتلاشى الشعار ويصغر قليلًا، لأن الرئيسية بلا شعار.', done],
+      ['تعديل الملف', 'الاسم والمدينة فقط. تغيير بريد الدخول أو المزوّد يتم عبر الدعم.', next],
+      ['الأسئلة الشائعة والسياسات و«عن تاب باي»', 'محتوى تديره الإدارة (CMS) ويُفتح داخل التطبيق، بلا شاشات إضافية.', next],
+      ['التواصل مع الدعم', 'رقم واتساب وساعات العمل تأتي من النظام.', rule],
+      ['فني جديد تمامًا', 'الرئيسية تعرض بطاقة الترحيب، 0 نقطة، المستوى الأساسي، و«لا توجد طلبات بعد» بدل البيانات التجريبية.', next],
+      ['الوضع الداكن', 'غير مشمول في الإصدار الأول. التطبيق فاتح، وشاشة الإقلاع زرقاء دائمًا.', rule]
+    ];
+    return { t, lang: en ? 'en' : 'ar', dir: en ? 'ltr' : 'rtl', items: D.map((d, i) => ({ n: i + 1, q: d[0], a: d[1], c: d[2] })) };
+  }
+}
+</script>
+</body>
+</html>

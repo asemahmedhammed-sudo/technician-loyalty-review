@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#f8fafc}
+a{color:#004c9d}a:hover{color:#003a78}
+button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:active,a:active{transform:scale(0.98)}
+button:focus-visible,a:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}
+.mk-scroll::-webkit-scrollbar,.mk-chips::-webkit-scrollbar{display:none}
+@keyframes mkShimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@keyframes mkSpin{to{transform:rotate(360deg)}}
+@keyframes mkSheetUp{0%{transform:translateY(40px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes mkFade{0%{opacity:0}100%{opacity:1}}
+@keyframes mkDrop{0%{transform:translateY(-14px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.mk-sk{background:linear-gradient(90deg,#eef2f6 0%,#e2e8f0 50%,#eef2f6 100%);background-size:200% 100%;animation:mkShimmer 1.3s linear infinite}
+.mk-spin{animation:mkSpin 900ms linear infinite}
+.mk-sheet{animation:mkSheetUp 240ms ease-out both}
+.mk-fade{animation:mkFade 180ms ease-out both}
+.mk-drop{animation:mkDrop 220ms ease-out both}
+@media (prefers-reduced-motion: reduce){.mk-sk,.mk-spin,.mk-sheet,.mk-fade,.mk-drop{animation:none !important}}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f8fafc; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column;">
+
+  <header style="flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 52px 12px 12px; display: flex; flex-direction: column; gap: 12px; z-index: 2;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <a href="WalletHub.dc.html" aria-label="{{t.back}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 9999px; border: 1px solid #e2e8f0; background: #ffffff; color: #0f172a; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chevBack}};"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+      <h1 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700; flex-grow: 1;">{{t.title}}</h1>
+      <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 600; color: #475569; background: #f1f5f9; border-radius: 6px; padding: 2px 6px;">{{t.demo}}</span>
+    </div>
+    <sc-if value="{{showChips}}" hint-placeholder-val="{{ true }}">
+      <div role="tablist" aria-label="{{t.filterAria}}" class="mk-chips" style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px;">
+        <sc-for list="{{chips}}" as="ch" hint-placeholder-count="5">
+          <button role="tab" aria-selected="{{ch.selected}}" onClick="{{ch.pick}}" style="flex-shrink: 0; min-height: 40px; border-radius: 9999px; border: 1px solid {{ch.border}}; background: {{ch.bg}}; color: {{ch.ink}}; padding: 0 14px; font-size: 13px; line-height: 20px; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 6px;">
+            <sc-if value="{{ch.hasDot}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 9999px; background: {{ch.dot}};"></span></sc-if>
+            <span>{{ch.label}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+      <div aria-hidden="true" style="display: flex; gap: 8px; overflow: hidden;">
+        <span class="mk-sk" style="flex-shrink: 0; width: 56px; height: 40px; border-radius: 9999px;"></span>
+        <span class="mk-sk" style="flex-shrink: 0; width: 76px; height: 40px; border-radius: 9999px;"></span>
+        <span class="mk-sk" style="flex-shrink: 0; width: 76px; height: 40px; border-radius: 9999px;"></span>
+        <span class="mk-sk" style="flex-shrink: 0; width: 76px; height: 40px; border-radius: 9999px;"></span>
+      </div>
+    </sc-if>
+  </header>
+
+  <sc-if value="{{offline}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 8px; background: #334155; color: #ffffff; padding: 6px 16px; font-size: 12px; line-height: 18px; font-weight: 600;">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"></path><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.3-1.6M12 20h.01"></path></svg>
+      <span>{{t.offline}}</span>
+    </div>
+  </sc-if>
+
+  <main ref="{{mainRef}}" onPointerDown="{{onPDown}}" onPointerMove="{{onPMove}}" onPointerUp="{{onPUp}}" onPointerCancel="{{onPUp}}" class="mk-scroll" aria-busy="{{busyAria}}" style="flex-grow: 1; overflow-y: auto; scrollbar-width: none; padding: 12px 16px 40px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; touch-action: pan-y;">
+
+    <sc-if value="{{refreshing}}" hint-placeholder-val="{{ false }}">
+      <div role="status" class="mk-drop" style="flex-shrink: 0; align-self: center; display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 9999px; padding: 6px 14px 6px 10px; box-shadow: 0 6px 16px rgba(15,23,42,0.1);">
+        <span aria-hidden="true" class="mk-spin" style="width: 18px; height: 18px; border-radius: 9999px; border: 2.5px solid #dcebff; border-top-color: #004c9d; box-sizing: border-box;"></span>
+        <span style="font-size: 13px; line-height: 20px; font-weight: 600; color: #004c9d;">{{t.refreshing}}</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+      <div role="status" aria-label="{{t.loadingAria}}" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 10px;">
+        <span aria-hidden="true" class="mk-sk" style="width: 100px; height: 14px; border-radius: 4px;"></span>
+        <sc-for list="{{skRows}}" as="r" hint-placeholder-count="5">
+          <div aria-hidden="true" style="display: flex; align-items: center; gap: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px;">
+            <span class="mk-sk" style="width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;"></span>
+            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px;"><span class="mk-sk" style="height: 12px; width: 72%; border-radius: 4px;"></span><span class="mk-sk" style="height: 10px; width: 44%; border-radius: 4px;"></span></span>
+            <span class="mk-sk" style="width: 44px; height: 16px; border-radius: 4px;"></span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="flex-shrink: 0; margin-top: 72px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 12px;">
+        <span aria-hidden="true" style="width: 96px; height: 96px; border-radius: 9999px; background: #fef2f2; border: 1px solid #fedede; display: flex; align-items: center; justify-content: center;">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"></path><path d="M5.8 8.5A6 6 0 0 0 6.5 20H17c.6 0 1.2-.1 1.7-.3M21.5 16.5A4.5 4.5 0 0 0 17.5 10a6 6 0 0 0-8.3-4.7"></path></svg>
+        </span>
+        <h2 style="margin: 8px 0 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.errTitle}}</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; color: #475569;">{{t.errBody}}</p>
+        <button onClick="{{retry}}" style="margin-top: 8px; min-width: 200px; height: 52px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 15px; line-height: 22px; font-weight: 700; padding: 0 20px;">{{t.retry}}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{noTx}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="flex-shrink: 0; margin-top: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 0 16px;">
+        <span aria-hidden="true" style="width: 88px; height: 88px; border-radius: 9999px; background: #eef5ff; display: flex; align-items: center; justify-content: center;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#004c9d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg>
+        </span>
+        <h2 style="margin: 6px 0 0; font-size: 17px; line-height: 26px; font-weight: 700;">{{t.noTxTitle}}</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; color: #475569;">{{t.noTxBody}}</p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{filterEmpty}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;">
+        <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 9999px; background: #f1f5f9; display: flex; align-items: center; justify-content: center;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg>
+        </span>
+        <span style="font-size: 15px; line-height: 22px; font-weight: 700;">{{t.noFilter}}</span>
+        <button onClick="{{showAll}}" style="margin-top: 6px; min-height: 44px; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff; color: #004c9d; font-size: 14px; line-height: 20px; font-weight: 600; padding: 0 16px;">{{t.showAll}}</button>
+      </div>
+    </sc-if>
+
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <section style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px;">
+        <h2 style="margin: 2px 0 0; font-size: 12px; line-height: 16px; font-weight: 700; color: #475569;">{{g.month}}</h2>
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 0 12px;">
+          <sc-for list="{{g.items}}" as="x" hint-placeholder-count="3">
+            <button onClick="{{x.open}}" aria-label="{{x.aria}}" style="width: 100%; border: 0; border-bottom: {{x.line}}; background: transparent; color: #0f172a; display: flex; align-items: center; gap: 12px; padding: 12px 0; text-align: start;">
+              <span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; background: {{x.tileBg}}; color: {{x.ink}}; display: flex; align-items: center; justify-content: center;">
+                <sc-if value="{{x.isEarned}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></sc-if>
+                <sc-if value="{{x.isReserved}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
+                <sc-if value="{{x.isWithdrawn}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></sc-if>
+                <sc-if value="{{x.isReturned}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg></sc-if>
+              </span>
+              <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                <span style="font-size: 14px; line-height: 20px; font-weight: 600;">{{x.title}}</span>
+                <span style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; line-height: 16px; color: #475569;">
+                  <span>{{x.date}}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{{x.refLabel}}</span>
+                </span>
+              </span>
+              <span style="flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
+                <span dir="ltr" style="font-size: 16px; line-height: 22px; font-weight: 700; color: {{x.ink}};">{{x.amount}}</span>
+                <span style="font-size: 11px; line-height: 16px; font-weight: 600; color: {{x.ink}};">{{x.typeLabel}}</span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+    <sc-if value="{{showNote}}" hint-placeholder-val="{{ true }}">
+      <p style="flex-shrink: 0; margin: 0; display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 18px; color: #64748b;">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+        <span>{{t.earnedRule}}</span>
+      </p>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{hasTx}}" hint-placeholder-val="{{ false }}">
+    <div class="mk-fade" style="position: absolute; inset: 0; background: rgba(15,23,42,0.5); z-index: 8;">
+      <section role="dialog" aria-modal="true" aria-labelledby="mk-tx" class="mk-sheet" style="position: absolute; bottom: 0; inset-inline: 0; max-height: 760px; overflow-y: auto; background: #ffffff; border-radius: 24px 24px 0 0; padding: 10px 16px 30px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span aria-hidden="true" style="width: 44px;"></span>
+          <span aria-hidden="true" style="width: 40px; height: 4px; border-radius: 2px; background: #e2e8f0;"></span>
+          <button onClick="{{closeTx}}" aria-label="{{t.close}}" style="width: 44px; height: 44px; border: 0; border-radius: 9999px; background: #f1f5f9; color: #0f172a; display: flex; align-items: center; justify-content: center; padding: 0;">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+        <h2 id="mk-tx" style="margin: -8px 0 0; font-size: 16px; line-height: 24px; font-weight: 700; text-align: center;">{{t.txTitle}}</h2>
+        <div style="background: {{tx.tileBg}}; border: 1px solid {{tx.border}}; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 700; color: {{tx.ink}}; background: #ffffff; border: 1px solid {{tx.border}}; border-radius: 9999px; padding: 3px 12px;">
+            <sc-if value="{{tx.isReserved}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
+            <span>{{tx.typeLabel}}</span>
+          </span>
+          <span dir="ltr" style="font-size: 40px; line-height: 48px; font-weight: 700; color: {{tx.ink}};">{{tx.amount}}</span>
+          <span style="font-size: 13px; line-height: 20px; color: #334155;">{{tx.title}}</span>
+        </div>
+        <dl style="margin: 0; border: 1px solid #e2e8f0; border-radius: 14px; padding: 2px 12px; display: flex; flex-direction: column;">
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f1f5f9;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.txId}}</dt><dd dir="ltr" style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 20px; font-weight: 600;">{{tx.txn}}</dd></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f1f5f9;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.when}}</dt><dd style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600;">{{tx.when}}</dd></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: {{tx.statusLine}};"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.status}}</dt><dd style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 700; color: {{tx.statusInk}};">{{tx.status}}</dd></div>
+          <sc-if value="{{tx.isWithdrawn}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f1f5f9;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.transferRef}}</dt><dd dir="ltr" style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 20px; font-weight: 600;">{{tx.transferRef}}</dd></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0;"><dt style="font-size: 13px; line-height: 20px; color: #475569;">{{t.transferDate}}</dt><dd style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600;">{{tx.transferDate}}</dd></div>
+          </sc-if>
+        </dl>
+
+        <sc-if value="{{tx.isEarned}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px;">
+            <span style="font-size: 13px; line-height: 20px; font-weight: 700;">{{t.breakdown}}</span>
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 14px; line-height: 22px;">
+              <span style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 2px 10px;">{{t.base}} <strong>{{tx.base}}</strong></span>
+              <span aria-hidden="true" style="color: #64748b; font-weight: 700;">+</span>
+              <span style="background: #fff7ed; border: 1px solid #fee4c5; color: #9a3412; border-radius: 8px; padding: 2px 10px;">{{t.tierBonus}} <strong>{{tx.bonusPct}}</strong></span>
+              <span aria-hidden="true" style="color: #64748b; font-weight: 700;">=</span>
+              <span style="background: #ecfdf5; border: 1px solid #bbf7d0; color: #15803d; border-radius: 8px; padding: 2px 10px; font-weight: 700;">{{tx.total}}</span>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{tx.isClaim}}" hint-placeholder-val="{{ true }}">
+          <a href="RequestDetailsApproved.dc.html" style="display: flex; align-items: center; gap: 12px; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; color: #0f172a; text-decoration: none;">
+            <span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; background: #eef5ff; color: #004c9d; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"></path><path d="M3 8l9 5 9-5M12 13v8"></path></svg></span>
+            <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 12px; line-height: 16px; color: #475569;">{{t.relatedClaim}} · {{tx.ref}}</span>
+              <span style="font-size: 14px; line-height: 20px; font-weight: 600;">{{tx.product}}</span>
+              <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 16px; font-weight: 600; color: #475569; text-align: {{startAlign}};">{{tx.item}}</span>
+            </span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; transform: {{chev}};"><path d="M15 6l-6 6 6 6"></path></svg>
+          </a>
+        </sc-if>
+        <sc-if value="{{tx.isWithdrawal}}" hint-placeholder-val="{{ false }}">
+          <a href="WithdrawReqDone.dc.html" style="text-decoration: none; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; background: #ffffff; color: #0f172a; text-align: start;">
+            <span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; background: #f5f3ff; color: #5b21b6; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"></rect><circle cx="12" cy="12.5" r="2.5"></circle></svg></span>
+            <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 12px; line-height: 16px; color: #475569;">{{t.relatedWithdrawal}} · {{tx.ref}}</span>
+              <span style="font-size: 14px; line-height: 20px; font-weight: 600;">{{tx.wdAmount}}</span>
+              <span style="font-size: 12px; line-height: 16px; color: #475569;">STC Pay · <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-weight: 600;">05•• ••• 4321</span></span>
+            </span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; transform: {{chev}};"><path d="M15 6l-6 6 6 6"></path></svg>
+          </a>
+        </sc-if>
+
+        <p style="margin: 0; display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 20px; color: #334155; background: #eef5ff; border-radius: 12px; padding: 10px 12px;">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004c9d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+          <span>{{tx.explain}}</span>
+        </p>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; inset-inline: 16px; bottom: 32px; background: #0f172a; color: #ffffff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; z-index: 9;">
+      <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 700; background: #ffde00; color: #0f172a; padding: 2px 6px; border-radius: 6px;">{{t.sim}}</span>
+      <span style="font-size: 13px; line-height: 20px;">{{toast}}</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["history","txEarned","txReserved","txWithdrawn","txReturned","loading","noTx","emptyFilter","error","offline","refreshing"],"default":"refreshing","section":"Prototype state"},"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    const p = this.props || args[0] || {};
+    this.state = this.initial(p.stage ?? 'refreshing');
+  }
+  initial(stage) {
+    const s = { view: 'ready', dataset: 'full', filter: 'all', open: null, offline: false, refreshing: false, toast: null };
+    const m = {
+      txEarned: { open: 'H1' }, txReserved: { open: 'H2' }, txWithdrawn: { open: 'H4' }, txReturned: { open: 'H6' },
+      loading: { view: 'loading' }, error: { view: 'error' }, noTx: { dataset: 'none' },
+      emptyFilter: { dataset: 'noReturned', filter: 'returned' }, offline: { offline: true }, refreshing: { refreshing: true }
+    };
+    return { ...s, ...(m[stage] || {}) };
+  }
+  componentDidUpdate(prev) { if (prev.stage !== this.props.stage) this.setState(this.initial(this.props.stage ?? 'refreshing')); }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._r); clearTimeout(this._f); }
+  show(m) { clearTimeout(this._t); this.setState({ toast: m }); this._t = setTimeout(() => this.setState({ toast: null }), 2400); }
+
+  ledger(dataset, en) {
+    if (dataset === 'none') return [];
+    const rows = [
+      { id: 'H1', kind: 'earned', amount: 11, at: [2026, 10, 26, 13, 41], ref: 'MK7F92', txn: 'TX-90412', base: 10, bonusPct: 10, product: en ? 'Front brake pads — ceramic' : 'فحمات فرامل أمامية — سيراميك', item: 'ITM-10025', what: en ? 'brake pads' : 'فحمات فرامل', state: 'credited' },
+      { id: 'H2', kind: 'reserved', amount: 183, at: [2026, 10, 24, 9, 12], ref: 'WD-2041', txn: 'TX-90388', sar: 50, state: 'held' },
+      { id: 'H3', kind: 'earned', amount: 22, at: [2026, 10, 21, 16, 5], ref: 'MK7E31', txn: 'TX-90351', base: 20, bonusPct: 10, product: en ? 'Front shock absorber (example)' : 'مساعد أمامي (مثال)', item: 'ITM-10064', what: en ? 'shock absorber' : 'مساعد أمامي', state: 'credited' },
+      { id: 'H4', kind: 'withdrawn', amount: 183, at: [2026, 9, 28, 11, 20], ref: 'WD-2033', txn: 'TX-90230', sar: 50, transferRef: 'STC-88412907', transferAt: [2026, 9, 29], state: 'done' },
+      { id: 'H5', kind: 'reserved', amount: 183, at: [2026, 9, 26, 18, 2], ref: 'WD-2033', txn: 'TX-90217', sar: 50, state: 'converted' },
+      { id: 'H6', kind: 'returned', amount: 183, at: [2026, 9, 15, 10, 40], ref: 'WD-2027', txn: 'TX-90155', sar: 50, state: 'done' },
+      { id: 'H7', kind: 'reserved', amount: 183, at: [2026, 9, 12, 14, 30], ref: 'WD-2027', txn: 'TX-90131', sar: 50, state: 'returned' },
+      { id: 'H8', kind: 'earned', amount: 44, at: [2026, 8, 18, 12, 15], ref: 'MK7C08', txn: 'TX-90012', base: 40, bonusPct: 10, product: en ? 'Front brake disc (example)' : 'قرص فرامل أمامي (مثال)', item: 'ITM-10052', what: en ? 'brake disc' : 'قرص فرامل', state: 'credited' }
+    ];
+    return dataset === 'noReturned' ? rows.filter((r) => r.kind !== 'returned') : rows;
+  }
+
+  strings(lang) {
+    const arM = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const enM = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const fmt = (d, time) => {
+      const h12 = ((d[3] + 11) % 12) + 1, mm = String(d[4]).padStart(2, '0');
+      return lang === 'en'
+        ? d[2] + ' ' + enM[d[1]].slice(0, 3) + ' ' + d[0] + (time ? ' · ' + h12 + ':' + mm + (d[3] < 12 ? ' AM' : ' PM') : '')
+        : d[2] + ' ' + arM[d[1]] + ' ' + d[0] + (time ? ' · ' + h12 + ':' + mm + (d[3] < 12 ? ' ص' : ' م') : '');
+    };
+    const month = (y, m) => (lang === 'en' ? enM[m] : arM[m]) + ' ' + y;
+    if (lang === 'en') return { fmt, month,
+      title: 'Points history', back: 'Back to wallet', demo: 'Demo data', filterAria: 'Filter by type',
+      f: { all: 'All', earned: 'Earned', reserved: 'Reserved', withdrawn: 'Withdrawn', returned: 'Returned' },
+      type: { earned: 'Earned', reserved: 'Reserved', withdrawn: 'Withdrawn', returned: 'Returned' },
+      title_: {
+        earned: (w) => 'Approved installation – ' + w, reserved: (s) => 'Reserved for a SAR ' + s + ' withdrawal',
+        withdrawn: () => 'Withdrawal completed to STC Pay', returned: () => 'Points returned – transfer failed'
+      },
+      refClaim: (r) => 'Request ' + r, refWd: (r) => 'Withdrawal ' + r,
+      txTitle: 'Transaction details', close: 'Close', txId: 'Transaction ID', when: 'Date and time', status: 'Status',
+      st: { credited: 'Added to your balance', held: 'Reserved now', converted: 'Became a withdrawal', returned: 'Returned to your balance', done: 'Completed' },
+      transferRef: 'Transfer reference', transferDate: 'Transfer date',
+      breakdown: 'How these points were calculated', base: 'Base', tierBonus: 'Level bonus', total: (n) => n + ' points',
+      relatedClaim: 'Installation request', relatedWithdrawal: 'Withdrawal request', wdAmount: (s) => 'SAR ' + s + ' withdrawal',
+      explain: {
+        earned: 'Added after the installation request was approved by the admin team.',
+        reserved: 'Held for the withdrawal request. They can’t be used until the transfer completes or they’re returned.',
+        withdrawn: 'The amount was transferred to your STC Pay wallet.',
+        returned: 'The transfer couldn’t be completed, so the reserved points were returned to your balance.'
+      },
+      earnedRule: 'Earned points appear only after an installation request is approved and credited.',
+      noTxTitle: 'No points transactions yet', noTxBody: 'Your earned and withdrawn points will show up here.',
+      noFilter: 'No transactions of this type', showAll: 'Show all',
+      errTitle: 'Couldn’t load wallet data', errBody: 'Something went wrong while fetching your data. Please try again.', retry: 'Retry',
+      offline: 'You’re offline · Last updated 10:30 AM', refreshing: 'Refreshing…', loadingAria: 'Loading points history',
+      sim: 'Demo', wdToast: 'Simulated: withdrawal request details would open.'
+    };
+    return { fmt, month,
+      title: 'سجل النقاط', back: 'العودة إلى المحفظة', demo: 'بيانات تجريبية', filterAria: 'تصفية حسب النوع',
+      f: { all: 'الكل', earned: 'مكتسبة', reserved: 'محجوزة', withdrawn: 'مسحوبة', returned: 'معادة' },
+      type: { earned: 'مكتسبة', reserved: 'محجوزة', withdrawn: 'مسحوبة', returned: 'معادة' },
+      title_: {
+        earned: (w) => 'تركيب معتمد – ' + w, reserved: (s) => 'حجز لطلب سحب ' + s + ' ر.س',
+        withdrawn: () => 'سحب مكتمل إلى STC Pay', returned: () => 'إعادة نقاط – تعذّر التحويل'
+      },
+      refClaim: (r) => 'طلب ' + r, refWd: (r) => 'سحب ' + r,
+      txTitle: 'تفاصيل الحركة', close: 'إغلاق', txId: 'رقم الحركة', when: 'التاريخ والوقت', status: 'الحالة',
+      st: { credited: 'أُضيفت إلى رصيدك', held: 'محجوزة حاليًا', converted: 'تحوّلت إلى سحب', returned: 'أُعيدت إلى رصيدك', done: 'مكتملة' },
+      transferRef: 'رقم مرجع التحويل', transferDate: 'تاريخ التحويل',
+      breakdown: 'طريقة احتساب النقاط', base: 'أساسية', tierBonus: 'مكافأة المستوى', total: (n) => n + ' نقطة',
+      relatedClaim: 'طلب التركيب', relatedWithdrawal: 'طلب السحب', wdAmount: (s) => 'سحب ' + s + ' ر.س',
+      explain: {
+        earned: 'أُضيفت بعد اعتماد طلب التركيب من الإدارة.',
+        reserved: 'محجوزة لطلب السحب، ولا يمكن استخدامها حتى يكتمل التحويل أو تُعاد.',
+        withdrawn: 'تم تحويل المبلغ إلى محفظة STC Pay.',
+        returned: 'تعذّر إتمام التحويل، فأُعيدت النقاط المحجوزة إلى رصيدك.'
+      },
+      earnedRule: 'تظهر النقاط المكتسبة فقط بعد اعتماد طلب التركيب وإضافتها إلى رصيدك.',
+      noTxTitle: 'لا توجد حركات نقاط حتى الآن', noTxBody: 'ستظهر هنا النقاط المكتسبة والمسحوبة.',
+      noFilter: 'لا توجد حركات بهذا النوع', showAll: 'عرض الكل',
+      errTitle: 'تعذر تحميل بيانات المحفظة', errBody: 'حدثت مشكلة أثناء جلب بياناتك. يرجى المحاولة مرة أخرى.', retry: 'إعادة المحاولة',
+      offline: 'أنت غير متصل · آخر تحديث 10:30 ص', refreshing: 'جارٍ التحديث…', loadingAria: 'جارٍ تحميل سجل النقاط',
+      sim: 'محاكاة', wdToast: 'محاكاة: تُفتح تفاصيل طلب السحب.'
+    };
+  }
+
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ar';
+    const rtl = lang === 'ar';
+    const t = this.strings(lang);
+    const st = this.state;
+    const rows = this.ledger(st.dataset, lang === 'en');
+    const n0 = (n) => Math.round(n).toLocaleString('en-US');
+    const L = {
+      earned: { tileBg: '#ecfdf5', ink: '#15803d', border: '#bbf7d0', sign: '+' },
+      reserved: { tileBg: '#fffbeb', ink: '#b45309', border: '#fde68a', sign: '' },
+      withdrawn: { tileBg: '#fef2f2', ink: '#b91c1c', border: '#fedede', sign: '−' },
+      returned: { tileBg: '#eef5ff', ink: '#004c9d', border: '#dcebff', sign: '+' }
+    };
+    const titleOf = (r) => r.kind === 'earned' ? t.title_.earned(r.what) : r.kind === 'reserved' ? t.title_.reserved(n0(r.sar)) : t.title_[r.kind]();
+    const decorate = (r) => ({
+      ...r, ...L[r.kind], title: titleOf(r), amount: L[r.kind].sign + n0(r.amount), typeLabel: t.type[r.kind],
+      date: t.fmt(r.at, false), refLabel: r.kind === 'earned' ? t.refClaim(r.ref) : t.refWd(r.ref),
+      isEarned: r.kind === 'earned', isReserved: r.kind === 'reserved', isWithdrawn: r.kind === 'withdrawn', isReturned: r.kind === 'returned'
+    });
+    const visible = rows.filter((r) => st.filter === 'all' || r.kind === st.filter).map(decorate);
+    const groups = [];
+    visible.forEach((r, i) => {
+      const key = r.at[0] + '-' + r.at[1];
+      let g = groups.find((x) => x.key === key);
+      if (!g) { g = { key, month: t.month(r.at[0], r.at[1]), items: [] }; groups.push(g); }
+      g.items.push({ ...r, aria: r.title + ', ' + r.amount + ', ' + r.date, open: () => this.setState({ open: r.id }) });
+    });
+    groups.forEach((g) => g.items.forEach((x, i) => { x.line = i === g.items.length - 1 ? '0' : '1px solid #f1f5f9'; }));
+
+    const dots = { earned: '#15803d', reserved: '#b45309', withdrawn: '#b91c1c', returned: '#004c9d' };
+    const chips = ['all', 'earned', 'reserved', 'withdrawn', 'returned'].map((k) => {
+      const sel = st.filter === k;
+      return { label: t.f[k], selected: sel ? 'true' : 'false', hasDot: k !== 'all', dot: sel ? '#ffffff' : dots[k],
+        bg: sel ? '#004c9d' : '#ffffff', ink: sel ? '#ffffff' : '#0f172a', border: sel ? '#004c9d' : '#e2e8f0',
+        pick: () => this.setState({ filter: k }) };
+    });
+
+    const r0 = rows.find((r) => r.id === st.open);
+    const d0 = r0 ? decorate(r0) : null;
+    const stInk = { credited: '#15803d', held: '#b45309', converted: '#334155', returned: '#004c9d', done: '#15803d' };
+    const tx = d0 ? {
+      ...d0, when: t.fmt(d0.at, true), status: t.st[d0.state], statusInk: stInk[d0.state],
+      statusLine: d0.kind === 'withdrawn' ? '1px solid #f1f5f9' : '0',
+      transferDate: d0.transferAt ? t.fmt(d0.transferAt.concat([0, 0]), false) : '',
+      bonusPct: d0.bonusPct != null ? d0.bonusPct + '%' : '', total: d0.kind === 'earned' ? t.total(n0(d0.amount)) : '',
+      isClaim: d0.kind === 'earned', isWithdrawal: d0.kind !== 'earned', wdAmount: d0.sar ? t.wdAmount(n0(d0.sar)) : '',
+      explain: t.explain[d0.kind]
+    } : { tileBg: '#ffffff', border: '#e2e8f0' };
+
+    const ready = st.view === 'ready';
+    return {
+      t, lang, dir: rtl ? 'rtl' : 'ltr', chevBack: rtl ? 'none' : 'scaleX(-1)', chev: rtl ? 'none' : 'scaleX(-1)', startAlign: rtl ? 'right' : 'left',
+      mainRef: (el) => { this._main = el; },
+      isLoading: st.view === 'loading', isError: st.view === 'error', busyAria: (st.view === 'loading' || st.refreshing) ? 'true' : 'false',
+      skRows: [1, 2, 3, 4, 5],
+      showChips: ready && rows.length > 0, chips,
+      groups: ready ? groups : [], noTx: ready && rows.length === 0, filterEmpty: ready && rows.length > 0 && visible.length === 0,
+      showNote: ready && visible.length > 0,
+      offline: st.offline && ready, refreshing: st.refreshing && ready,
+      hasTx: !!d0 && ready, tx,
+      closeTx: () => this.setState({ open: null }),
+      showAll: () => this.setState({ filter: 'all' }),
+      openWithdrawal: () => this.show(t.wdToast),
+      retry: () => { this.setState({ view: 'loading' }); clearTimeout(this._r); this._r = setTimeout(() => this.setState({ view: 'ready' }), 1200); },
+      onPDown: (e) => { this._py = (this._main && this._main.scrollTop <= 0) ? e.clientY : null; },
+      onPMove: (e) => {
+        if (this._py != null && e.clientY - this._py > 70 && !st.refreshing && ready) {
+          this._py = null; this.setState({ refreshing: true });
+          clearTimeout(this._f); this._f = setTimeout(() => this.setState({ refreshing: false }), 1400);
+        }
+      },
+      onPUp: () => { this._py = null; },
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>
