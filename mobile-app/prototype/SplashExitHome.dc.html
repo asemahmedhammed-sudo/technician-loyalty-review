@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#004c9d}
+a{color:#004c9d}
+button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #ffde00;outline-offset:2px}
+@keyframes mkDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mkDrop{0%{transform:translateY(-140px);opacity:0}55%{transform:translateY(0);opacity:1}75%{transform:translateY(-14px)}90%{transform:translateY(3px)}100%{transform:translateY(0);opacity:1}}
+@keyframes mkWord{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes mkLight{from{opacity:0}to{opacity:1}}
+@keyframes mkPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:0.7}}
+@keyframes mkUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.mk-draw{animation:mkDraw 350ms cubic-bezier(0.4,0,0.2,1) both}
+.mk-drop{animation:mkDrop 250ms 350ms cubic-bezier(0.3,0,0.3,1) both}
+.mk-word{animation:mkWord 300ms 600ms cubic-bezier(0.2,0,0,1) both}
+.mk-word0{animation:mkWord 300ms cubic-bezier(0.2,0,0,1) both}
+.mk-light0{animation:mkLight 300ms ease-out both}
+.mk-light{animation:mkLight 300ms 600ms ease-out both}
+.mk-pulse{animation:mkPulse 1200ms ease-in-out infinite}
+.mk-up{animation:mkUp 220ms ease-out both}
+.mk-exit{transition:transform 450ms cubic-bezier(0.4,0,0.2,1),opacity 450ms ease}
+.mk-exit-late{transition:opacity 150ms 350ms ease}
+@media (prefers-reduced-motion: reduce){.mk-draw,.mk-drop,.mk-word,.mk-word0,.mk-light,.mk-light0,.mk-pulse,.mk-up{animation:none !important}.mk-exit,.mk-exit-late{transition:none !important}}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #004c9d; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; color: #ffffff;">
+
+  <sc-if value="{{destHome}}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: #f8fafc;">
+      <div style="position: absolute; top: 0; inset-inline: 0; height: 340px; background: radial-gradient(120% 80% at 80% 10%, #1a6cc2 0%, #004c9d 45%, #002b5a 100%); border-radius: 0 0 28px 28px;"></div>
+      <div style="position: absolute; top: 300px; inset-inline: 16px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="height: 64px; border-radius: 16px; background: #ffffff; box-shadow: 0 1px 2px rgba(15,23,42,0.06);"></div>
+        <div style="height: 120px; border-radius: 16px; background: #ffffff; border: 1px solid #e2e8f0;"></div>
+        <div style="height: 96px; border-radius: 16px; background: #ffffff; border: 1px solid #e2e8f0;"></div>
+        <div style="height: 96px; border-radius: 16px; background: #ffffff; border: 1px solid #e2e8f0;"></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{destLogin}}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, #e3eefc 0%, #f3f8ff 45%, #ffffff 100%);">
+      <div class="mk-exit-late" style="position: absolute; top: 268px; inset-inline: 0; display: flex; justify-content: center; opacity: {{destLogoO}};">
+        <sc-if value="{{isAr}}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تاب باي" viewBox="0 -10 2073 625" style="display: block; width: 212px; height: 64px;"><g transform="translate(1561.6000000000001,0)"><rect width="512" height="512" rx="112" fill="#004C9D"/><path d="M148,396 L256,192 L364,396" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="106" r="40" fill="#FFDE00"/></g><g transform="translate(-568.32,90) scale(2.56)"><path d="M760,62 V100 H690" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="748" cy="34" r="10" fill="#004C9D"/><circle cx="772" cy="34" r="10" fill="#004C9D"/><path d="M690,100 V0" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M646,70 V88 Q646,100 634,100 H540 Q528,100 528,88 V78" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="587.0" cy="134" r="10" fill="#004C9D"/><path d="M432,62 V100 H362" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="432" cy="134" r="12" fill="#FFDE00"/><path d="M362,100 V0" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M318,64 V86 Q318,100 304,100 H264 Q244,100 244,120 Q244,140 264,140 H322" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="274" cy="176" r="10" fill="#004C9D"/><circle cx="298" cy="176" r="10" fill="#004C9D"/></g></svg></sc-if>
+        <sc-if value="{{isEn}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TAB PAY" viewBox="0 -30 2231 545" style="display: block; width: 262px; height: 64px;"><g><rect width="512" height="512" rx="112" fill="#004C9D"/><path d="M148,396 L256,192 L364,396" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="106" r="40" fill="#FFDE00"/></g><g transform="translate(640,128) scale(2.56)"><path d="M0,0 H64 M32,0 V100" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M96,100 L134,0 L172,100" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M204,0 V100 M204,0 H232 A24,24 0 0 1 232,48 H204 M204,48 H236 A26,26 0 0 1 236,100 H204" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M334,100 V0 H364 A27,27 0 0 1 364,54 H334" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M423,100 L461,0 L499,100" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="461" cy="-42" r="13" fill="#FFDE00"/><path d="M531,0 L566,50 L601,0 M566,50 V100" fill="none" stroke="#004C9D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></g></svg></sc-if>
+      </div>
+      <div style="position: absolute; top: 400px; inset-inline: 60px; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+        <span style="width: 220px; height: 22px; border-radius: 8px; background: #dbe6f3;"></span>
+        <span style="width: 260px; height: 12px; border-radius: 6px; background: #e8eef6;"></span>
+      </div>
+      <div style="position: absolute; bottom: 120px; inset-inline: 20px; display: flex; flex-direction: column; gap: 12px;">
+        <span style="height: 52px; border-radius: 12px; background: #ffffff; border: 1px solid #c7cdd4;"></span>
+        <span style="height: 52px; border-radius: 12px; background: #1f2937;"></span>
+      </div>
+    </div>
+  </sc-if>
+
+  <div aria-hidden="true" class="mk-exit" style="position: absolute; inset: 0; background: #004c9d; opacity: {{blueO}};">
+    <div class="{{lightCls}}" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.13) 0, rgba(255,255,255,0.05) 30%, rgba(255,255,255,0) 55%); opacity: {{lightO}};"></div>
+  </div>
+
+  <div role="img" aria-label="{{appName}}" class="mk-exit" style="position: absolute; top: 362px; left: 148px; width: 94px; height: 120px; transform: translate({{gx}}px, {{gy}}px) scale({{gs}}); transform-origin: center; opacity: {{groupO}};">
+    <span aria-hidden="true" class="mk-exit" style="position: absolute; top: -34px; left: -42px; width: 178px; height: 178px; border-radius: 40px; background: #004c9d; box-shadow: 0 0 0 2px rgba(255,255,255,0.15); opacity: {{tileO}};"></span>
+    <div aria-hidden="true" style="position: relative;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="100 40 312 400" style="display: block; width: 94px; height: 120px; overflow: visible;">
+            <path class="{{legCls}}" pathLength="1" d="M148,396 L256,192" fill="none" stroke="#FFFFFF" stroke-width="62" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 1 1; stroke-dashoffset: {{dash}};"></path>
+            <path class="{{legCls}}" pathLength="1" d="M364,396 L256,192" fill="none" stroke="#FFFFFF" stroke-width="62" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 1 1; stroke-dashoffset: {{dash}};"></path>
+            <circle class="{{dotCls}}" cx="256" cy="106" r="40" fill="#FFDE00" style="transform-box: fill-box; transform-origin: center; transform: translateY({{dotY}}px) scale({{dotScale}}); opacity: {{dotO}};"></circle>
+          </svg>
+    </div>
+    <div aria-hidden="true" class="{{wordCls}}" style="position: absolute; top: 148px; left: 50%; width: 140px; margin-left: -70px; display: flex; justify-content: center;">
+      <div class="mk-exit" style="opacity: {{wordO}}; transform: translateY({{wordY}}px);">
+        <sc-if value="{{isAr}}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تاب باي" viewBox="28 61 1406 506" style="display: block; width: 117px; height: 42px;"><g transform="translate(-568.32,90) scale(2.56)"><path d="M760,62 V100 H690" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="748" cy="34" r="10" fill="#FFFFFF"/><circle cx="772" cy="34" r="10" fill="#FFFFFF"/><path d="M690,100 V0" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M646,70 V88 Q646,100 634,100 H540 Q528,100 528,88 V78" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="587.0" cy="134" r="10" fill="#FFFFFF"/><path d="M432,62 V100 H362" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="432" cy="134" r="12" fill="#FFDE00"/><path d="M362,100 V0" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M318,64 V86 Q318,100 304,100 H264 Q244,100 244,120 Q244,140 264,140 H322" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="274" cy="176" r="10" fill="#FFFFFF"/><circle cx="298" cy="176" r="10" fill="#FFFFFF"/></g></svg></sc-if>
+        <sc-if value="{{isEn}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TAB PAY" viewBox="611 -13 1596 426" style="display: block; width: 116px; height: 31px;"><g transform="translate(640,128) scale(2.56)"><path d="M0,0 H64 M32,0 V100" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M96,100 L134,0 L172,100" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M204,0 V100 M204,0 H232 A24,24 0 0 1 232,48 H204 M204,48 H236 A26,26 0 0 1 236,100 H204" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M334,100 V0 H364 A27,27 0 0 1 364,54 H334" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M423,100 L461,0 L499,100" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="461" cy="-42" r="13" fill="#FFDE00"/><path d="M531,0 L566,50 L601,0 M566,50 V100" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></g></svg></sc-if>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+    <div role="alert" class="mk-up" style="position: absolute; bottom: 48px; inset-inline: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;">
+      <span style="display: flex; align-items: flex-start; gap: 8px; font-size: 15px; line-height: 24px; font-weight: 500; color: #ffffff;">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffde00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+        <span>{{t.errBody}}</span>
+      </span>
+      <button onClick="{{retry}}" style="width: 100%; height: 52px; border: 0; border-radius: 12px; background: #ffffff; color: #004c9d; font-size: 16px; line-height: 24px; font-weight: 700;">{{t.retry}}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showDone}}" hint-placeholder-val="{{ false }}">
+    <div class="mk-up" style="position: absolute; bottom: 24px; inset-inline: 16px; z-index: 5; background: #ffffff; color: #0f172a; border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 24px rgba(0,20,45,0.3);">
+      <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 700; color: #0f172a; background: #ffde00; border-radius: 6px; padding: 1px 6px;">{{t.sim}}</span>
+      <span style="flex-grow: 1; font-size: 13px; line-height: 20px;">{{doneMsg}}</span>
+      <button onClick="{{replay}}" style="flex-shrink: 0; min-height: 40px; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff; color: #0f172a; font-size: 13px; font-weight: 600; padding: 0 10px;">{{t.replay}}</button>
+      <a href="{{doneHref}}" style="flex-shrink: 0; min-height: 40px; display: flex; align-items: center; border-radius: 10px; background: #004c9d; color: #ffffff; font-size: 13px; font-weight: 700; padding: 0 12px; text-decoration: none;">{{t.open}}</a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["play","native","f1","f2","f3","loading","error","exitHome","exitLogin"],"default":"exitHome","section":"Prototype state"},"load":{"editor":"enum","options":["fast","slow","fail"],"default":"fast","section":"Prototype state"},"exit":{"editor":"enum","options":["home","login"],"default":"login","section":"Prototype state"},"platform":{"editor":"enum","options":["android","ios"],"default":"android","section":"Prototype state"},"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    const p = this.props || args[0] || {};
+    this.state = { phase: (p.stage ?? 'exitHome') === 'play' ? 'anim' : 'static', exitStep: 0, run: 1 };
+  }
+  componentDidMount() { if (this.state.phase === 'anim') this.sequence(); }
+  componentDidUpdate(prev) {
+    if (prev.stage !== this.props.stage || prev.load !== this.props.load || prev.exit !== this.props.exit || prev.platform !== this.props.platform) this.restart();
+  }
+  componentWillUnmount() { this.clear(); }
+  clear() { (this._ts || []).forEach(clearTimeout); this._ts = []; }
+  at(ms, fn) { this._ts = this._ts || []; this._ts.push(setTimeout(fn, ms)); }
+  restart() {
+    this.clear();
+    if ((this.props.stage ?? 'exitHome') !== 'play') { this.setState({ phase: 'static', exitStep: 0 }); return; }
+    this.setState({ phase: 'reset', exitStep: 0 });
+    this.at(40, () => { this.setState({ phase: 'anim' }); this.sequence(); });
+  }
+  sequence() {
+    const load = this.props.load ?? 'fast';
+    const end = (this.props.platform ?? 'android') === 'ios' ? 300 : 900;
+    const exit = () => { this.setState({ phase: 'exit', exitStep: 1 }); this.at(30, () => this.setState({ exitStep: 2 })); this.at(560, () => this.setState({ phase: 'done' })); };
+    this.at(end, () => {
+      if (load === 'fast') exit();
+      else this.setState({ phase: 'loading' });
+    });
+    if (load === 'slow') this.at(3000, exit);
+    if (load === 'fail') this.at(10000, () => this.setState({ phase: 'error' }));
+  }
+
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ar';
+    const rtl = lang === 'ar';
+    const t = rtl
+      ? { errBody: 'تعذّر تشغيل التطبيق. تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.', retry: 'إعادة المحاولة', sim: 'محاكاة', replay: 'إعادة التشغيل', open: 'فتح الشاشة', toHome: 'انتهى الانتقال إلى الرئيسية', toLogin: 'انتهى الانتقال إلى تسجيل الدخول' }
+      : { errBody: 'Couldn’t start the app. Check your internet connection and try again.', retry: 'Try again', sim: 'Simulated', replay: 'Replay', open: 'Open screen', toHome: 'Handed off to Home', toLogin: 'Handed off to Login' };
+    const st = this.state;
+    const stage = this.props.stage ?? 'exitHome';
+    const exitTo = this.props.exit ?? 'login';
+    const dx = rtl ? 80 : -105;
+    const fin = { dash: 0, dotY: 0, dotScale: 1, dotO: 1, wordO: 1, wordY: 0, lightO: 1, blueO: 1, gx: 0, gy: 0, gs: 1, tileO: 0, groupO: 1, dest: null, destLogoO: 0 };
+    const frames = {
+      native: { ...fin, wordO: 0, wordY: 10, lightO: 0 },
+      f1: { ...fin, dash: 0.5, dotO: 0, dotY: -140, wordO: 0, wordY: 10, lightO: 0 },
+      f2: { ...fin, dotY: -10, wordO: 0, wordY: 10, lightO: 0 },
+      f3: fin, loading: fin, error: fin,
+      exitHome: { ...fin, dest: 'home', blueO: 0.45, gs: 0.94, groupO: 0.55 },
+      exitLogin: { ...fin, dest: 'login', blueO: 0.5, gx: dx / 2, gy: -61, gs: 0.65, tileO: 0.5, wordO: 0.3 }
+    };
+    let v, legCls = '', dotCls = '', wordCls = '', lightCls = '';
+    if (stage !== 'play') {
+      v = frames[stage] || fin;
+      if (stage === 'loading') dotCls = 'mk-pulse';
+    } else if (st.phase === 'reset') {
+      v = (this.props.platform ?? 'android') === 'ios' ? { ...fin, wordO: 0, lightO: 0 } : { ...fin, dash: 1, dotO: 0, wordO: 0, lightO: 0 };
+    } else {
+      v = { ...fin };
+      const ios = (this.props.platform ?? 'android') === 'ios';
+      legCls = ios ? '' : 'mk-draw'; dotCls = st.phase === 'loading' ? 'mk-pulse' : ios ? '' : 'mk-drop'; wordCls = ios ? 'mk-word0' : 'mk-word'; lightCls = ios ? 'mk-light0' : 'mk-light';
+      if (st.phase === 'exit' || st.phase === 'done') {
+        dotCls = '';
+        v.dest = exitTo;
+        if (st.exitStep >= 2 || st.phase === 'done') {
+          v = exitTo === 'home'
+            ? { ...v, blueO: 0, gs: 0.88, groupO: 0, destLogoO: 0 }
+            : { ...v, blueO: 0, gx: dx, gy: -122, gs: 0.3, tileO: 1, wordO: 0, groupO: 0, destLogoO: 1 };
+        }
+      }
+    }
+    return {
+      t, lang, dir: rtl ? 'rtl' : 'ltr', isAr: rtl, isEn: !rtl, appName: rtl ? 'تاب باي' : 'TAB PAY',
+      legCls, dotCls, wordCls, lightCls,
+      dash: v.dash, dotY: v.dotY, dotScale: v.dotScale, dotO: v.dotO, wordO: v.wordO, wordY: v.wordY, lightO: v.lightO, blueO: v.blueO,
+      gx: v.gx, gy: v.gy, gs: v.gs, tileO: v.tileO, groupO: v.groupO,
+      destHome: v.dest === 'home', destLogin: v.dest === 'login', destLogoO: v.destLogoO,
+      isError: stage === 'error' || st.phase === 'error',
+      showDone: st.phase === 'done', doneMsg: exitTo === 'home' ? t.toHome : t.toLogin, doneHref: exitTo === 'home' ? 'Main.dc.html' : 'Login.dc.html',
+      replay: () => this.restart(), retry: () => this.restart()
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#004c9d}
+a{color:#004c9d}
+button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+button:active:not(:disabled){transform:scale(0.98)}
+button:focus-visible,a:focus-visible{outline:3px solid #ffde00;outline-offset:3px}
+@keyframes mkSpin{to{transform:rotate(360deg)}}
+@keyframes mkPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:0.7}}
+@keyframes mkUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.mk-spin{animation:mkSpin 800ms linear infinite}
+.mk-pulse{animation:mkPulse 1200ms ease-in-out infinite}
+.mk-up{animation:mkUp 220ms ease-out both}
+@media (prefers-reduced-motion: reduce){.mk-spin,.mk-pulse,.mk-up{animation:none !important}}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #004c9d; color: #ffffff; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 72px 28px 48px; box-sizing: border-box; text-align: center;">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 44%, rgba(255,255,255,0.10) 0, rgba(255,255,255,0) 50%); pointer-events: none;"></div>
+
+  <div role="img" aria-label="{{appName}}" style="position: relative; display: flex; align-items: center; gap: 8px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="100 40 312 400" style="display: block; width: 25px; height: 32px; overflow: visible;">
+      <path d="M148,396 L256,192 L364,396" fill="none" stroke="#FFFFFF" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle class="{{dotCls}}" cx="256" cy="106" r="{{dotR}}" fill="{{dotFill}}" stroke="{{dotStroke}}" stroke-width="{{dotSW}}" style="transform-box: fill-box; transform-origin: center;"></circle>
+    </svg>
+    <sc-if value="{{isAr}}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تاب باي" viewBox="28 61 1406 506" style="display: block; width: 67px; height: 24px;"><g transform="translate(-568.32,90) scale(2.56)"><path d="M760,62 V100 H690" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="748" cy="34" r="10" fill="#FFFFFF"/><circle cx="772" cy="34" r="10" fill="#FFFFFF"/><path d="M690,100 V0" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M646,70 V88 Q646,100 634,100 H540 Q528,100 528,88 V78" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="587.0" cy="134" r="10" fill="#FFFFFF"/><path d="M432,62 V100 H362" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="432" cy="134" r="12" fill="#FFDE00"/><path d="M362,100 V0" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M318,64 V86 Q318,100 304,100 H264 Q244,100 244,120 Q244,140 264,140 H322" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="274" cy="176" r="10" fill="#FFFFFF"/><circle cx="298" cy="176" r="10" fill="#FFFFFF"/></g></svg></sc-if>
+    <sc-if value="{{isEn}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TAB PAY" viewBox="611 -13 1596 426" style="display: block; width: 68px; height: 18px;"><g transform="translate(640,128) scale(2.56)"><path d="M0,0 H64 M32,0 V100" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M96,100 L134,0 L172,100" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M204,0 V100 M204,0 H232 A24,24 0 0 1 232,48 H204 M204,48 H236 A26,26 0 0 1 236,100 H204" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M334,100 V0 H364 A27,27 0 0 1 364,54 H334" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M423,100 L461,0 L499,100" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="461" cy="-42" r="13" fill="#FFDE00"/><path d="M531,0 L566,50 L601,0 M566,50 V100" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></g></svg></sc-if>
+  </div>
+
+  <div style="position: relative; flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 100%;">
+    <span aria-hidden="true" style="width: 96px; height: 96px; border-radius: 9999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{icon}}"></path></svg>
+    </span>
+    <h1 style="margin: 0; font-size: 22px; line-height: 34px; font-weight: 700;">{{title}}</h1>
+    <p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 24px; color: rgba(255,255,255,0.85);">{{body}}</p>
+    <sc-if value="{{hasEta}}" hint-placeholder-val="{{ false }}">
+      <span style="display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 13px; line-height: 20px; font-weight: 600; color: #ffffff; background: rgba(255,255,255,0.12); border-radius: 9999px; padding: 4px 12px;">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        <span>{{t.eta}}</span>
+      </span>
+    </sc-if>
+  </div>
+
+  <button onClick="{{action}}" disabled="{{busy}}" aria-busy="{{busyAria}}" style="position: relative; width: 100%; height: 52px; border: 0; border-radius: 9999px; background: #ffffff; color: #004c9d; font-size: 16px; line-height: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px;">
+    <sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="mk-spin" style="width: 20px; height: 20px; border-radius: 9999px; border: 2.5px solid #cfe0f5; border-top-color: #004c9d; box-sizing: border-box;"></span></sc-if>
+    <span>{{btnLabel}}</span>
+  </button>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="mk-up" style="position: absolute; bottom: 116px; inset-inline: 16px; background: #ffffff; color: #0f172a; border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; text-align: start; box-shadow: 0 10px 24px rgba(0,20,45,0.3);">
+      <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 700; color: #0f172a; background: #ffde00; border-radius: 6px; padding: 1px 6px;">{{t.sim}}</span>
+      <span style="flex-grow: 1; font-size: 13px; line-height: 20px;">{{toast}}</span>
+      <sc-if value="{{hasGo}}" hint-placeholder-val="{{ false }}">
+        <a href="{{goHref}}" style="flex-shrink: 0; min-height: 40px; display: flex; align-items: center; border-radius: 10px; background: #004c9d; color: #ffffff; font-size: 13px; font-weight: 700; padding: 0 12px; text-decoration: none;">{{t.go}}</a>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["offline","update","maintenance","maintenanceEta","backendFail","retrying"],"default":"update","section":"Prototype state"},"retryResult":{"editor":"enum","options":["success","fail"],"default":"success","section":"Prototype state"},"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Prototype state"},"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    const p = this.props || args[0] || {};
+    this.state = this.initial(p.stage ?? 'update');
+  }
+  initial(stage) {
+    return stage === 'retrying' ? { kind: 'backendFail', busy: true, toast: '', go: false } : { kind: stage, busy: false, toast: '', go: false };
+  }
+  componentDidUpdate(prev) { if (prev.stage !== this.props.stage) { clearTimeout(this._r); this.setState(this.initial(this.props.stage ?? 'update')); } }
+  componentWillUnmount() { clearTimeout(this._r); clearTimeout(this._t); }
+  retry() {
+    if (this.state.busy) return;
+    this.setState({ busy: true, toast: '', go: false });
+    clearTimeout(this._r);
+    this._r = setTimeout(() => {
+      if ((this.props.retryResult ?? 'success') === 'success') this.setState({ busy: false, toast: this.t().ok, go: true });
+      else this.setState({ busy: false });
+    }, 1600);
+  }
+  t() {
+    const en = this.props.lang === 'en';
+    return en ? {
+      offlineT: 'No internet connection', offlineB: 'Check your internet connection and try again.',
+      updateT: 'An update is required', updateB: 'Please update TAB PAY to the latest version to continue.',
+      maintT: 'We’re improving our services', maintB: 'The service is temporarily unavailable. Please try again later.', eta: 'Expected back: 4:00 AM',
+      failT: 'The app can’t start right now', failB: 'Something went wrong while connecting to the service. Try again.',
+      retry: 'Try again', update: 'Update app', retrying: 'Trying again...', sim: 'Simulated', go: 'Continue',
+      ok: 'Connected → routing to the right screen', storeIos: 'Opens the App Store', storeAndroid: 'Opens Google Play'
+    } : {
+      offlineT: 'لا يوجد اتصال بالإنترنت', offlineB: 'تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.',
+      updateT: 'يتطلب التطبيق تحديثًا', updateB: 'يرجى تحديث تاب باي إلى أحدث إصدار للمتابعة.',
+      maintT: 'نعمل على تحسين خدماتنا', maintB: 'الخدمة غير متاحة مؤقتًا. يرجى المحاولة لاحقًا.', eta: 'متوقع العودة: 4:00 ص',
+      failT: 'تعذر تشغيل التطبيق حاليًا', failB: 'حدثت مشكلة أثناء الاتصال بالخدمة. حاول مرة أخرى.',
+      retry: 'إعادة المحاولة', update: 'تحديث التطبيق', retrying: 'جارٍ المحاولة...', sim: 'محاكاة', go: 'متابعة',
+      ok: 'تم الاتصال ← التوجيه إلى الشاشة المناسبة', storeIos: 'يفتح App Store', storeAndroid: 'يفتح Google Play'
+    };
+  }
+  renderVals() {
+    const t = this.t();
+    const rtl = this.props.lang !== 'en';
+    const st = this.state;
+    const ios = (this.props.platform ?? 'ios') === 'ios';
+    const icons = {
+      offline: 'M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5a15 15 0 0 1 11.3 3.8M5 12.5a10 10 0 0 1 5.2-2.7M16.8 10.7A10 10 0 0 1 19 12.5M8.5 16a5 5 0 0 1 7 0M12 20h.01M2 2l20 20',
+      update: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 15V8M9 11l3-3 3 3M10 18h4',
+      maintenance: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z',
+      backendFail: 'M12 3l9.5 16.5h-19zM12 10v4M12 17h.01'
+    };
+    const k = st.kind === 'maintenanceEta' ? 'maintenance' : st.kind;
+    const copy = { offline: [t.offlineT, t.offlineB], update: [t.updateT, t.updateB], maintenance: [t.maintT, t.maintB], backendFail: [t.failT, t.failB] }[k] || [t.failT, t.failB];
+    const ok = k === 'update' || st.busy || st.go;
+    return {
+      t, lang: rtl ? 'ar' : 'en', dir: rtl ? 'rtl' : 'ltr', isAr: rtl, isEn: !rtl, appName: rtl ? 'تاب باي' : 'TAB PAY',
+      icon: icons[k] || icons.backendFail, title: copy[0], body: copy[1], hasEta: st.kind === 'maintenanceEta',
+      dotFill: ok ? '#FFDE00' : 'none', dotStroke: ok ? 'none' : '#94a3b8', dotSW: ok ? 0 : 18, dotR: ok ? 40 : 34, dotCls: st.busy ? 'mk-pulse' : '',
+      busy: st.busy, busyAria: st.busy ? 'true' : 'false',
+      btnLabel: st.busy ? t.retrying : k === 'update' ? t.update : t.retry,
+      hasToast: !!st.toast, toast: st.toast, hasGo: st.go, goHref: 'Main.dc.html',
+      action: () => {
+        if (k === 'update') { clearTimeout(this._t); this.setState({ toast: ios ? t.storeIos : t.storeAndroid, go: false }); this._t = setTimeout(() => this.setState({ toast: '' }), 2600); }
+        else this.retry();
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

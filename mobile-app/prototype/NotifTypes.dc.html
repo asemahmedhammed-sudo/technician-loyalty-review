@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#f8fafc}
+a{color:#004c9d}a:hover{color:#003a78}
+a:focus-visible,button:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 2560px; box-sizing: border-box; padding: 32px 0 32px; background: #f8fafc; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 18px;">
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 4px;">
+    <h1 style="margin: 0; font-size: 22px; line-height: 32px; font-weight: 700;">{{t.title}}</h1>
+    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #475569;">{{t.sub}}</p>
+  </div>
+
+  <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+    <section style="display: flex; flex-direction: column;">
+      <h2 style="margin: 0; padding: 0 16px 6px; font-size: 14px; line-height: 20px; font-weight: 700; color: #475569;">{{g.label}}</h2>
+      <div style="background: #ffffff; border-block: 1px solid #e2e8f0;">
+        <sc-for list="{{g.items}}" as="n" hint-placeholder-count="4">
+          <a href="{{n.href}}" aria-label="{{n.aria}}" style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eef2f6; color: #0f172a; text-decoration: none;">
+            <span aria-hidden="true" style="flex-shrink: 0; width: 42px; height: 42px; border-radius: 9999px; background: {{n.tileBg}}; color: {{n.tileInk}}; display: flex; align-items: center; justify-content: center;">
+              <sc-if value="{{n.iSuccess}}" hint-placeholder-val="{{ true }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+              <sc-if value="{{n.iFail}}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"></path></svg></sc-if>
+              <sc-if value="{{n.iInfo}}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></sc-if>
+              <sc-if value="{{n.iClock}}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></sc-if>
+              <sc-if value="{{n.iOffer}}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg></sc-if>
+              <sc-if value="{{n.iCrown}}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l4 10h12l4-10-6 4-4-7-4 7z"></path></svg></sc-if>
+              <sc-if value="{{n.iShield}}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 8v4M12 15h.01"></path></svg></sc-if>
+              <sc-if value="{{n.iMega}}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"></path></svg></sc-if>
+              <sc-if value="{{n.iDownload}}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg></sc-if>
+              <sc-if value="{{n.iKey}}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 7.7-1.5"></path></svg></sc-if>
+            </span>
+            <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
+              <span style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <span style="font-size: 11px; line-height: 16px; font-weight: 700; color: #64748b;">#{{n.num}}</span>
+                <span style="font-size: 14px; line-height: 20px; font-weight: 700;">{{n.title}}</span>
+                <sc-if value="{{n.hasLevel}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; line-height: 16px; font-weight: 700; color: #78350f; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 0 6px;">{{n.level}}</span></sc-if>
+                <sc-if value="{{n.optional}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; line-height: 16px; font-weight: 600; color: #475569; background: #f1f5f9; border-radius: 6px; padding: 0 6px;">{{t.optional}}</span></sc-if>
+              </span>
+              <span style="font-size: 13px; line-height: 20px; color: #475569;">{{n.body}}</span>
+              <span style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px;">
+                <span style="font-size: 11px; line-height: 16px; font-weight: 700; color: {{n.toneInk}}; background: {{n.toneBg}}; border-radius: 6px; padding: 1px 6px;">{{n.toneLabel}}</span>
+                <span style="display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: #004c9d;">
+                  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform: {{flip}};"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+                  <span>{{n.dest}}</span>
+                </span>
+              </span>
+            </span>
+            <sc-if value="{{n.thumb}}" hint-placeholder-val="{{ false }}">
+              <span aria-hidden="true" style="flex-shrink: 0; position: relative; width: 60px; height: 30px; border-radius: 8px; overflow: hidden; background: linear-gradient(160deg, #0f3d70 0%, #1e5fa8 55%, #7fa5ce 100%); align-self: center;">
+                <span style="position: absolute; top: 3px; inset-inline-end: 4px; width: 24px; height: 24px; border-radius: 9999px; background: radial-gradient(circle, #1f2937 0 30%, #374151 31% 62%, #111827 63% 92%, transparent 93%);"></span>
+              </span>
+            </sc-if>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+  </sc-for>
+
+  <section aria-labelledby="mk-merge" style="margin: 0 16px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+    <h2 id="mk-merge" style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 700;">{{t.mergeTitle}}</h2>
+    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #475569;">{{t.mergeBody}}</p>
+    <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #64748b;">{{t.onPhone}}</span>
+    <div style="border-radius: 18px; padding: 10px; background: linear-gradient(160deg, #1e293b 0%, #334155 100%);">
+      <div style="display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.9); border-radius: 14px; padding: 10px 12px;">
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 512 512" style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 9px; display: block; overflow: hidden;"><rect width="512" height="512" rx="0" fill="#004C9D"/><path d="M148,396 L256,192 L364,396" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="106" r="40" fill="#FFDE00"/></svg>
+        <span style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 11px; line-height: 16px; color: #475569;"><span style="font-weight: 600;">{{appName}}</span><span>{{t.now}}</span></span>
+          <span style="font-size: 14px; line-height: 20px; font-weight: 700;">{{t.mergedPush}}</span>
+        </span>
+      </div>
+    </div>
+    <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #64748b;">{{t.inInbox}}</span>
+    <div style="border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+      <a href="RequestDetailsApproved.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #eef5ff; border-bottom: 1px solid #dcebff; color: #0f172a; text-decoration: none;">
+        <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9999px; background: #ecfdf5; color: #15803d; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+        <span style="flex-grow: 1; font-size: 14px; line-height: 20px; font-weight: 700;">{{t.row2}}</span>
+        <span style="font-size: 11px; line-height: 16px; font-weight: 700; color: #64748b;">#2</span>
+      </a>
+      <a href="PointsTxEarned.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #eef5ff; color: #0f172a; text-decoration: none;">
+        <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9999px; background: #ecfdf5; color: #15803d; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+        <span style="flex-grow: 1; font-size: 14px; line-height: 20px; font-weight: 700;">{{t.row5}}</span>
+        <span style="font-size: 11px; line-height: 16px; font-weight: 700; color: #64748b;">#5</span>
+      </a>
+    </div>
+  </section>
+
+  <a href="NotifUnavailable.dc.html" style="margin: 0 16px; display: flex; align-items: center; gap: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; color: #0f172a; text-decoration: none;">
+    <span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 9999px; background: #f1f5f9; color: #64748b; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M3 3l18 18"></path></svg></span>
+    <span style="display: flex; flex-direction: column; gap: 2px;">
+      <span style="font-size: 14px; line-height: 20px; font-weight: 700;">{{t.errTitle}}</span>
+      <span style="font-size: 12px; line-height: 18px; color: #475569;">{{t.errBody}}</span>
+    </span>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":2560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ar';
+    const en = lang === 'en';
+    const t = en ? {
+      title: 'Notification types & destinations', sub: 'One example row per type, with the exact screen it opens. Tap a row to open its destination.',
+      optional: 'Optional', mergeTitle: 'Merge rule', mergeBody: 'When a claim is approved and its points are credited together, the phone gets one push, while the inbox keeps both events as separate rows.',
+      onPhone: 'On the phone (one push)', inInbox: 'In the inbox (two rows)', now: 'now',
+      mergedPush: 'Your request was approved and 11 points were added', row2: 'Installation request approved', row5: '11 points added',
+      errTitle: 'If the destination is gone', errBody: '“Notification unavailable” screen with a back button.',
+      cat: { claims: 'My requests', wallet: 'Wallet', offers: 'Offers', system: 'System' },
+      tone: { success: 'Success', fail: 'Failed', attention: 'Needs attention', info: 'Info', system: 'System' }
+    } : {
+      title: 'أنواع الإشعارات ووجهاتها', sub: 'صف واحد لكل نوع مع الشاشة التي يفتحها بالضبط. اضغط على الصف لفتح وجهته.',
+      optional: 'اختياري', mergeTitle: 'قاعدة الدمج', mergeBody: 'عند اعتماد الطلب وإضافة نقاطه معًا، يصل إلى الجوال إشعار واحد فقط، بينما يحتفظ صندوق الإشعارات بالحدثين كصفين منفصلين.',
+      onPhone: 'على الجوال (إشعار واحد)', inInbox: 'في صندوق الإشعارات (صفّان)', now: 'الآن',
+      mergedPush: 'تم اعتماد طلبك وإضافة 11 نقطة', row2: 'تم اعتماد طلب التركيب', row5: 'تمت إضافة 11 نقطة',
+      errTitle: 'إذا لم تعد الوجهة متاحة', errBody: 'شاشة «الإشعار غير متاح» مع زر للعودة.',
+      cat: { claims: 'طلباتي', wallet: 'المحفظة', offers: 'العروض', system: 'النظام' },
+      tone: { success: 'نجاح', fail: 'تعذّر', attention: 'يحتاج انتباهك', info: 'معلومة', system: 'النظام' }
+    };
+    const T = {
+      success: ['#ecfdf5', '#15803d', '#ecfdf5', '#065f46'], fail: ['#fef2f2', '#b91c1c', '#fef2f2', '#b91c1c'],
+      attention: ['#fffbeb', '#b45309', '#fffbeb', '#78350f'], info: ['#eef5ff', '#004c9d', '#eef5ff', '#002b5a'], system: ['#f1f5f9', '#475569', '#f1f5f9', '#334155']
+    };
+    const R = (num, cat, tone, icon, title, body, dest, href, extra) => ({ num, cat, tone, icon, title, body, dest, href, ...(extra || {}) });
+    const rows = en ? [
+      R(1, 'claims', 'info', 'clock', 'Installation request submitted', 'Your request is under review and the reward code is reserved.', 'Request details', 'RequestDetailsReview.dc.html'),
+      R(2, 'claims', 'success', 'success', 'Installation request approved', 'Brake pads · Request MK7F92', 'Request details', 'RequestDetailsApproved.dc.html'),
+      R(3, 'claims', 'fail', 'fail', 'Installation request couldn’t be approved', 'See the rejection reason.', 'Request details · rejection reason', 'RequestDetailsRejected.dc.html'),
+      R(4, 'claims', 'info', 'key', 'Reward code released', 'The code can be used in a new request.', 'Request details · code status', 'RequestDetailsCodeReleased.dc.html'),
+      R(5, 'wallet', 'success', 'success', '11 points added', 'From an approved installation request.', 'Transaction details', 'PointsTxEarned.dc.html'),
+      R(6, 'wallet', 'success', 'success', 'You can now withdraw your reward', 'Your balance reached SAR 61.', 'Withdraw', 'Withdraw.dc.html'),
+      R(7, 'wallet', 'info', 'clock', 'Withdrawal request sent', 'SAR 50 · awaiting transfer', 'Withdrawal details', 'WithdrawReqPending.dc.html'),
+      R(8, 'wallet', 'success', 'success', 'SAR 50 transferred to STC Pay', '05•••••789 · Ref. STC-88412907', 'Withdrawal details', 'WithdrawReqDone.dc.html'),
+      R(9, 'wallet', 'fail', 'fail', 'Withdrawal couldn’t be completed', '183 points were returned to your balance.', 'Withdrawal details', 'WithdrawReqFailed.dc.html'),
+      R(10, 'wallet', 'info', 'info', 'You’re close to Silver', 'Only 90 points to go.', 'Levels', 'TierNearing.dc.html', { optional: true }),
+      R(11, 'wallet', 'success', 'crown', 'Congratulations! You’ve been upgraded to Silver', '+20% on every product’s points.', 'Upgrade celebration (shown once)', 'TierUpgrade.dc.html'),
+      R(12, 'offers', 'info', 'offer', 'New offer: Atlas filters', 'Open the offer to see the details.', 'Offer preview', 'OffersPreview.dc.html', { thumb: true }),
+      R(13, 'offers', 'attention', 'clock', '2 days left on the Atlas filters offer', 'Open the offer before it ends.', 'Offer preview', 'OffersPreviewSoon.dc.html'),
+      R(14, 'system', 'system', 'mega', 'Scheduled maintenance tonight', 'The app may be unavailable from 1:00 to 3:00 AM.', 'Announcement details', 'NotifAnnouncement.dc.html', { level: 'Important' }),
+      R(15, 'system', 'attention', 'shield', 'STC Pay number updated', 'If you didn’t make this change, contact support.', 'Profile', 'Profile.dc.html'),
+      R(16, 'system', 'system', 'download', 'New app update', 'Update for the latest improvements.', 'App store page', 'NotifTypes.dc.html')
+    ] : [
+      R(1, 'claims', 'info', 'clock', 'تم إرسال طلب التركيب', 'طلبك قيد المراجعة، وتم حجز كود المكافأة.', 'تفاصيل الطلب', 'RequestDetailsReview.dc.html'),
+      R(2, 'claims', 'success', 'success', 'تم اعتماد طلب التركيب', 'فحمات فرامل · طلب MK7F92', 'تفاصيل الطلب', 'RequestDetailsApproved.dc.html'),
+      R(3, 'claims', 'fail', 'fail', 'تعذّر اعتماد طلب التركيب', 'اطّلع على سبب الرفض.', 'تفاصيل الطلب · سبب الرفض', 'RequestDetailsRejected.dc.html'),
+      R(4, 'claims', 'info', 'key', 'تم تحرير كود المكافأة', 'يمكن استخدام الكود في طلب جديد.', 'تفاصيل الطلب · حالة الكود', 'RequestDetailsCodeReleased.dc.html'),
+      R(5, 'wallet', 'success', 'success', 'تمت إضافة 11 نقطة', 'من طلب تركيب معتمد.', 'تفاصيل الحركة', 'PointsTxEarned.dc.html'),
+      R(6, 'wallet', 'success', 'success', 'أصبح بإمكانك سحب مكافأتك', 'رصيدك وصل إلى 61 ر.س.', 'سحب المكافأة', 'Withdraw.dc.html'),
+      R(7, 'wallet', 'info', 'clock', 'تم إرسال طلب السحب', '50 ر.س · بانتظار التحويل', 'تفاصيل طلب السحب', 'WithdrawReqPending.dc.html'),
+      R(8, 'wallet', 'success', 'success', 'تم تحويل 50 ر.س إلى STC Pay', '05•••••789 · مرجع STC-88412907', 'تفاصيل طلب السحب', 'WithdrawReqDone.dc.html'),
+      R(9, 'wallet', 'fail', 'fail', 'تعذّر تنفيذ طلب السحب', 'تمت إعادة 183 نقطة إلى رصيدك.', 'تفاصيل طلب السحب', 'WithdrawReqFailed.dc.html'),
+      R(10, 'wallet', 'info', 'info', 'أنت قريب من فضي', 'باقي 90 نقطة فقط.', 'المستويات', 'TierNearing.dc.html', { optional: true }),
+      R(11, 'wallet', 'success', 'crown', 'مبروك! تمت ترقيتك إلى فضي', '+20% على نقاط كل منتج.', 'احتفال الترقية (مرة واحدة)', 'TierUpgrade.dc.html'),
+      R(12, 'offers', 'info', 'offer', 'عرض جديد: فلاتر أطلس', 'افتح العرض لمعرفة التفاصيل.', 'معاينة العرض', 'OffersPreview.dc.html', { thumb: true }),
+      R(13, 'offers', 'attention', 'clock', 'باقي يومين على انتهاء عرض فلاتر أطلس', 'افتح العرض قبل انتهائه.', 'معاينة العرض', 'OffersPreviewSoon.dc.html'),
+      R(14, 'system', 'system', 'mega', 'صيانة مجدولة الليلة', 'قد يتوقف التطبيق من 1:00 حتى 3:00 ص.', 'تفاصيل الإعلان', 'NotifAnnouncement.dc.html', { level: 'مهم' }),
+      R(15, 'system', 'attention', 'shield', 'تم تحديث رقم STC Pay', 'إذا لم تقم بهذا التغيير تواصل مع الدعم.', 'الملف والإعدادات', 'Profile.dc.html'),
+      R(16, 'system', 'system', 'download', 'تحديث جديد للتطبيق', 'حدّث التطبيق للحصول على أحدث التحسينات.', 'صفحة التطبيق في المتجر', 'NotifTypes.dc.html')
+    ];
+    const deco = (r) => ({ ...r, tileBg: T[r.tone][0], tileInk: T[r.tone][1], toneBg: T[r.tone][2], toneInk: T[r.tone][3], toneLabel: t.tone[r.tone],
+      iSuccess: r.icon === 'success', iFail: r.icon === 'fail', iInfo: r.icon === 'info', iClock: r.icon === 'clock', iOffer: r.icon === 'offer', iCrown: r.icon === 'crown',
+      iShield: r.icon === 'shield', iMega: r.icon === 'mega', iDownload: r.icon === 'download', iKey: r.icon === 'key',
+      hasLevel: !!r.level, optional: !!r.optional, thumb: !!r.thumb, aria: r.title + '. ' + r.dest });
+    const groups = ['claims', 'wallet', 'offers', 'system'].map((c) => ({ label: t.cat[c], items: rows.filter((r) => r.cat === c).map(deco) }));
+    return { t, lang, appName: en ? 'TAB PAY' : 'تاب باي', dir: en ? 'ltr' : 'rtl', flip: en ? 'scaleX(-1)' : 'none', groups };
+  }
+}
+</script>
+</body>
+</html>

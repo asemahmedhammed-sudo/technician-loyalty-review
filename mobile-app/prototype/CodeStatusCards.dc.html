@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#f8fafc}
+a{color:#004c9d}a:hover{color:#003a78}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 640px; box-sizing: border-box; padding: 24px 16px; background: #f8fafc; color: #0f172a; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 14px;">
+  <div style="display: flex; flex-direction: column; gap: 4px;">
+    <h1 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.title}}</h1>
+    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #475569;">{{t.sub}}</p>
+  </div>
+  <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #64748b;">{{c.when}}</span>
+      <section style="background: {{c.bg}}; border: 1px solid {{c.border}}; border-radius: 12px; padding: 12px; display: flex; align-items: flex-start; gap: 12px;">
+        <span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; background: #ffffff; border: 1px solid {{c.border}}; color: {{c.ink}}; display: flex; align-items: center; justify-content: center;">
+          <sc-if value="{{c.lock}}" hint-placeholder-val="{{ true }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          </sc-if>
+          <sc-if value="{{c.unlock}}" hint-placeholder-val="{{ false }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 7.7-1.5"></path></svg>
+          </sc-if>
+          <sc-if value="{{c.clock}}" hint-placeholder-val="{{ false }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          </sc-if>
+        </span>
+        <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #475569;">{{t.cardTitle}}</span>
+          <h2 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: {{c.titleInk}};">{{c.title}}</h2>
+          <sc-if value="{{c.hasNote}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 12px; line-height: 18px; color: #475569;">{{c.note}}</span>
+          </sc-if>
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: #475569; margin-top: 2px;">
+            <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #0f172a;">MKR-••••-7Q2F</span>
+            <span aria-hidden="true">·</span>
+            <span>{{t.hidden}}</span>
+          </span>
+        </div>
+      </section>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"$preview":{"width":390,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ar';
+    const en = lang === 'en';
+    const t = en
+      ? { title: 'Reward code status · 4 variants', sub: 'Always separate from the claim status. Shows only what the system returns.', cardTitle: 'Reward code status', hidden: 'Full code hidden for protection' }
+      : { title: 'حالة كود المكافأة · 4 حالات', sub: 'منفصلة دائمًا عن حالة الطلب، وتعرض فقط ما يرجعه النظام.', cardTitle: 'حالة كود المكافأة', hidden: 'الرمز الكامل مخفي للحماية' };
+    const base = { lock: false, unlock: false, clock: false, hasNote: false, note: '' };
+    const cards = [
+      { ...base, lock: true, when: en ? 'Pending request' : 'طلب قيد المراجعة', title: en ? 'The code is reserved for this request' : 'تم حجز الكود لهذا الطلب', bg: '#eef5ff', border: '#dcebff', ink: '#004c9d', titleInk: '#002b5a' },
+      { ...base, unlock: true, hasNote: true, when: en ? 'Released by the system' : 'حرّره النظام', title: en ? 'The code was released' : 'تم تحرير الكود', note: en ? 'The code can be used in a new request' : 'يمكن استخدام الكود في طلب جديد', bg: '#ecfdf5', border: '#bbf7d0', ink: '#15803d', titleInk: '#065f46' },
+      { ...base, lock: true, hasNote: true, when: en ? 'Still held (e.g. after a rejection)' : 'ما زال محجوزًا (مثل بعد الرفض)', title: en ? 'The code is still reserved' : 'الكود ما زال محجوزًا', note: en ? 'The code can’t be used in another request right now' : 'لا يمكن استخدام الكود في طلب آخر حاليًا', bg: '#fffbeb', border: '#fde68a', ink: '#b45309', titleInk: '#78350f' },
+      { ...base, clock: true, when: en ? 'Decision pending' : 'القرار لم يُتخذ بعد', title: en ? 'Awaiting a decision on the code reservation' : 'بانتظار قرار بشأن حجز الكود', bg: '#f1f5f9', border: '#e2e8f0', ink: '#475569', titleInk: '#0f172a' }
+    ];
+    return { t, lang, dir: en ? 'ltr' : 'rtl', cards };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, viewport-fit=cover">
+<meta name="theme-color" content="#004C9D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAB PAY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>TAB PAY</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0f172a}
+a{color:#004c9d}a:hover{color:#003a78}
+button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:active,a:active{transform:scale(0.97)}
+button:disabled{cursor:not-allowed}
+button:disabled:active{transform:none}
+button:focus-visible,a:focus-visible{outline:3px solid #7fa5ce;outline-offset:2px}
+@keyframes mkScanLine{0%{top:10px}50%{top:calc(100% - 12px)}100%{top:10px}}
+@keyframes mkPulse{0%{transform:scale(1);opacity:0.95}100%{transform:scale(1.14);opacity:0}}
+@keyframes mkPop{0%{transform:scale(0.4);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes mkSheetUp{0%{transform:translateY(40px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes mkSpin{to{transform:rotate(360deg)}}
+@keyframes mkFade{0%{opacity:0}100%{opacity:1}}
+@keyframes mkRing{0%{transform:scale(0.6);opacity:0}60%{opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes mkFloat{0%{transform:translateY(8px) scale(0.6);opacity:0}40%{opacity:1}100%{transform:translateY(-6px) scale(1);opacity:1}}
+@keyframes mkBar{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes mkRise{0%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.mk-line{animation:mkScanLine 2.2s ease-in-out infinite}
+.mk-pulse{animation:mkPulse 700ms ease-out 3}
+.mk-pop{animation:mkPop 420ms ease-out both}
+.mk-sheet{animation:mkSheetUp 320ms ease-out both}
+.mk-spin{animation:mkSpin 900ms linear infinite}
+.mk-fade{animation:mkFade 220ms ease-out both}
+.mk-ring{animation:mkRing 600ms ease-out both}
+.mk-float{animation:mkFloat 900ms ease-out both}
+.mk-rise{animation:mkRise 500ms ease-out both}
+.mk-bar{animation:mkBar 1600ms linear both}
+@media (prefers-reduced-motion: reduce){.mk-line,.mk-pulse,.mk-pop,.mk-sheet,.mk-spin,.mk-fade,.mk-ring,.mk-float,.mk-rise,.mk-bar{animation:none !important}}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0f172a; color: #ffffff; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;">
+
+  <sc-if value="{{showCamera}}" hint-placeholder-val="{{ true }}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 45%, #3a3f47 0%, #1f2329 55%, #0b0d10 100%); filter: {{camFilter}}; transition: filter 300ms ease;">
+      <div style="position: absolute; top: 170px; left: 30px; width: 330px; height: 480px; border-radius: 10px; background: linear-gradient(165deg, #c4a073 0%, #ab875d 55%, #8e6d48 100%); transform: rotate(-3deg); box-shadow: 0 40px 80px rgba(0,0,0,0.55), inset 0 0 60px rgba(0,0,0,0.25); filter: blur(0.4px);">
+        <sc-if value="{{showQrArt}}" hint-placeholder-val="{{ true }}">
+        <div style="position: absolute; top: 112px; left: 80px; width: 170px; height: 196px; border-radius: 8px; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.3); padding: 14px 14px 0; box-sizing: border-box;">
+          <div style="position: relative; width: 142px; height: 142px; background: repeating-conic-gradient(#111111 0 25%, #ffffff 0 50%) 0 0 / 14px 14px;">
+            <span style="position: absolute; top: 0; left: 0; width: 38px; height: 38px; border: 7px solid #111111; background: #ffffff; box-sizing: border-box; box-shadow: inset 0 0 0 5px #ffffff, inset 0 0 0 14px #111111;"></span>
+            <span style="position: absolute; top: 0; right: 0; width: 38px; height: 38px; border: 7px solid #111111; background: #ffffff; box-sizing: border-box; box-shadow: inset 0 0 0 5px #ffffff, inset 0 0 0 14px #111111;"></span>
+            <span style="position: absolute; bottom: 0; left: 0; width: 38px; height: 38px; border: 7px solid #111111; background: #ffffff; box-sizing: border-box; box-shadow: inset 0 0 0 5px #ffffff, inset 0 0 0 14px #111111;"></span>
+            <span style="position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 6px; background: #e72125; border: 3px solid #ffffff;"></span>
+          </div>
+          <div dir="ltr" style="text-align: center; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 12px; line-height: 30px; font-weight: 700; color: #004c9d; letter-spacing: 1px;">MK REWARD</div>
+        </div>
+        </sc-if>
+        <sc-if value="{{isBarcode}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; top: 150px; left: 66px; width: 198px; height: 110px; border-radius: 6px; background: #f5f5f0; box-shadow: 0 2px 6px rgba(0,0,0,0.25);">
+            <div style="position: absolute; top: 12px; left: 14px; right: 14px; height: 66px; background: repeating-linear-gradient(90deg, #111111 0 2px, transparent 2px 4px, #111111 4px 5px, transparent 5px 8px, #111111 8px 11px, transparent 11px 12px, #111111 12px 13px, transparent 13px 16px);"></div>
+            <div dir="ltr" style="position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 14px; color: #111111; letter-spacing: 2px;">6 291041 500213</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="position: absolute; top: 262px; left: 75px; width: 240px; height: 240px; border-radius: 24px; box-shadow: 0 0 0 9999px {{dim}}; transition: box-shadow 300ms ease;">
+      <span aria-hidden="true" style="position: absolute; top: -2px; left: -2px; width: 40px; height: 40px; border-top: 4px solid {{corner}}; border-left: 4px solid {{corner}}; border-top-left-radius: 26px;"></span>
+      <span aria-hidden="true" style="position: absolute; top: -2px; right: -2px; width: 40px; height: 40px; border-top: 4px solid {{corner}}; border-right: 4px solid {{corner}}; border-top-right-radius: 26px;"></span>
+      <span aria-hidden="true" style="position: absolute; bottom: -2px; left: -2px; width: 40px; height: 40px; border-bottom: 4px solid {{corner}}; border-left: 4px solid {{corner}}; border-bottom-left-radius: 26px;"></span>
+      <span aria-hidden="true" style="position: absolute; bottom: -2px; right: -2px; width: 40px; height: 40px; border-bottom: 4px solid {{corner}}; border-right: 4px solid {{corner}}; border-bottom-right-radius: 26px;"></span>
+
+      <sc-if value="{{showLine}}" hint-placeholder-val="{{ false }}">
+        <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; border-radius: 24px;">
+          <div class="mk-line" style="position: absolute; left: 16px; right: 16px; top: 10px; height: 2px; border-radius: 2px; background: #e72125; box-shadow: 0 0 12px 3px rgba(231,33,37,0.55);"></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{showGreen}}" hint-placeholder-val="{{ false }}">
+        <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 24px; border: 2px solid #059669; box-shadow: 0 0 0 4px rgba(5,150,105,0.35), inset 0 0 50px rgba(5,150,105,0.25);"></div>
+        <div aria-hidden="true" class="mk-pulse" style="position: absolute; inset: 0; border-radius: 24px; border: 3px solid #059669;"></div>
+        <div class="mk-pop" style="position: absolute; top: 50%; left: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 9999px; background: #15803d; border: 3px solid #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.35);">
+          <svg role="img" aria-label="{{t.detectedTitle}}" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        </div>
+      </sc-if>
+    </div>
+
+    <header style="position: absolute; top: 0; inset-inline: 0; padding: 52px 12px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 3;">
+      <button onClick="{{goBack}}" disabled="{{locked}}" aria-label="{{t.back}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(15,23,42,0.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0;">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chevBack}};"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+      <h1 style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; text-align: center; flex-grow: 1; text-shadow: 0 1px 8px rgba(0,0,0,0.45);">{{t.title}}</h1>
+      <button onClick="{{toggleTorch}}" disabled="{{locked}}" aria-label="{{t.torch}}" aria-pressed="{{torchPressed}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 9999px; border: 1px solid {{torchBorder}}; background: {{torchBg}}; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: {{torchColor}}; display: flex; align-items: center; justify-content: center; padding: 0;">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-2 5H9z"></path><path d="M9 8v11a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V8"></path><path d="M12 12v3"></path></svg>
+      </button>
+    </header>
+
+    <div style="position: absolute; top: 108px; inset-inline: 0; display: flex; justify-content: center; z-index: 3;">
+      <div style="display: flex; align-items: center; gap: 10px; background: rgba(15,23,42,0.62); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 9999px; padding: 7px 14px;">
+        <span aria-hidden="true" style="display: flex; gap: 4px;">
+          <span style="width: 18px; height: 6px; border-radius: 3px; background: #ffde00;"></span>
+          <span style="width: 18px; height: 6px; border-radius: 3px; background: #ffde00;"></span>
+        </span>
+        <span style="font-size: 13px; line-height: 18px; font-weight: 600;">{{t.progress}}</span>
+      </div>
+    </div>
+
+    <div style="position: absolute; top: 150px; inset-inline: 16px; background: #ffffff; color: #0f172a; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); z-index: 3;">
+      <span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 8px; background: #eef5ff; color: #004c9d; display: flex; align-items: center; justify-content: center;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"></path><path d="M3 8l9 5 9-5M12 13v8"></path></svg>
+      </span>
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{product.name}}</span>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: #475569; flex-wrap: wrap;">
+          <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-weight: 600;">{{product.item}}</span>
+          <span aria-hidden="true">·</span>
+          <span dir="ltr" style="font-weight: 600; color: #004c9d;">{{product.brand}}</span>
+          <sc-if value="{{showExpected}}" hint-placeholder-val="{{ true }}">
+          <span aria-hidden="true">·</span>
+          <span style="font-weight: 600; color: #003a78;">{{expectedChip}}</span>
+          </sc-if>
+        </span>
+      </div>
+      <sc-if value="{{canChange}}" hint-placeholder-val="{{ true }}">
+        <a href="ScanFlow.dc.html" aria-label="{{t.changeAria}}" style="flex-shrink: 0; min-height: 44px; min-width: 44px; display: flex; align-items: center; justify-content: center; padding: 0 6px; font-size: 13px; line-height: 20px; font-weight: 600; color: #004c9d; text-decoration: underline; text-underline-offset: 3px;">{{t.change}}</a>
+      </sc-if>
+      <sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+        <span aria-disabled="true" style="flex-shrink: 0; min-height: 44px; display: flex; align-items: center; padding: 0 6px; font-size: 13px; line-height: 20px; font-weight: 600; color: #94a3b8;">{{t.change}}</span>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{showHelper}}" hint-placeholder-val="{{ true }}">
+      <div style="position: absolute; top: 522px; inset-inline: 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;">
+        <p style="margin: 0; font-size: 15px; line-height: 24px; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,0.5);">{{helper}}</p>
+        <button onClick="{{manual}}" style="min-height: 44px; border: 0; background: transparent; color: #ffffff; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg>
+          <span>{{t.manual}}</span>
+        </button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isDetected}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="position: absolute; top: 522px; inset-inline: 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;">
+        <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; text-shadow: 0 1px 8px rgba(0,0,0,0.5);">{{t.detectedTitle}}</p>
+        <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 20px; font-weight: 600; background: rgba(15,23,42,0.62); border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; padding: 4px 10px; letter-spacing: 1px;">MKR-••••-7Q2F</span>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #dcebff;">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="8" height="16" rx="2"></rect><path d="M4 9v6M20 9v6"></path></svg>
+          <span>{{t.haptic}}</span>
+        </span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isBarcode}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="position: absolute; top: 522px; inset-inline: 16px; display: flex; flex-direction: column; gap: 10px; align-items: center;">
+        <div style="align-self: stretch; display: flex; align-items: flex-start; gap: 10px; background: #eef5ff; border: 1px solid #dcebff; color: #002b5a; border-radius: 12px; padding: 12px 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.3);">
+          <span aria-hidden="true" style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px; background: #004c9d; display: flex; align-items: center; justify-content: center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+          </span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 14px; line-height: 22px; font-weight: 700;">{{t.bcTitle}}</span>
+            <span style="font-size: 13px; line-height: 20px; color: #475569;">{{t.bcBody}}</span>
+          </div>
+        </div>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #ffffff; background: rgba(15,23,42,0.62); border-radius: 9999px; padding: 5px 12px;">
+          <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 9999px; background: #e72125;"></span>
+          <span>{{t.stillScanning}}</span>
+        </span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isUnreadable}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="position: absolute; top: 522px; inset-inline: 16px; display: flex; flex-direction: column; gap: 6px; align-items: center;">
+        <div style="align-self: stretch; display: flex; flex-direction: column; gap: 12px; background: rgba(15,23,42,0.82); border: 1px solid rgba(253,230,138,0.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 16px; padding: 14px;">
+          <div style="display: flex; align-items: flex-start; gap: 10px;">
+            <span aria-hidden="true" style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px; background: #fffbeb; display: flex; align-items: center; justify-content: center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17h.01"></path></svg>
+            </span>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 15px; line-height: 22px; font-weight: 700;">{{t.unreadTitle}}</span>
+              <span style="font-size: 13px; line-height: 20px; color: #dcebff;">{{t.unreadBody}}</span>
+            </div>
+          </div>
+          <button onClick="{{torchShortcut}}" aria-pressed="{{torchPressed}}" style="height: 48px; border: 0; border-radius: 12px; background: #ffde00; color: #0f172a; font-size: 15px; line-height: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px;">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-2 5H9z"></path><path d="M9 8v11a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V8"></path><path d="M12 12v3"></path></svg>
+            <span>{{torchLabel}}</span>
+          </button>
+        </div>
+        <button onClick="{{manual}}" style="min-height: 44px; border: 0; background: transparent; color: #ffffff; padding: 0 12px; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;">{{t.manual}}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}">
+      <section role="alertdialog" aria-labelledby="mk-msg-title" class="mk-sheet" style="position: absolute; bottom: 0; inset-inline: 0; background: #ffffff; color: #0f172a; border-radius: 24px 24px 0 0; padding: 10px 16px 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 -12px 40px rgba(0,0,0,0.3); z-index: 4;">
+        <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #e2e8f0;"></span>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+          <span aria-hidden="true" style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; background: {{msg.tileBg}}; border: 1px solid {{msg.tileBorder}}; display: flex; align-items: center; justify-content: center;">
+            <sc-if value="{{msg.iconX}}" hint-placeholder-val="{{ true }}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{msg.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M15 15l6 6M21 15l-6 6"></path></svg>
+            </sc-if>
+            <sc-if value="{{msg.iconUsed}}" hint-placeholder-val="{{ false }}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{msg.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>
+            </sc-if>
+            <sc-if value="{{msg.iconSwap}}" hint-placeholder-val="{{ false }}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{msg.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4"></path><path d="M3 8h14"></path><path d="M17 20l4-4-4-4"></path><path d="M21 16H7"></path></svg>
+            </sc-if>
+            <sc-if value="{{msg.iconBlock}}" hint-placeholder-val="{{ false }}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{msg.ink}}" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>
+            </sc-if>
+            <sc-if value="{{msg.iconHold}}" hint-placeholder-val="{{ false }}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{msg.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12"></path><path d="M7 2v4a5 5 0 0 0 10 0V2M7 22v-4a5 5 0 0 1 10 0v4"></path></svg>
+            </sc-if>
+            <sc-if value="{{msg.iconCal}}" hint-placeholder-val="{{ false }}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{msg.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path><path d="M10 14l4 4M14 14l-4 4"></path></svg>
+            </sc-if>
+            <sc-if value="{{msg.iconWifi}}" hint-placeholder-val="{{ false }}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{msg.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"></path><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.3-1.6M1.5 9a15 15 0 0 1 4.3-2.7M22.5 9A15 15 0 0 0 12 5c-.8 0-1.6.1-2.4.2M12 20h.01"></path></svg>
+            </sc-if>
+            <sc-if value="{{msg.iconLock}}" hint-placeholder-val="{{ false }}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{msg.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+            </sc-if>
+          </span>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px;">
+            <h2 id="mk-msg-title" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{msg.title}}</h2>
+            <p style="margin: 0; font-size: 14px; line-height: 22px; color: #475569;">{{msg.body}}</p>
+          </div>
+        </div>
+
+        <sc-if value="{{msg.showUsedAt}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px;">
+            <span style="font-size: 13px; line-height: 20px; color: #475569;">{{t.usedOn}}</span>
+            <span style="font-size: 14px; line-height: 20px; font-weight: 600;">{{t.usedDate}}</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{msg.showCompare}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #ffffff;">
+              <span aria-hidden="true" style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 9999px; background: #ecfdf5; display: flex; align-items: center; justify-content: center;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+              </span>
+              <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+                <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #475569;">{{t.selected}}</span>
+                <span style="font-size: 14px; line-height: 20px; font-weight: 600;">{{product.name}}</span>
+              </div>
+              <span dir="ltr" style="flex-shrink: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 20px; font-weight: 600;">{{product.item}}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #fffbeb; border-top: 1px solid #fde68a;">
+              <span aria-hidden="true" style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 9999px; background: #ffffff; border: 1px solid #fde68a; display: flex; align-items: center; justify-content: center;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3M21 21h-4M21 14v3"></path></svg>
+              </span>
+              <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+                <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #78350f;">{{t.linked}}</span>
+                <span style="font-size: 14px; line-height: 20px; font-weight: 600;">{{other.name}}</span>
+              </div>
+              <span dir="ltr" style="flex-shrink: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 20px; font-weight: 600; color: #78350f;">{{other.item}}</span>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{msg.showKept}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px;">
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 12px; line-height: 16px; font-weight: 500; color: #475569;">{{t.keptLabel}}</span>
+              <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 20px; font-weight: 600; text-align: {{startAlign}};">MKR-••••-7Q2F</span>
+            </div>
+            <span style="flex-shrink: 0; display: flex; align-items: center; gap: 4px; background: #ecfdf5; color: #065f46; border-radius: 9999px; padding: 3px 10px; font-size: 12px; line-height: 16px; font-weight: 600;">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+              <span>{{t.kept}}</span>
+            </span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{msg.showCountdown}}" hint-placeholder-val="{{ false }}">
+          <div role="timer" aria-live="off" style="display: flex; flex-direction: column; align-items: center; gap: 2px; background: #fef2f2; border: 1px solid #fedede; border-radius: 16px; padding: 12px;">
+            <span style="font-size: 13px; line-height: 20px; font-weight: 600; color: #b91c1c;">{{t.lockTry}}</span>
+            <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-size: 36px; line-height: 44px; font-weight: 600; color: #0f172a; letter-spacing: 1px;">{{countdown}}</span>
+          </div>
+        </sc-if>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <sc-if value="{{msg.primaryIsLink}}" hint-placeholder-val="{{ false }}">
+            <a href="ScanFlow.dc.html" style="height: 56px; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">{{msg.primaryLabel}}</a>
+          </sc-if>
+          <sc-if value="{{msg.primaryIsButton}}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{msg.primary}}" disabled="{{msg.primaryDisabled}}" style="height: 56px; border: 0; border-radius: 12px; background: {{msg.primaryBg}}; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px;">{{msg.primaryLabel}}</button>
+          </sc-if>
+          <sc-if value="{{msg.secondaryIsLink}}" hint-placeholder-val="{{ false }}">
+            <a href="ScanFlow.dc.html" style="height: 48px; border-radius: 12px; border: 1px solid #e2e8f0; background: #ffffff; color: #004c9d; font-size: 14px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box;">{{msg.secondaryLabel}}</a>
+          </sc-if>
+          <sc-if value="{{msg.secondaryIsButton}}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{msg.secondary}}" style="height: 48px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; color: #004c9d; font-size: 14px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px;">{{msg.secondaryLabel}}</button>
+          </sc-if>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isManual}}" hint-placeholder-val="{{ false }}">
+      <section role="dialog" aria-labelledby="mk-man-title" class="mk-sheet" style="position: absolute; bottom: 0; inset-inline: 0; background: #ffffff; color: #0f172a; border-radius: 24px 24px 0 0; padding: 10px 16px 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 -12px 40px rgba(0,0,0,0.3); z-index: 4;">
+        <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #e2e8f0;"></span>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <h2 id="mk-man-title" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.manTitle}}</h2>
+          <button onClick="{{closeManual}}" aria-label="{{t.close}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 9999px; border: 0; background: #f1f5f9; color: #0f172a; display: flex; align-items: center; justify-content: center; padding: 0;">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label for="mk-rcode" style="font-size: 14px; line-height: 20px; font-weight: 600;">{{t.manLabel}}</label>
+          <input id="mk-rcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" value="{{manualValue}}" onInput="{{onManualInput}}" placeholder="MKR-XXXX-XXXX" aria-invalid="{{manualInvalid}}" aria-describedby="mk-rcode-msg" style="height: 52px; border-radius: 12px; border: {{manualBorder}}; background: #ffffff; padding: 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: 1px; color: #0f172a; outline: none; box-sizing: border-box; text-align: {{startAlign}}; text-transform: uppercase;">
+          <sc-if value="{{hasManualError}}" hint-placeholder-val="{{ false }}">
+            <p id="mk-rcode-msg" role="alert" style="margin: 0; display: flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 20px; font-weight: 500; color: #b91c1c;">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+              <span>{{manualError}}</span>
+            </p>
+          </sc-if>
+          <sc-if value="{{noManualError}}" hint-placeholder-val="{{ true }}">
+            <p id="mk-rcode-msg" style="margin: 0; font-size: 13px; line-height: 20px; color: #475569;">{{t.manHelp}}</p>
+          </sc-if>
+        </div>
+        <button onClick="{{verify}}" style="height: 56px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700;">{{t.verify}}</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{showCamLabel}}" hint-placeholder-val="{{ true }}">
+      <div style="position: absolute; bottom: 40px; inset-inline: 0; display: flex; justify-content: center;">
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 500; color: #dcebff; background: rgba(15,23,42,0.62); border-radius: 9999px; padding: 5px 12px;">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
+          <span>{{t.camSim}}</span>
+        </span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isValidating}}" hint-placeholder-val="{{ false }}">
+      <div class="mk-fade" aria-busy="true" style="position: absolute; inset: 0; background: rgba(2,6,15,0.6); z-index: 5; display: flex; align-items: center; justify-content: center; padding: 0 40px;">
+        <div role="status" style="background: #ffffff; color: #0f172a; border-radius: 16px; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.4); width: 100%; box-sizing: border-box;">
+          <span aria-hidden="true" class="mk-spin" style="width: 40px; height: 40px; border-radius: 9999px; border: 4px solid #dcebff; border-top-color: #004c9d; box-sizing: border-box;"></span>
+          <span style="font-size: 16px; line-height: 24px; font-weight: 700;">{{t.validating}}</span>
+          <span style="font-size: 13px; line-height: 20px; color: #475569;">{{t.validatingSub}}</span>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isVerified}}" hint-placeholder-val="{{ false }}">
+      <section aria-labelledby="mk-ver-title" class="mk-sheet" style="position: absolute; bottom: 0; inset-inline: 0; background: #ffffff; color: #0f172a; border-radius: 24px 24px 0 0; padding: 10px 16px 34px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px; box-shadow: 0 -12px 40px rgba(0,0,0,0.3); z-index: 4; text-align: center;">
+        <span aria-hidden="true" style="width: 40px; height: 4px; border-radius: 2px; background: #e2e8f0;"></span>
+        <span aria-hidden="true" class="mk-pop" style="margin-top: 6px; width: 64px; height: 64px; border-radius: 9999px; background: #ecfdf5; border: 1px solid #bbf7d0; display: flex; align-items: center; justify-content: center;">
+          <span style="width: 44px; height: 44px; border-radius: 9999px; background: #15803d; display: flex; align-items: center; justify-content: center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </span>
+        </span>
+        <h2 id="mk-ver-title" role="status" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.verifiedTitle}}</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; color: #475569;">{{t.verifiedBody}}</p>
+        <div aria-hidden="true" style="align-self: stretch; height: 4px; border-radius: 2px; background: #ecfdf5; overflow: hidden;">
+          <div class="mk-bar" style="height: 100%; width: 100%; background: #15803d; transform-origin: {{barOrigin}};"></div>
+        </div>
+        <a href="InstallProof.dc.html" style="margin-top: 4px; align-self: stretch; height: 56px; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; text-decoration: none;">
+          <span>{{t.toProof}}</span>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chevFwd}};"><path d="M15 6l-6 6 6 6"></path></svg>
+        </a>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isExit}}" hint-placeholder-val="{{ false }}">
+      <div class="mk-fade" style="position: absolute; inset: 0; background: rgba(2,6,15,0.66); z-index: 6; display: flex; align-items: center; justify-content: center; padding: 0 24px;">
+        <div role="alertdialog" aria-modal="true" aria-labelledby="mk-exit-title" aria-describedby="mk-exit-body" class="mk-pop" style="width: 100%; background: #ffffff; color: #0f172a; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);">
+          <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 12px; background: #fffbeb; border: 1px solid #fde68a; display: flex; align-items: center; justify-content: center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17h.01"></path></svg>
+          </span>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <h2 id="mk-exit-title" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.exitTitle}}</h2>
+            <p id="mk-exit-body" style="margin: 0; font-size: 14px; line-height: 22px; color: #475569;">{{t.exitBody}}</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button onClick="{{keepScanning}}" style="height: 52px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700;">{{t.keep}}</button>
+            <a href="Main.dc.html" style="text-decoration: none; box-sizing: border-box; height: 48px; border: 1px solid #fedede; border-radius: 12px; background: #fef2f2; color: #b91c1c; font-size: 15px; line-height: 22px; font-weight: 600;">{{t.cancel}}</a>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{isSession}}" hint-placeholder-val="{{ false }}">
+      <div class="mk-fade" style="position: absolute; inset: 0; background: rgba(2,6,15,0.66); z-index: 6; display: flex; align-items: center; justify-content: center; padding: 0 24px;">
+        <div role="alertdialog" aria-modal="true" aria-labelledby="mk-ses-title" aria-describedby="mk-ses-body" class="mk-pop" style="width: 100%; background: #ffffff; color: #0f172a; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);">
+          <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 12px; background: #eef5ff; border: 1px solid #dcebff; display: flex; align-items: center; justify-content: center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004c9d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 11-7.4"></path><path d="M18 15v3l2 1"></path><circle cx="18" cy="18" r="4"></circle></svg>
+          </span>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <h2 id="mk-ses-title" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 700;">{{t.sesTitle}}</h2>
+            <p id="mk-ses-body" style="margin: 0; font-size: 14px; line-height: 22px; color: #475569;">{{t.sesBody}}</p>
+          </div>
+          <a href="Login.dc.html" style="text-decoration: none; box-sizing: border-box; height: 52px; border: 0; border-radius: 12px; background: #004c9d; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 700;">{{t.signIn}}</a>
+        </div>
+      </div>
+    </sc-if>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; bottom: 96px; inset-inline: 16px; background: #ffffff; color: #0f172a; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; box-shadow: 0 8px 24px rgba(15,23,42,0.35); z-index: 7;">
+      <span style="flex-shrink: 0; font-size: 11px; line-height: 16px; font-weight: 700; background: #ffde00; color: #0f172a; padding: 2px 6px; border-radius: 6px; margin-top: 1px;">{{t.sim}}</span>
+      <span style="font-size: 13px; line-height: 20px;">{{toast}}</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["flow","ready","scanning","detected","validating","verified","exit","invalid","used","mismatch","cancelled","reserved","expired","barcode","unreadable","manual","network","locked","session"],"default":"locked","section":"Prototype state"},"scenario":{"editor":"enum","options":["success","invalid","used","mismatch","cancelled","reserved","expired","barcode","unreadable","network","locked","session"],"default":"success","section":"Prototype state"},"lang":{"editor":"enum","options":["ar","en"],"default":"ar","section":"Prototype state"},"torch":{"editor":"boolean","default":false,"section":"Prototype state"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { stage: 'ready', torch: null, toast: null, beforeExit: null, lockLeft: 59, manualValue: null, manualError: null, manualTouched: false, recovered: false };
+
+  componentDidMount() {
+    if (this.isFlow()) this.startFlow();
+    this._tick = setInterval(() => {
+      if (this.currentStage() === 'locked' && this.state.lockLeft > 0) this.setState({ lockLeft: this.state.lockLeft - 1 });
+    }, 1000);
+  }
+  componentDidUpdate(prev) {
+    const was = (prev.stage ?? 'locked') === 'flow';
+    if (this.isFlow() && (!was || prev.scenario !== this.props.scenario)) this.startFlow();
+    if (!this.isFlow() && was) this.clear();
+  }
+  componentWillUnmount() { this.clear(); clearTimeout(this._t); clearInterval(this._tick); }
+
+  isFlow() { return (this.props.stage ?? 'locked') === 'flow'; }
+  currentStage() { return this.isFlow() ? this.state.stage : (this.props.stage ?? 'locked'); }
+  clear() { (this._timers || []).forEach(clearTimeout); this._timers = []; }
+  startFlow() {
+    this.setState({ recovered: false, lockLeft: 59, manualTouched: false, manualError: null });
+    this.runFrom('ready', this.props.scenario ?? 'success');
+  }
+
+  runFrom(stage, scenario) {
+    this.clear();
+    const sc = scenario || (this.state.recovered ? 'success' : (this.props.scenario ?? 'success'));
+    const head = [['ready', 1200], ['scanning', 2400], ['detected', 900], ['validating', 1800]];
+    const seq = ['barcode', 'unreadable'].includes(sc)
+      ? [['ready', 1200], ['scanning', sc === 'unreadable' ? 3500 : 1800], [sc, 0]]
+      : head.concat([[sc === 'success' ? 'verified' : sc, 0]]);
+    let i = seq.findIndex((s) => s[0] === stage);
+    if (i < 0) { this.setState({ stage }); return; }
+    let at = 0;
+    for (; i < seq.length; i++) {
+      const [name, dur] = seq[i];
+      this._timers.push(setTimeout(() => {
+        this.setState(name === 'locked' ? { stage: name, lockLeft: 59 } : { stage: name });
+        if (name === 'detected') { try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} }
+      }, at));
+      at += dur;
+    }
+  }
+  recover(stage) { this.setState({ recovered: true }); this.runFrom(stage, 'success'); }
+
+  show(msg) {
+    clearTimeout(this._t);
+    this.setState({ toast: msg });
+    this._t = setTimeout(() => this.setState({ toast: null }), 2800);
+  }
+
+  data(lang) {
+    return {
+      product: { name: lang === 'en' ? 'Front brake pads — ceramic' : 'فحمات فرامل أمامية — سيراميك', item: 'ITM-10025', brand: 'MK KASHIYAMA', points: 4 },
+      other: { name: lang === 'en' ? 'Oil filter (example)' : 'فلتر زيت (مثال)', item: 'ITM-10088' }
+    };
+  }
+
+  validate(v, t) {
+    const s = (v || '').trim().toUpperCase();
+    if (!s) return t.errEmpty;
+    if (!/^[A-Z0-9-]+$/.test(s)) return t.errChars;
+    if (!/^MKR-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(s)) return t.errFormat;
+    return null;
+  }
+
+  strings(lang) {
+    if (lang === 'en') return {
+      title: 'Scan reward code', back: 'Back', torch: 'Flashlight', close: 'Close',
+      progress: 'Step 2 of 2 · Reward code verification',
+      change: 'Change', changeAria: 'Change product (back to Step 1)',
+      expected: (n) => n + ' expected ' + (n === 1 ? 'point' : 'points'),
+      helperReady: 'Scan the QR code inside the box', helperScan: 'Looking for the QR code… hold steady',
+      manual: 'Enter code manually', detectedTitle: 'QR code captured', haptic: 'Light haptic tap · simulated',
+      camSim: 'Simulated camera preview',
+      validating: 'Verifying the code…', validatingSub: 'Please keep the app open.',
+      verifiedTitle: 'Reward code verified', verifiedBody: 'Next: document the installation.', toProof: 'Continue to installation proof',
+      exitTitle: 'Cancel this scan?', exitBody: 'The selected product will be lost.',
+      keep: 'Keep scanning', cancel: 'Cancel',
+      unit: (n) => (n === 1 ? 'point' : 'points'),
+      itemNo: 'Item no.', demo: 'Demo data',
+      scanNew: 'Scan a new product', home: 'Back to Home',
+      invalidTitle: 'Invalid reward code', invalidBody: 'Make sure you’re scanning the QR code inside the MK KASHIYAMA box, or enter the code manually.',
+      tryAgain: 'Try again',
+      usedTitle: 'This code has already been used', usedBody: 'A reward code can be used only once.',
+      usedOn: 'Used on', usedDate: '14 Nov 2026 · 10:42 AM (demo)', scanOther: 'Scan another code', support: 'Contact support',
+      mismatchTitle: 'This code doesn’t belong to the selected product', mismatchBody: 'The code is linked to a different product than the one you scanned in Step 1.',
+      selected: 'Selected product', linked: 'Product linked to this code', scanRight: 'Scan the correct code', changeProduct: 'Change product',
+      cancelledTitle: 'This code has been cancelled', cancelledBody: 'It can’t be used. Contact support if you think this is a mistake.',
+      reservedTitle: 'This code is reserved for another request in progress', reservedBody: 'If that request isn’t completed, the code becomes available again.', later: 'Try later',
+      expiredTitle: 'This code has expired', expiredBody: 'The code or the campaign it belongs to has ended.',
+      bcTitle: 'This is the product barcode. Scan the QR code inside the box', bcBody: 'The product is already identified in Step 1.', stillScanning: 'Scanner still active',
+      unreadTitle: 'Move closer or turn on the light', unreadBody: 'We couldn’t read the QR code within 8 seconds.',
+      torchOnLabel: 'Turn on flashlight', torchOffLabel: 'Turn off flashlight',
+      manTitle: 'Enter reward code manually', manLabel: 'Reward code',
+      manHelp: 'It’s printed under the QR code inside the box.', verify: 'Verify',
+      errEmpty: 'Enter the reward code.', errChars: 'Use letters, digits and dashes only.',
+      errFormat: 'Incomplete code: it should look like MKR-XXXX-XXXX.',
+      netTitle: 'Couldn’t verify the code. Check your internet', netBody: 'We kept the scanned QR code, so there’s no need to scan again.',
+      keptLabel: 'Saved QR code', kept: 'Saved', retry: 'Retry',
+      lockTitle: 'Scanning is paused for a moment', lockBody: 'Too many unsuccessful attempts. You can try again when the timer ends.',
+      lockTry: 'Try again in', lockBtn: (c) => 'Try again in ' + c, lockReady: 'Try again',
+      sesTitle: 'Your session has ended. Please sign in again', sesBody: 'To protect your account, you were signed out after a period of inactivity.', signIn: 'Sign in',
+      sim: 'Demo', manualToast: 'Simulated: manual reward-code entry opens.',
+      torchOn: 'Simulated: flashlight on.', torchOff: 'Simulated: flashlight off.',
+      cancelToast: 'Simulated: scan cancelled, back to Home.', backToast: 'Simulated: this asks before leaving Step 2.',
+ actionToast: 'Simulated: in the app this continues from here.',
+      supportToast: 'Simulated: support contact options would open.', laterToast: 'Simulated: you can try this code again later.',
+      signInToast: 'Simulated: the sign-in screen would open.', verifyOk: 'Simulated: code accepted, verifying.'
+    };
+    return {
+      title: 'مسح رمز المكافأة', back: 'رجوع', torch: 'الكشاف', close: 'إغلاق',
+      progress: 'المرحلة 2 من 2 · التحقق من رمز المكافأة',
+      change: 'تغيير', changeAria: 'تغيير الصنف (العودة للمرحلة 1)',
+      expected: (n) => n + ' ' + (n === 1 ? 'نقطة متوقعة' : n === 2 ? 'نقطتان متوقعتان' : n <= 10 ? 'نقاط متوقعة' : 'نقطة متوقعة'),
+      helperReady: 'امسح رمز QR الموجود داخل العلبة', helperScan: 'جارٍ البحث عن رمز QR… ثبّت الهاتف',
+      manual: 'إدخال الرمز يدويًا', detectedTitle: 'تم التقاط رمز QR', haptic: 'اهتزاز خفيف · محاكاة',
+      camSim: 'معاينة كاميرا محاكاة',
+      validating: 'جارٍ التحقق من الرمز...', validatingSub: 'يرجى إبقاء التطبيق مفتوحًا.',
+      verifiedTitle: 'تم التحقق من كود المكافأة', verifiedBody: 'التالي: إثبات عملية التركيب.', toProof: 'متابعة إثبات التركيب',
+      exitTitle: 'هل تريد إلغاء العملية؟', exitBody: 'سيتم فقدان الصنف المحدد.',
+      keep: 'متابعة المسح', cancel: 'إلغاء',
+      unit: (n) => (n === 1 ? 'نقطة' : n === 2 ? 'نقطتان' : n <= 10 ? 'نقاط' : 'نقطة'),
+      itemNo: 'رقم الصنف', demo: 'بيانات تجريبية',
+      scanNew: 'مسح منتج جديد', home: 'العودة للرئيسية',
+      invalidTitle: 'رمز المكافأة غير صالح', invalidBody: 'تأكد أنك تمسح رمز QR الموجود داخل علبة MK KASHIYAMA، أو أدخل الرمز يدويًا.',
+      tryAgain: 'حاول مرة أخرى',
+      usedTitle: 'تم استخدام هذا الرمز مسبقًا', usedBody: 'لا يمكن استخدام رمز المكافأة أكثر من مرة.',
+      usedOn: 'تاريخ الاستخدام', usedDate: '14 نوفمبر 2026 · 10:42 ص (تجريبي)', scanOther: 'مسح رمز آخر', support: 'تواصل مع الدعم',
+      mismatchTitle: 'هذا الرمز لا يخص الصنف المحدد', mismatchBody: 'الرمز مرتبط بصنف مختلف عن الصنف الذي مسحته في المرحلة 1.',
+      selected: 'الصنف المحدد', linked: 'الصنف المرتبط بالرمز', scanRight: 'مسح الرمز الصحيح', changeProduct: 'تغيير الصنف',
+      cancelledTitle: 'هذا الرمز ملغى', cancelledBody: 'لا يمكن استخدامه. تواصل مع الدعم إذا كنت تعتقد أن هذا خطأ.',
+      reservedTitle: 'هذا الرمز محجوز لطلب آخر قيد المعالجة', reservedBody: 'إذا لم يكتمل ذلك الطلب، يصبح الرمز متاحًا من جديد.', later: 'حاول لاحقًا',
+      expiredTitle: 'انتهت صلاحية هذا الرمز', expiredBody: 'انتهت صلاحية الرمز أو انتهت الحملة المرتبطة به.',
+      bcTitle: 'هذا باركود الصنف. امسح رمز QR داخل العلبة', bcBody: 'تم التعرف على الصنف مسبقًا في المرحلة 1.', stillScanning: 'الماسح ما زال يعمل',
+      unreadTitle: 'قرّب الكاميرا أو شغّل الإضاءة', unreadBody: 'لم نتمكن من قراءة رمز QR خلال 8 ثوانٍ.',
+      torchOnLabel: 'تشغيل الإضاءة', torchOffLabel: 'إطفاء الإضاءة',
+      manTitle: 'إدخال رمز المكافأة يدويًا', manLabel: 'رمز المكافأة',
+      manHelp: 'تجده مطبوعًا أسفل رمز QR داخل العلبة.', verify: 'تحقق',
+      errEmpty: 'أدخل رمز المكافأة.', errChars: 'استخدم الحروف الإنجليزية والأرقام والشرطة فقط.',
+      errFormat: 'الرمز غير مكتمل: يجب أن يكون بالشكل MKR-XXXX-XXXX.',
+      netTitle: 'تعذّر التحقق من الرمز، تحقق من الإنترنت', netBody: 'احتفظنا برمز QR الممسوح، فلا حاجة لإعادة المسح.',
+      keptLabel: 'رمز QR المحفوظ', kept: 'محفوظ', retry: 'إعادة المحاولة',
+      lockTitle: 'تم إيقاف المسح مؤقتًا', lockBody: 'تجاوزت عدد المحاولات غير الناجحة. يمكنك المحاولة مجددًا عند انتهاء العدّاد.',
+      lockTry: 'حاول بعد', lockBtn: (c) => 'حاول بعد ' + c, lockReady: 'حاول مرة أخرى',
+      sesTitle: 'انتهت الجلسة، سجّل الدخول مرة أخرى', sesBody: 'لحماية حسابك، تم تسجيل خروجك بعد فترة من عدم النشاط.', signIn: 'تسجيل الدخول',
+      sim: 'محاكاة', manualToast: 'محاكاة: تُفتح شاشة إدخال رمز المكافأة يدويًا.',
+      torchOn: 'محاكاة: تم تشغيل الكشاف.', torchOff: 'محاكاة: تم إطفاء الكشاف.',
+      cancelToast: 'محاكاة: أُلغيت العملية والعودة إلى الرئيسية.', backToast: 'محاكاة: يُطلب التأكيد قبل مغادرة المرحلة 2.',
+ actionToast: 'محاكاة: في التطبيق تستمر العملية من هنا.',
+      supportToast: 'محاكاة: تُفتح وسائل التواصل مع الدعم.', laterToast: 'محاكاة: يمكنك تجربة هذا الرمز لاحقًا.',
+      signInToast: 'محاكاة: تُفتح شاشة تسجيل الدخول.', verifyOk: 'محاكاة: تم قبول الرمز، جارٍ التحقق.'
+    };
+  }
+
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'ar';
+    const rtl = lang === 'ar';
+    const t = this.strings(lang);
+    const flow = this.isFlow();
+    const stage = this.currentStage();
+    const torch = this.state.torch ?? (this.props.torch ?? false);
+    const { product, other } = this.data(lang);
+    const is = (s) => stage === s;
+    const fmt = (n) => n.toLocaleString('en-US');
+    const act = (fn) => () => { if (flow) fn(); else this.show(t.actionToast); };
+
+    const locked = is('validating');
+    const failures = ['invalid', 'used', 'mismatch', 'cancelled', 'reserved', 'expired', 'network', 'locked', 'session'];
+    const failed = failures.includes(stage);
+    const sheet = failed || is('manual');
+
+    const tones = {
+      warning: { tileBg: '#fffbeb', tileBorder: '#fde68a', ink: '#b45309' },
+      error: { tileBg: '#fef2f2', tileBorder: '#fedede', ink: '#b91c1c' }
+    };
+    const left = Math.max(0, this.state.lockLeft);
+    const countdown = '00:' + String(left).padStart(2, '0');
+    const base = { iconX: false, iconUsed: false, iconSwap: false, iconBlock: false, iconHold: false, iconCal: false, iconWifi: false, iconLock: false,
+      showUsedAt: false, showCompare: false, showKept: false, showCountdown: false,
+      primaryIsLink: false, primaryIsButton: true, primaryDisabled: false, primaryBg: '#004c9d', primary: () => {},
+      secondaryIsLink: false, secondaryIsButton: false, secondaryLabel: '', secondary: () => {} };
+    const support = () => this.show(t.supportToast);
+    const manualOpen = () => { if (flow) { this.clear(); this.setState({ stage: 'manual', manualValue: '', manualError: null, manualTouched: true }); } else this.show(t.manualToast); };
+    const msgs = {
+      invalid: { ...base, ...tones.error, iconX: true, title: t.invalidTitle, body: t.invalidBody,
+        primaryLabel: t.tryAgain, primary: act(() => this.recover('scanning')),
+        secondaryIsButton: true, secondaryLabel: t.manual, secondary: manualOpen },
+      used: { ...base, ...tones.error, iconUsed: true, title: t.usedTitle, body: t.usedBody, showUsedAt: true,
+        primaryLabel: t.scanOther, primary: act(() => this.recover('scanning')),
+        secondaryIsButton: true, secondaryLabel: t.support, secondary: support },
+      mismatch: { ...base, ...tones.warning, iconSwap: true, title: t.mismatchTitle, body: t.mismatchBody, showCompare: true,
+        primaryLabel: t.scanRight, primary: act(() => this.recover('scanning')),
+        secondaryIsLink: true, secondaryLabel: t.changeProduct },
+      cancelled: { ...base, ...tones.error, iconBlock: true, title: t.cancelledTitle, body: t.cancelledBody,
+        primaryLabel: t.support, primary: support },
+      reserved: { ...base, ...tones.warning, iconHold: true, title: t.reservedTitle, body: t.reservedBody,
+        primaryLabel: t.later, primary: () => { this.show(t.laterToast); if (flow) { this.clear(); this._timers.push(setTimeout(() => this.recover('scanning'), 1400)); } } },
+      expired: { ...base, ...tones.warning, iconCal: true, title: t.expiredTitle, body: t.expiredBody,
+        primaryIsLink: true, primaryIsButton: false, primaryLabel: t.scanNew },
+      network: { ...base, ...tones.error, iconWifi: true, title: t.netTitle, body: t.netBody, showKept: true,
+        primaryLabel: t.retry, primary: act(() => this.recover('validating')) },
+      locked: { ...base, ...tones.error, iconLock: true, title: t.lockTitle, body: t.lockBody, showCountdown: left > 0,
+        primaryLabel: left > 0 ? t.lockBtn(countdown) : t.lockReady, primaryDisabled: left > 0,
+        primaryBg: left > 0 ? '#7fa5ce' : '#004c9d',
+        primary: left > 0 ? () => {} : act(() => this.recover('scanning')) }
+    };
+
+    const defaultManual = flow ? '' : 'MKR-4F7';
+    const manualValue = this.state.manualValue ?? defaultManual;
+    const manualError = this.state.manualTouched ? this.state.manualError : (flow ? null : (is('manual') ? this.validate(defaultManual, t) : null));
+
+    return {
+      t, lang, dir: rtl ? 'rtl' : 'ltr',
+      chevBack: rtl ? 'none' : 'scaleX(-1)',
+      chevFwd: rtl ? 'none' : 'scaleX(-1)',
+      startAlign: rtl ? 'right' : 'left',
+      showCamera: true,
+      barOrigin: rtl ? 'right' : 'left',
+      isDetected: is('detected'), isValidating: is('validating'), isVerified: is('verified'), isExit: is('exit'),
+      isBarcode: is('barcode'), showQrArt: !is('barcode'), isUnreadable: is('unreadable'), isManual: is('manual'), isSession: is('session'),
+      showExpected: !failed,
+      showLine: is('scanning') || is('barcode') || is('unreadable'),
+      showGreen: is('detected') || is('validating') || is('verified'),
+      showHelper: is('ready') || is('scanning'),
+      showCamLabel: is('ready') || is('scanning') || is('detected'),
+      helper: is('scanning') ? t.helperScan : t.helperReady,
+      corner: (is('detected') || is('verified') || is('validating')) ? '#059669' : is('barcode') ? '#7fa5ce' : is('unreadable') ? '#fde68a' : sheet ? 'rgba(255,255,255,0.45)' : '#ffffff',
+      dim: (is('validating') || is('verified') || is('exit') || sheet) ? 'rgba(2,6,15,0.72)' : 'rgba(2,6,15,0.55)',
+      camFilter: [torch ? 'brightness(1.35) contrast(1.05)' : '', (is('validating') || is('exit') || sheet) ? 'saturate(0.6)' : '', is('unreadable') && !torch ? 'blur(2.2px) brightness(0.8)' : ''].join(' ').trim() || 'none',
+      locked, canChange: !locked,
+      torchPressed: torch ? 'true' : 'false',
+      torchBg: torch ? '#ffde00' : 'rgba(15,23,42,0.45)',
+      torchColor: torch ? '#0f172a' : '#ffffff',
+      torchBorder: torch ? '#ffde00' : 'rgba(255,255,255,0.22)',
+      torchLabel: torch ? t.torchOffLabel : t.torchOnLabel,
+      product, other,
+      expectedChip: t.expected(product.points),
+      pointsUnit: t.unit(product.points),
+      hasMsg: !!msgs[stage], msg: msgs[stage] || { ...base, ...tones.error },
+      countdown,
+      manualValue,
+      hasManualError: !!manualError, noManualError: !manualError, manualError,
+      manualInvalid: manualError ? 'true' : 'false',
+      manualBorder: manualError ? '2px solid #b91c1c' : '1px solid #e2e8f0',
+      onManualInput: (e) => this.setState({ manualValue: e.target.value, manualError: null, manualTouched: true }),
+      verify: () => {
+        const err = this.validate(manualValue, t);
+        this.setState({ manualError: err, manualTouched: true });
+        if (!err) { this.show(t.verifyOk); if (flow) this.recover('validating'); }
+      },
+      closeManual: act(() => this.recover('scanning')),
+      signIn: () => { this.show(t.signInToast); if (flow) { this.clear(); this._timers.push(setTimeout(() => this.recover('validating'), 1400)); } },
+      hasToast: !!this.state.toast, toast: this.state.toast,
+      goBack: () => {
+        if (locked) return;
+        if (flow) { this.clear(); this.setState({ beforeExit: stage, stage: 'exit' }); }
+        else this.show(t.backToast);
+      },
+      keepScanning: () => { if (flow) this.runFrom(this.state.beforeExit === 'verified' ? 'verified' : 'scanning', 'success'); else this.show(t.backToast); },
+      cancelFlow: () => { this.show(t.cancelToast); if (flow) { this.clear(); this._timers.push(setTimeout(() => this.startFlow(), 1400)); } },
+      manual: manualOpen,
+      toggleTorch: () => { if (locked) return; const on = !torch; this.setState({ torch: on }); this.show(on ? t.torchOn : t.torchOff); },
+      torchShortcut: () => {
+        const on = !torch; this.setState({ torch: on }); this.show(on ? t.torchOn : t.torchOff);
+        if (flow && on) this.recover('scanning');
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
