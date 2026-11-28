@@ -1,6 +1,6 @@
-# MK KASHIYAMA — Interactive Client Review
+# TAB PAY — Interactive Client Review
 
-نسخة عرض تفاعلية للعميل تحتوي على ثماني شاشات ضمن هوية MK KASHIYAMA.
+نسخة عرض تفاعلية للعميل تحتوي على ثماني شاشات ضمن هوية TAB PAY.
 
 ## تشغيل محلي
 افتح ملف `index.html` في المتصفح، مع اتصال بالإنترنت لتحميل Tailwind وFont Awesome وخط IBM Plex Sans Arabic.

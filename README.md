@@ -1,4 +1,4 @@
-# Technician Loyalty - Client Design Review
+# TAB PAY - Client Design Review
 
 Client review site for the technician loyalty platform, published on GitHub Pages:
 https://asemahmedhammed-sudo.github.io/technician-loyalty-review/
@@ -9,7 +9,8 @@ https://asemahmedhammed-sudo.github.io/technician-loyalty-review/
 | --- | --- | --- |
 | 1 · Wireframe & User Flows | `wireframe/` | Completed |
 | 2 · UI/UX interactive prototype (admin) | `ui-ux/` | Completed |
-| 3 · Technician mobile app (TAB PAY) | `mobile-app/` | Current |
+| 3 · Technician mobile app (TAB PAY) | `mobile-app/` | In review |
+| 4 · Brand identity (TAB PAY logo) | `brand/` | In review |
 
 ### Stage 3 · Technician app (TAB PAY)
 
@@ -19,6 +20,14 @@ An interactive prototype of the TAB PAY technician app: first sign-in, scanning 
 - App only (full screen): https://asemahmedhammed-sudo.github.io/technician-loyalty-review/mobile-app/prototype/
 
 On desktop the showcase shows the app inside a 390×844 phone frame, with a description, the main journeys, a QR code, and "full screen" and "restart" buttons. On screens 600px wide or less it opens the app full screen directly (add `?frame=1` to keep the showcase page).
+
+### Stage 4 · Brand identity
+
+The TAB PAY logo identity: primary logo, Arabic and stacked versions, the symbol and its idea, colour versions, app icon, splash screen and usage rules, with the logo files to download (SVG, PNG and a ZIP).
+
+- Page: https://asemahmedhammed-sudo.github.io/technician-loyalty-review/brand/
+
+The system name in stages 1 and 2 is TAB PAY. MK KASHIYAMA stays only where it is the product brand (items, factory labels).
 
 ## Open it on a phone
 
@@ -33,6 +42,9 @@ index.html                  Landing page with the project stages
 assets/                     Stage preview images for the landing page
 wireframe/                  Stage 1
 ui-ux/                      Stage 2
+brand/
+  index.html                Stage 4 brand identity page
+  files/                    Logo files (SVG, PNG, ZIP)
 mobile-app/
   index.html                Stage 3 showcase (phone frame + side panel)
   prototype/
