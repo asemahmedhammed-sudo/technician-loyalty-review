@@ -1,4 +1,4 @@
-/* MK KASHIYAMA — client-review simulation. Uses the original exported preview DOM.
+/* TAB PAY — client-review simulation. Uses the original exported preview DOM.
    No UX Pilot runtime, external data service, authorization, or financial transaction. */
 (() => {
   'use strict';

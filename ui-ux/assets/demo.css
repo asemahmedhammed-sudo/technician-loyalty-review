@@ -1,5 +1,5 @@
 
-/* MK KASHIYAMA client-review navigation. No production authentication or backend. */
+/* TAB PAY client-review navigation. No production authentication or backend. */
 .mk-tour{position:fixed;left:18px;bottom:18px;z-index:9000;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;color:#0f172a}
 .mk-tour button{cursor:pointer}
 .mk-tour-trigger{background:#004c9d;color:#fff;border:1px solid #003a78;padding:11px 16px;border-radius:14px;box-shadow:0 8px 22px rgba(15,23,42,.17);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}

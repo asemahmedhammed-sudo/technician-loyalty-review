@@ -46,14 +46,14 @@
           b.setAttribute('aria-current','page');
           b.classList.add('bg-accent','text-primary','border-r-4','border-primary');
         }
-      } else if(t && !['MK KASHIYAMA'].includes(t)) {
+      } else if(t && !['MK KASHIYAMA','TAB PAY'].includes(t)) {
         b.addEventListener('click',()=>toast('قسم «'+t+'» خارج نطاق الشاشات الثماني المتاحة حاليًا في هذا العرض.'));
       }
     });
   }
   const widget=document.createElement('nav');
   widget.className='mk-tour';widget.setAttribute('aria-label','التنقل بين شاشات النموذج التجريبي');
-  widget.innerHTML = `<button type="button" class="mk-tour-trigger" aria-expanded="false" aria-controls="mk-tour-panel"><span>☰</span><span>جولة النظام</span><span style="font-family:monospace;opacity:.8;direction:ltr">${ix+1}/${pages.length}</span></button><div class="mk-tour-panel" id="mk-tour-panel" hidden><div class="mk-tour-heading">MK KASHIYAMA <span style="font-size:10px;color:#64748b">CLIENT DEMO</span></div><p class="mk-tour-sub">عرض تفاعلي تجريبي باستخدام بيانات عينة، دون الاتصال بخادم أو تنفيذ معاملات مالية حقيقية.</p>${pages.map((p,i)=>`<a class="mk-tour-link" href="${base+p[0]}" ${p[0]===path?'aria-current="page"':''}><span class="mk-tour-no">${String(i+1).padStart(2,'0')}</span><span>${p[1]}</span></a>`).join('')}<a class="mk-tour-home" href="${inRewards?'../../index.html':'../index.html'}">↗ العودة إلى مراحل المشروع</a><div class="mk-tour-bar"><button type="button" data-tour="prev">السابق</button><button type="button" data-tour="next">التالي</button></div></div>`;
+  widget.innerHTML = `<button type="button" class="mk-tour-trigger" aria-expanded="false" aria-controls="mk-tour-panel"><span>☰</span><span>جولة النظام</span><span style="font-family:monospace;opacity:.8;direction:ltr">${ix+1}/${pages.length}</span></button><div class="mk-tour-panel" id="mk-tour-panel" hidden><div class="mk-tour-heading">TAB PAY <span style="font-size:10px;color:#64748b">CLIENT DEMO</span></div><p class="mk-tour-sub">عرض تفاعلي تجريبي باستخدام بيانات عينة، دون الاتصال بخادم أو تنفيذ معاملات مالية حقيقية.</p>${pages.map((p,i)=>`<a class="mk-tour-link" href="${base+p[0]}" ${p[0]===path?'aria-current="page"':''}><span class="mk-tour-no">${String(i+1).padStart(2,'0')}</span><span>${p[1]}</span></a>`).join('')}<a class="mk-tour-home" href="${inRewards?'../../index.html':'../index.html'}">↗ العودة إلى مراحل المشروع</a><div class="mk-tour-bar"><button type="button" data-tour="prev">السابق</button><button type="button" data-tour="next">التالي</button></div></div>`;
   document.body.appendChild(widget);
   const trigger=widget.querySelector('.mk-tour-trigger'); const panel=widget.querySelector('.mk-tour-panel');
   trigger.addEventListener('click',()=>{panel.hidden=!panel.hidden;trigger.setAttribute('aria-expanded',String(!panel.hidden))});
